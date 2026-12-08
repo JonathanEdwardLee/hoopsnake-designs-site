@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HoopsnakeMark from '@/components/HoopsnakeMark.astro';
 import {
@@ -10,15 +12,18 @@ import {
   processStages,
   serviceAreas,
 } from '@/data/site';
+
+const headshotPublicPath = '/images/brand/jonathan-lee.webp';
+const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/jonathan-lee.webp'));
 ---
 
 <BaseLayout>
   <section class="section-block hero-grid" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Hoopsnake Designs · Mountain Home, AR · Jonathan Edward Lee</p>
+      <p class="eyebrow">Mountain Home, Arkansas · Web Studio</p>
       <h1 id="hero-title">Fast, mobile-first websites — built clean or fixed fast.</h1>
       <p>
-        I'm Jonathan Lee in Mountain Home, Arkansas. I build fast websites for local small businesses across the Twin Lakes &amp; Ozarks (Mountain Home, Bull Shoals, Norfork), for musicians, bands, and independent creators nationwide (EPKs, gig calendars, audio/video embeds, merch links), and fix broken or AI-built sites. You work with me directly.
+        I'm Jonathan Lee. I build fast, custom websites for local small businesses, musicians, and independent creators — and rescue broken or AI-built sites. You work with me directly.
       </p>
       <div class="hero-actions">
         <a class="button-primary" href="#project-review">Start a Project</a>
@@ -55,33 +60,32 @@ import {
             {item.id === 'orpheus-deck' ? (
               <div class="orpheus-proof">
                 <img
-                  class="orpheus-proof__main"
+                  class="orpheus-proof__screen"
                   src="/images/portfolio/orpheus-play-main.webp"
                   alt={item.imageAlt}
                   width="1080"
                   height="1920"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
-                  fetchpriority="high"
                 />
-                <div class="orpheus-proof__strip">
-                  <img
-                    src="/images/portfolio/orpheus-play-recording.webp"
-                    alt="Orpheus Deck recording and overdub state"
-                    width="720"
-                    height="1280"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <img
-                    src="/images/portfolio/orpheus-play-chronos.webp"
-                    alt="Orpheus Deck Chronos metronome overlay"
-                    width="720"
-                    height="1280"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <img
+                  class="orpheus-proof__screen"
+                  src="/images/portfolio/orpheus-play-recording.webp"
+                  alt="Orpheus Deck recording and overdub state"
+                  width="720"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="orpheus-proof__screen"
+                  src="/images/portfolio/orpheus-play-chronos.webp"
+                  alt="Orpheus Deck Chronos metronome overlay"
+                  width="720"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             ) : (
               <img
@@ -92,6 +96,7 @@ import {
                 height="720"
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
+                fetchpriority={index === 0 ? 'high' : undefined}
               />
             )}
           </div>
@@ -112,7 +117,7 @@ import {
     <p class="section-label">Portfolio</p>
     <h2 id="more-work-title" class="section-title">More Work</h2>
     <p class="section-lead">
-      Directories, guided tools, and a character-led experiment — more of my work, different jobs.
+      Directories and guided utilities — more of my work, different jobs.
     </p>
     <div class="portfolio-mosaic">
       {moreWork.map((item) => (
@@ -150,8 +155,22 @@ import {
 
   <section class="section-block" id="about" aria-labelledby="about-title" data-reveal>
     <p class="section-label">About</p>
-    <div class="about-grid">
-      <h2 id="about-title" class="section-title">I'm Jonathan Edward Lee.</h2>
+    <div class={`about-grid${hasHeadshot ? ' about-grid--with-portrait' : ''}`}>
+      <div class="about-lead">
+        <h2 id="about-title" class="section-title">I'm Jonathan Edward Lee.</h2>
+        {hasHeadshot && (
+          <figure class="about-portrait">
+            <img
+              src={headshotPublicPath}
+              alt="Portrait of Jonathan Edward Lee, founder of Hoopsnake Designs in Mountain Home, Arkansas"
+              width="720"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+      </div>
       <div class="about-copy">
         <p>
           I run Hoopsnake Designs out of Mountain Home, Arkansas, serving small businesses and creators across the Twin Lakes &amp; Ozarks — including Mountain Home, Bull Shoals, and Norfork — along with remote clients across the US. The portfolio above is my real, shipped work.

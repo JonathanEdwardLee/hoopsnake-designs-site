@@ -67,7 +67,6 @@ describe('HSD-001 brand and portfolio rebuild', () => {
       'Auto Detailing Guide',
       'Can I Borrow This?',
       'OzarksKey',
-      'SnorklePrawn',
       'Junkfeathers',
       'Orpheus Deck',
     ]) {

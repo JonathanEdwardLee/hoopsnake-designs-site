@@ -16,20 +16,6 @@ export type PortfolioItem = {
 
 export const portfolioItems: PortfolioItem[] = [
   {
-    id: 'orpheus-deck',
-    title: 'Orpheus Deck',
-    relationship: 'My Android app',
-    description:
-      'A public Android four-track recorder with a cassette-like interface, native audio, and a Google Play release.',
-    href: 'https://play.google.com/store/apps/details?id=com.junkfeathers.orpheusdeck',
-    accent: '#c9b8a4',
-    label: 'ANDROID / AUDIO',
-    image: '/images/portfolio/orpheus-play-main.webp',
-    imageAlt: 'Orpheus Deck main four-track recorder interface from the current Android app',
-    featured: true,
-    layout: 'cassette',
-  },
-  {
     id: 'ozarkskey',
     title: 'OzarksKey',
     relationship: 'Independent project',
@@ -42,6 +28,20 @@ export const portfolioItems: PortfolioItem[] = [
     imageAlt: 'OzarksKey source map with regional discovery and search interface',
     featured: true,
     layout: 'map',
+  },
+  {
+    id: 'orpheus-deck',
+    title: 'Orpheus Deck',
+    relationship: 'My Android app',
+    description:
+      'A public Android four-track recorder with a cassette-like interface, native audio, and a Google Play release.',
+    href: 'https://play.google.com/store/apps/details?id=com.junkfeathers.orpheusdeck',
+    accent: '#c9b8a4',
+    label: 'ANDROID / AUDIO',
+    image: '/images/portfolio/orpheus-play-main.webp',
+    imageAlt: 'Orpheus Deck main four-track recorder interface from the current Android app',
+    featured: true,
+    layout: 'cassette',
   },
   {
     id: 'junkfeathers',
@@ -84,20 +84,6 @@ export const portfolioItems: PortfolioItem[] = [
     imageAlt: 'Can I Borrow This search form for item type and ZIP code',
     featured: false,
     layout: 'utility',
-  },
-  {
-    id: 'snorkleprawn',
-    title: 'SnorklePrawn',
-    relationship: 'Independent project',
-    description:
-      'A character-led interactive page with lightweight state and a simple commerce handoff.',
-    href: 'https://snorkleprawn.com/',
-    accent: '#e4d3b4',
-    label: 'INTERACTIVE',
-    image: '/images/portfolio/snorkleprawn.webp',
-    imageAlt: 'SnorklePrawn character on the interactive web page',
-    featured: false,
-    layout: 'playful',
   },
 ];
 

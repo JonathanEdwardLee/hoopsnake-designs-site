@@ -50,7 +50,8 @@ describe('HSD-005 first-person voice and credibility', () => {
     expect(siteSource).toContain('$850');
     expect(siteSource).toContain('$2,500+');
     expect(indexSource).not.toContain('$3,500');
-    expect(featuredPortfolio[0]?.relationship).toBe('My Android app');
+    expect(featuredPortfolio[0]?.relationship).toBe('Independent project');
+    expect(featuredPortfolio[1]?.relationship).toBe('My Android app');
     expect(featuredPortfolio[2]?.relationship).toBe('My art project');
     expect(moreWork.every((item) => item.relationship === 'Independent project')).toBe(true);
     expect(siteSource).not.toContain('Independent project by Jonathan');

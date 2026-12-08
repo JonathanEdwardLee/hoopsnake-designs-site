@@ -37,22 +37,35 @@ describe('Storefront upgrade: local SEO, 3-tier offer ladder, and 3-field form',
     expect(indexSource).not.toContain('$3,500');
   });
 
-  it('explicitly highlights local small businesses and musicians/bands/creators in both hero and $850 tier', () => {
+  it('highlights local small businesses and musicians/creators cleanly in hero and in full detail on the $850 tier', () => {
     const heroChunk = indexSource.slice(0, indexSource.indexOf('id="featured"'));
     const launchTier = offerTiers[1];
     const launchTierCopy = `${launchTier?.summary ?? ''} ${(launchTier?.highlights ?? []).join(' ')}`;
 
-    for (const copy of [heroChunk, launchTierCopy]) {
-      expect(copy).toContain('local small businesses');
-      expect(copy).toContain('Mountain Home');
-      expect(copy).toContain('Twin Lakes');
-      expect(copy).toContain('Ozarks');
-      expect(copy).toContain('musicians, bands');
-      expect(copy).toContain('EPKs');
-      expect(copy).toContain('gig calendars');
-      expect(copy).toContain('audio/video embeds');
-      expect(copy).toContain('merch links');
-    }
+    expect(heroChunk).toContain('Mountain Home, Arkansas · Web Studio');
+    expect(heroChunk).toContain('local small businesses');
+    expect(heroChunk).toContain('musicians');
+    expect(heroChunk).toContain('independent creators');
+    expect(heroChunk).toContain('broken or AI-built sites');
+
+    expect(launchTierCopy).toContain('local small businesses');
+    expect(launchTierCopy).toContain('Mountain Home');
+    expect(launchTierCopy).toContain('Twin Lakes');
+    expect(launchTierCopy).toContain('Ozarks');
+    expect(launchTierCopy).toContain('musicians, bands');
+    expect(launchTierCopy).toContain('EPKs');
+    expect(launchTierCopy).toContain('gig calendars');
+    expect(launchTierCopy).toContain('audio/video embeds');
+    expect(launchTierCopy).toContain('merch links');
+  });
+
+  it('includes build-safe About portrait slot and polished layout rules', () => {
+    const globalCss = read('src/styles/global.css');
+    expect(indexSource).toContain('existsSync');
+    expect(indexSource).toContain('/images/brand/jonathan-lee.webp');
+    expect(globalCss).toContain('align-content: start;');
+    expect(globalCss).toContain('.process-step:first-child { padding-left: 0; }');
+    expect(globalCss).toContain('grid-template-columns: repeat(3, minmax(0, 1fr));');
   });
 
   it('uses a 3-field contact form with honeypot and visible direct email link', () => {

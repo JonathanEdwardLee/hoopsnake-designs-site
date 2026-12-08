@@ -20,17 +20,16 @@ describe('HSD-002 polish', () => {
 
   it('keeps featured work large and lists only remaining projects under More Work', () => {
     expect(featuredPortfolio.map((item) => item.title)).toEqual([
-      'Orpheus Deck',
       'OzarksKey',
+      'Orpheus Deck',
       'Junkfeathers',
     ]);
     expect(moreWork.map((item) => item.title)).toEqual([
       'Auto Detailing Guide',
       'Can I Borrow This?',
-      'SnorklePrawn',
     ]);
     expect(moreWork.every((item) => !featuredPortfolio.some((featured) => featured.id === item.id))).toBe(true);
-    expect(portfolioItems).toHaveLength(6);
+    expect(portfolioItems).toHaveLength(5);
     expect(indexSource).toContain('<h2 id="more-work-title" class="section-title">More Work</h2>');
     expect(indexSource).toContain('moreWork.map');
     expect(layoutSource).toContain('href="#portfolio">Portfolio');

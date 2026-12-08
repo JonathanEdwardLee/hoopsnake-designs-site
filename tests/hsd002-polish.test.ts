@@ -30,8 +30,8 @@ describe('HSD-002 polish', () => {
     ]);
     expect(moreWork.every((item) => !featuredPortfolio.some((featured) => featured.id === item.id))).toBe(true);
     expect(portfolioItems).toHaveLength(5);
-    expect(indexSource).toContain('<h2 id="more-work-title" class="section-title">More Work</h2>');
     expect(indexSource).toContain('moreWork.map');
+    expect(indexSource).not.toContain('id="more-work-title"');
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
   });
 

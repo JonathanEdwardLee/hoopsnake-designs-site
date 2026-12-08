@@ -54,7 +54,6 @@ describe('HSD-001 brand and portfolio rebuild', () => {
     expect(indexSource.indexOf('id="portfolio"')).toBeLessThan(indexSource.indexOf('id="more-work"'));
     expect(indexSource.indexOf('id="more-work"')).toBeLessThan(indexSource.indexOf('id="pricing"'));
     expect(indexSource).toContain('id="portfolio-title"');
-    expect(indexSource).toMatch(/<h2 id="more-work-title"[^>]*>More Work<\/h2>/);
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
     expect(siteSource).toContain('$199');
     expect(siteSource).toContain('$850');

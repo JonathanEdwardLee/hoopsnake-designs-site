@@ -219,12 +219,11 @@ a:hover { color: var(--hsd-accent-strong); }
   .feature-piece { grid-template-columns: 1.35fr 0.75fr; gap: 2.5rem; align-items: center; }
   .feature-piece.layout-cassette { grid-template-columns: 0.75fr 1.35fr; }
   .feature-piece.layout-cassette .feature-visual { order: 2; }
-  .feature-piece.layout-mono { grid-template-columns: 1fr; align-items: start; }
-  .feature-piece.layout-mono .feature-visual img { aspect-ratio: 16 / 9; filter: grayscale(1); }
 }
+.feature-piece.layout-mono .feature-visual img { filter: grayscale(1); }
 
 .portfolio-mosaic {
-  display: grid; gap: 1.5rem; margin-top: 2.5rem;
+  display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 @media (min-width: 760px) {
   .portfolio-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }

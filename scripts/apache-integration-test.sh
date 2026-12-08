@@ -123,7 +123,7 @@ assert_status "GET /" 200 "$status"
 assert_body_contains "GET /" "Fast, mobile-first websites"
 assert_body_contains "GET /" "Mountain Home, Arkansas"
 assert_body_contains "GET /" '"@type":"LocalBusiness"'
-assert_body_contains "GET /" "More Work"
+assert_body_contains "GET /" "Auto Detailing Guide"
 assert_body_contains "GET /" "My art project"
 assert_body_contains "GET /" "How I Work"
 assert_body_contains "GET /" "Pricing &amp; Scope"

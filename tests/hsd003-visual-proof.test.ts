@@ -17,11 +17,11 @@ describe('HSD-003 visual proof and approved logo', () => {
     indexSource.indexOf('id="more-work"'),
   );
 
-  it('sends Portfolio navigation to the first proof section while keeping More Work anchored', () => {
+  it('sends Portfolio navigation to the single unified portfolio section', () => {
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
     expect(indexSource).toContain('id="portfolio"');
     expect(indexSource).toContain('id="more-work"');
-    expect(indexSource).toContain('<h2 id="more-work-title" class="section-title">More Work</h2>');
+    expect(indexSource.match(/<p class="section-label">Portfolio<\/p>/g)?.length).toBe(1);
   });
 
   it('follows the Portfolio label with OzarksKey visual proof first, not a title block', () => {

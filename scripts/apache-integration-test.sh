@@ -127,9 +127,9 @@ assert_body_contains "GET /" "More Work"
 assert_body_contains "GET /" "My art project"
 assert_body_contains "GET /" "How I Work"
 assert_body_contains "GET /" "Pricing &amp; Scope"
-assert_body_contains "GET /" "$199"
-assert_body_contains "GET /" "$850"
-assert_body_contains "GET /" "$2,500+"
+assert_body_contains "GET /" '$199'
+assert_body_contains "GET /" '$850'
+assert_body_contains "GET /" '$2,500+'
 assert_body_contains "GET /" "projects@hoopsnakedesigns.com"
 assert_body_contains "GET /" "I'll follow up"
 assert_body_contains "GET /" "https://github.com/JonathanEdwardLee"
@@ -141,7 +141,7 @@ assert_body_not_contains "GET /" "View Portfolio"
 assert_body_not_contains "GET /" "orpheus-deck.webp"
 assert_body_not_contains "GET /" "Owned PIM project"
 assert_body_not_contains "GET /" "No public AI chat"
-assert_body_not_contains "GET /" "$3,500"
+assert_body_not_contains "GET /" '$3,500'
 
 css_asset="$(find "$RELEASE/_astro" -maxdepth 1 -type f -name '*.css' | head -1)"
 if [[ -z "$css_asset" ]]; then

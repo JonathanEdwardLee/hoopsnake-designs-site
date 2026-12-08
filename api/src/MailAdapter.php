@@ -58,7 +58,10 @@ final class SmtpMailAdapter implements MailAdapterInterface
             $mail->addAddress((string) $this->config['to_address']);
             $mail->addReplyTo((string) $submission['email'], (string) $submission['name']);
 
-            $mail->Subject = 'Hoopsnake project review request';
+            $tier = isset($submission['tier']) ? trim(str_replace(["\r", "\n"], ' ', (string) $submission['tier'])) : '';
+            $mail->Subject = $tier !== ''
+                ? 'Hoopsnake inquiry — ' . $tier
+                : 'Hoopsnake Designs inquiry';
             $mail->Body = $this->buildBody($submission);
             $mail->AltBody = strip_tags(str_replace('<br>', "\n", $mail->Body));
 
@@ -72,21 +75,13 @@ final class SmtpMailAdapter implements MailAdapterInterface
     private function buildBody(array $submission): string
     {
         $rows = [
-            'Name' => $submission['name'],
-            'Business / project' => $submission['business_name'],
-            'Email' => $submission['email'],
-            'Project type' => $submission['project_type'],
-            'Current URL' => $submission['current_url'] ?? 'Not provided',
-            'Problem / desired outcome' => $submission['problem'],
-            'Budget band' => $submission['budget_band'],
-            'Timing' => $submission['timing'],
-            'Must-have features / integrations' => $submission['must_have'],
-            'Decision-maker / approval path' => $submission['decision_path'],
-            'Expected ongoing support' => $submission['ongoing_support'],
-            'Notes' => $submission['notes'] ?? 'Not provided',
+            'Name' => $submission['name'] ?? '',
+            'Email' => $submission['email'] ?? '',
+            'Selected package' => ($submission['tier'] ?? null) ?: 'Not specified',
+            'What they need help with' => $submission['message'] ?? '',
         ];
 
-        $html = '<p>New Hoopsnake Designs project review request</p><ul>';
+        $html = '<p>New Hoopsnake Designs project inquiry</p><ul>';
         foreach ($rows as $label => $value) {
             $html .= '<li><strong>' . htmlspecialchars((string) $label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ':</strong> '
                 . nl2br(htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'))

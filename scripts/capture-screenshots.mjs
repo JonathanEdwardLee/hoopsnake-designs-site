@@ -20,12 +20,8 @@ const run = async () => {
   await shot(page, 'mobile_390_portfolio.png', 390, 844, async () => {
     await page.locator('#portfolio').scrollIntoViewIfNeeded();
   });
-  await shot(page, 'mobile_390_project_fit.png', 390, 844, async () => {
-    await page.locator('#project-fit').scrollIntoViewIfNeeded();
-    await page.selectOption('#fit_project_type', 'Website / small site');
-    await page.selectOption('#fit_primary_goal', 'Generate qualified leads');
-    await page.selectOption('#fit_budget_band', '$3,500 – $7,500');
-    await page.selectOption('#fit_timing', 'Within 4 weeks');
+  await shot(page, 'mobile_390_pricing.png', 390, 844, async () => {
+    await page.locator('#pricing').scrollIntoViewIfNeeded();
   });
   await shot(page, 'mobile_390_form.png', 390, 844, async () => {
     await page.locator('#project-review').scrollIntoViewIfNeeded();

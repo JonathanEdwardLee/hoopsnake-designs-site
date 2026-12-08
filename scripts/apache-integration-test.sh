@@ -105,7 +105,7 @@ assert_body_not_contains() {
   echo "PASS: $label does not expose $needle"
 }
 
-post_payload='{"name":"Test User","business_name":"Test Co","email":"test@example.com","project_type":"Website","problem":"Need a site","budget_band":"$3,500 – $7,500","timing":"1–3 months","must_have":"Form","decision_path":"Owner decides","ongoing_support":"Light updates"}'
+post_payload='{"name":"Test User","email":"test@example.com","message":"Need a 48-hour mobile layout fix for https://example.com","tier":"$199 — 48-Hour Website / AI-App Polish & Fix"}'
 
 docker_cmd build -t "$IMAGE" "$ROOT/docker/apache-test"
 
@@ -120,11 +120,17 @@ wait_for_server
 
 status="$(request GET /)"
 assert_status "GET /" 200 "$status"
-assert_body_contains "GET /" "I design and build distinctive websites, apps, and digital tools."
+assert_body_contains "GET /" "Fast, mobile-first websites"
+assert_body_contains "GET /" "Mountain Home, Arkansas"
+assert_body_contains "GET /" '"@type":"LocalBusiness"'
 assert_body_contains "GET /" "More Work"
 assert_body_contains "GET /" "My art project"
 assert_body_contains "GET /" "How I Work"
 assert_body_contains "GET /" "Pricing &amp; Scope"
+assert_body_contains "GET /" "$199"
+assert_body_contains "GET /" "$850"
+assert_body_contains "GET /" "$2,500+"
+assert_body_contains "GET /" "projects@hoopsnakedesigns.com"
 assert_body_contains "GET /" "I'll follow up"
 assert_body_contains "GET /" "https://github.com/JonathanEdwardLee"
 assert_body_contains "GET /" "https://www.linkedin.com/in/thewordjonlee"
@@ -135,6 +141,7 @@ assert_body_not_contains "GET /" "View Portfolio"
 assert_body_not_contains "GET /" "orpheus-deck.webp"
 assert_body_not_contains "GET /" "Owned PIM project"
 assert_body_not_contains "GET /" "No public AI chat"
+assert_body_not_contains "GET /" "$3,500"
 
 css_asset="$(find "$RELEASE/_astro" -maxdepth 1 -type f -name '*.css' | head -1)"
 if [[ -z "$css_asset" ]]; then

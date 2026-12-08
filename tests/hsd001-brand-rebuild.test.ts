@@ -23,7 +23,6 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   const globalCss = read('src/styles/global.css');
   const formSource = read('src/scripts/form.ts');
   const motionSource = read('src/scripts/motion-loop.ts');
-  const fitSource = read('src/lib/project-fit.ts');
   const siteSource = read('src/data/site.ts');
   const heroChunk = indexSource.slice(0, indexSource.indexOf('id="featured"'));
 
@@ -43,22 +42,24 @@ describe('HSD-001 brand and portfolio rebuild', () => {
     expect(globalCss).not.toContain('color-scheme: dark');
   });
 
-  it('answers who, what, and next action in the hero without a price', () => {
-    expect(heroChunk).toContain('I design and build distinctive websites, apps, and digital tools.');
+  it('answers who, where, what, and next action in the hero', () => {
+    expect(heroChunk).toContain('Mountain Home, Arkansas');
+    expect(heroChunk).toContain('Fast, mobile-first websites');
     expect(heroChunk).toContain('Start a Project');
     expect(heroChunk).not.toContain('View Portfolio');
     expect(heroChunk).not.toMatch(/\$3,500/);
-    expect(heroChunk).not.toMatch(/price/i);
   });
 
-  it('places portfolio proof before working-together pricing', () => {
+  it('places portfolio proof before the 3-tier offer ladder', () => {
     expect(indexSource.indexOf('id="portfolio"')).toBeLessThan(indexSource.indexOf('id="more-work"'));
-    expect(indexSource.indexOf('id="more-work"')).toBeLessThan(indexSource.indexOf('id="working-together"'));
+    expect(indexSource.indexOf('id="more-work"')).toBeLessThan(indexSource.indexOf('id="pricing"'));
     expect(indexSource).toContain('id="portfolio-title"');
     expect(indexSource).toMatch(/<h2 id="more-work-title"[^>]*>More Work<\/h2>/);
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
-    expect(indexSource).toContain('$3,500');
-    expect(indexSource.indexOf('$3,500')).toBeGreaterThan(indexSource.indexOf('id="working-together"'));
+    expect(siteSource).toContain('$199');
+    expect(siteSource).toContain('$850');
+    expect(siteSource).toContain('$2,500+');
+    expect(indexSource).not.toContain('$3,500');
   });
 
   it('keeps the approved public project set and truthful relationship labels', () => {
@@ -85,12 +86,12 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   });
 
   it('removes internal launch-system framing from public copy', () => {
-    const publicCopy = `${indexSource}\n${layoutSource}\n${fitSource}`;
+    const publicCopy = `${indexSource}\n${layoutSource}\n${siteSource}`;
     for (const phrase of forbiddenPublicPhrases) {
       expect(publicCopy).not.toContain(phrase);
     }
     expect(layoutSource).not.toMatch(/Project Launch System/);
-    expect(layoutSource).toContain('I design and build websites, apps, and digital products through Hoopsnake Designs');
+    expect(layoutSource).toContain('Hoopsnake Designs');
   });
 
   it('keeps the hoopsnake loop motion with reduced-motion support', () => {
@@ -103,20 +104,22 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   });
 
   it('keeps first-person inquiry copy and a human reviewer', () => {
-    expect(siteSource).toContain('I read it and reply about next steps.');
-    expect(indexSource).toContain("If the project looks like a good fit, I'll follow up to schedule a conversation.");
-    expect(formSource).toContain("If the project looks like a good fit, I'll follow up to schedule a conversation.");
+    expect(siteSource).toContain('I read it myself and reply about next steps.');
+    expect(indexSource).toContain("I read every message myself and I'll follow up with next steps.");
+    expect(formSource).toContain("I read every inquiry myself and I'll follow up by email with next steps.");
     expect(indexSource).not.toMatch(/Hoopsnake reviews/i);
     expect(indexSource).not.toMatch(/Hoopsnake evaluates/i);
     expect(layoutSource).toContain('Hoopsnake Designs');
   });
 
-  it('preserves project-fit and review-form contracts', () => {
-    expect(indexSource).toContain('data-project-fit');
-    expect(indexSource).toContain('name="fit_project_type"');
+  it('preserves streamlined 3-field inquiry form and honeypot contracts', () => {
+    expect(indexSource).not.toContain('data-project-fit');
     expect(indexSource).toContain('data-review-form');
-    expect(indexSource).toContain('name="decision_path"');
+    expect(indexSource).toContain('name="name"');
+    expect(indexSource).toContain('name="email"');
+    expect(indexSource).toContain('name="message"');
     expect(indexSource).toContain('name="website"');
+    expect(indexSource).not.toContain('name="decision_path"');
     expect(formSource).toContain('/api/project-review.php');
   });
 });

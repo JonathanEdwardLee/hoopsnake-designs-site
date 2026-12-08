@@ -22,6 +22,20 @@ final class FormValidatorTest extends TestCase
 
         self::assertTrue($result['ok']);
         self::assertSame('Ada Lovelace', $result['data']['name']);
+        self::assertSame('ada@example.com', $result['data']['email']);
+        self::assertSame('Need a 48-hour mobile layout fix for https://example.com', $result['data']['message']);
+        self::assertNull($result['data']['tier']);
+    }
+
+    public function testValidSubmissionWithOptionalTierPasses(): void
+    {
+        $payload = $this->validPayload();
+        $payload['tier'] = '$850 — 7-Day Local Business or Creator Launch Site';
+
+        $result = $this->validator->validate($payload);
+
+        self::assertTrue($result['ok']);
+        self::assertSame('$850 — 7-Day Local Business or Creator Launch Site', $result['data']['tier']);
     }
 
     public function testHoneypotRejectsSubmission(): void
@@ -37,8 +51,21 @@ final class FormValidatorTest extends TestCase
 
     public function testMissingRequiredFieldFails(): void
     {
+        foreach (['name', 'email', 'message'] as $field) {
+            $payload = $this->validPayload();
+            unset($payload[$field]);
+
+            $result = $this->validator->validate($payload);
+
+            self::assertFalse($result['ok'], "Expected missing {$field} to fail");
+            self::assertSame('validation', $result['code']);
+        }
+    }
+
+    public function testInvalidEmailFails(): void
+    {
         $payload = $this->validPayload();
-        unset($payload['email']);
+        $payload['email'] = 'not-an-email';
 
         $result = $this->validator->validate($payload);
 
@@ -55,6 +82,13 @@ final class FormValidatorTest extends TestCase
 
         self::assertFalse($result['ok']);
         self::assertSame('validation', $result['code']);
+
+        $tierPayload = $this->validPayload();
+        $tierPayload['tier'] = str_repeat('t', 121);
+        $tierResult = $this->validator->validate($tierPayload);
+
+        self::assertFalse($tierResult['ok']);
+        self::assertSame('validation', $tierResult['code']);
     }
 
     /** @return array<string, string> */
@@ -62,15 +96,8 @@ final class FormValidatorTest extends TestCase
     {
         return [
             'name' => 'Ada Lovelace',
-            'business_name' => 'Analytical Engines LLC',
             'email' => 'ada@example.com',
-            'project_type' => 'Website / small site',
-            'problem' => 'Need a qualified lead system with premium presentation.',
-            'budget_band' => '$3,500 – $7,500',
-            'timing' => '1–2 months',
-            'must_have' => 'Project review form and one integration',
-            'decision_path' => 'Founder approves scope directly',
-            'ongoing_support' => 'One-time launch only',
+            'message' => 'Need a 48-hour mobile layout fix for https://example.com',
         ];
     }
 }

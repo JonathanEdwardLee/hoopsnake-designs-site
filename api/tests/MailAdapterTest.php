@@ -54,15 +54,20 @@ final class ProjectReviewHandlerTest extends TestCase
 
     public function testSuccessfulNoSendFlow(): void
     {
+        $mail = new NoSendMailAdapter();
         $handler = new ProjectReviewHandler(
             new FormValidator(),
-            new NoSendMailAdapter(),
+            $mail,
         );
 
         $result = $handler->handle($this->validPayload());
 
         self::assertTrue($result['ok']);
         self::assertSame('received', $result['code']);
+        self::assertCount(1, $mail->sent);
+        self::assertSame('Ada Lovelace', $mail->sent[0]['name']);
+        self::assertSame('ada@example.com', $mail->sent[0]['email']);
+        self::assertSame('Need a fast launch site for my Mountain Home business.', $mail->sent[0]['message']);
     }
 
     public function testHoneypotIsRejected(): void
@@ -169,15 +174,8 @@ final class ProjectReviewHandlerTest extends TestCase
     {
         return [
             'name' => 'Ada Lovelace',
-            'business_name' => 'Analytical Engines LLC',
             'email' => 'ada@example.com',
-            'project_type' => 'Website / small site',
-            'problem' => 'Need a qualified lead system with premium presentation.',
-            'budget_band' => '$3,500 – $7,500',
-            'timing' => '1–2 months',
-            'must_have' => 'Project review form and one integration',
-            'decision_path' => 'Founder approves scope directly',
-            'ongoing_support' => 'One-time launch only',
+            'message' => 'Need a fast launch site for my Mountain Home business.',
         ];
     }
 }

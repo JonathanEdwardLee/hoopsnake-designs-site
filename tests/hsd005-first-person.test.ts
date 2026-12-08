@@ -22,8 +22,7 @@ describe('HSD-005 first-person voice and credibility', () => {
     expect(indexSource).not.toContain('Inquiries are read by Jonathan');
     expect(formSource).toContain("I'll follow up");
     expect(formSource).not.toContain('Jonathan will follow up');
-    expect(layoutSource).toContain('I design and build websites, apps, and digital products through Hoopsnake Designs');
-    expect(layoutSource).toContain('I design and build distinctive websites, apps, and digital tools through Hoopsnake Designs');
+    expect(layoutSource).toContain('I design and build fast, mobile-first websites');
   });
 
   it('adds GitHub and LinkedIn as visible About text links', () => {
@@ -44,10 +43,13 @@ describe('HSD-005 first-person voice and credibility', () => {
     expect(indexSource).not.toContain('>Working Together<');
   });
 
-  it('uses first-person process, pricing, and relationship labels', () => {
-    expect(siteSource).toContain("Send the project form when you're ready. I read it and reply about next steps.");
+  it('uses first-person process, 3-tier offer pricing, and relationship labels', () => {
+    expect(siteSource).toContain('I read it myself and reply about next steps.');
     expect(siteSource).toContain("I'll put scope, timeline, deliverables, and investment in writing before I start building.");
-    expect(indexSource).toContain('$3,500');
+    expect(siteSource).toContain('$199');
+    expect(siteSource).toContain('$850');
+    expect(siteSource).toContain('$2,500+');
+    expect(indexSource).not.toContain('$3,500');
     expect(featuredPortfolio[0]?.relationship).toBe('My Android app');
     expect(featuredPortfolio[2]?.relationship).toBe('My art project');
     expect(moreWork.every((item) => item.relationship === 'Independent project')).toBe(true);

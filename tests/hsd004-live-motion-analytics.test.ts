@@ -18,13 +18,15 @@ describe('HSD-004 live motion and analytics', () => {
     layoutSource.indexOf('</nav>'),
   );
 
-  it('keeps a three-link header and a single hero CTA', () => {
+  it('keeps a clean storefront header and focused hero actions', () => {
     expect(navChunk).toContain('href="#portfolio">Portfolio');
+    expect(navChunk).toContain('href="#pricing">Pricing');
     expect(navChunk).toContain('href="#about">About');
     expect(navChunk).toContain('href="#project-review">Start a Project');
     expect(navChunk).not.toContain('What I Build');
     expect(navChunk).not.toContain('Working Together');
     expect(heroChunk).toContain('Start a Project');
+    expect(heroChunk).toContain('See Pricing');
     expect(heroChunk).not.toContain('View Portfolio');
     expect(heroChunk.match(/Start a Project/g)?.length).toBe(1);
   });

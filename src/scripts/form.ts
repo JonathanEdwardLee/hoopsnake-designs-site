@@ -7,6 +7,14 @@ if (root) {
   const errorSummary = root.querySelector<HTMLElement>('[data-form-error-summary]');
   const success = root.querySelector<HTMLElement>('[data-form-success]');
   const submitButton = root.querySelector<HTMLButtonElement>('[data-form-submit]');
+  const tierBanner = root.querySelector<HTMLElement>('[data-selected-tier-banner]');
+  const tierLabelNode = root.querySelector<HTMLElement>('[data-selected-tier-label]');
+  const clearTierButton = root.querySelector<HTMLButtonElement>('[data-clear-tier]');
+  const tierInput = form?.querySelector<HTMLInputElement>('[data-tier-input]');
+  const nameInput = form?.querySelector<HTMLInputElement>('[name="name"]');
+  const messageInput = form?.querySelector<HTMLTextAreaElement>('[name="message"]');
+
+  let activePrefillPrefix = '';
 
   const setStatus = (message: string, tone: 'neutral' | 'success' | 'error' = 'neutral') => {
     if (!status) return;
@@ -57,6 +65,70 @@ if (root) {
     }
   };
 
+  const selectOfferTier = (label: string, prefillLine: string) => {
+    if (form && form.hidden) {
+      form.hidden = false;
+      if (success) success.hidden = true;
+      setStatus('');
+    }
+
+    if (tierInput) {
+      tierInput.value = label;
+    }
+    if (tierLabelNode) {
+      tierLabelNode.textContent = label;
+    }
+    if (tierBanner) {
+      tierBanner.hidden = false;
+    }
+
+    if (messageInput) {
+      const nextPrefix = `${prefillLine}\n\n`;
+      const current = messageInput.value;
+      if (current.trim() === '') {
+        messageInput.value = nextPrefix;
+      } else if (activePrefillPrefix && current.startsWith(activePrefillPrefix)) {
+        const rest = current.slice(activePrefillPrefix.length);
+        messageInput.value = `${nextPrefix}${rest}`;
+      } else if (!current.includes(prefillLine)) {
+        messageInput.value = `${nextPrefix}${current}`;
+      }
+      activePrefillPrefix = nextPrefix;
+      messageInput.removeAttribute('aria-invalid');
+      const messageError = form?.querySelector<HTMLElement>('[data-field-error="message"]');
+      if (messageError) messageError.textContent = '';
+    }
+
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    if (nameInput && nameInput.value.trim() === '') {
+      nameInput.focus({ preventScroll: true });
+    } else if (messageInput) {
+      messageInput.focus({ preventScroll: true });
+      const end = messageInput.value.length;
+      messageInput.setSelectionRange(end, end);
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-offer-select]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const label = button.dataset.offerLabel?.trim() ?? '';
+      const prefill = button.dataset.offerPrefill?.trim() ?? label;
+      if (!label) return;
+      selectOfferTier(label, prefill);
+    });
+  });
+
+  clearTierButton?.addEventListener('click', () => {
+    if (tierInput) tierInput.value = '';
+    if (tierBanner) tierBanner.hidden = true;
+    if (tierLabelNode) tierLabelNode.textContent = '';
+    if (messageInput && activePrefillPrefix && messageInput.value.startsWith(activePrefillPrefix)) {
+      messageInput.value = messageInput.value.slice(activePrefillPrefix.length);
+    }
+    activePrefillPrefix = '';
+  });
+
   form?.addEventListener('input', (event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement) || !target.getAttribute('name')) return;
@@ -83,7 +155,7 @@ if (root) {
     }
 
     submitButton.disabled = true;
-    setStatus('Submitting project review…');
+    setStatus('Sending inquiry…');
 
     try {
       const response = await fetch('/api/project-review.php', {
@@ -99,19 +171,20 @@ if (root) {
 
       if (result.ok && result.code === 'received') {
         form.hidden = true;
+        if (tierBanner) tierBanner.hidden = true;
         if (success) success.hidden = false;
-        setStatus("Submission received. If the project looks like a good fit, I'll follow up to schedule a conversation.", 'success');
+        setStatus("Message received. I read every inquiry myself and I'll follow up by email with next steps.", 'success');
         return;
       }
 
       if (result.code === 'rate_limited') {
-        setStatus('Too many submissions right now. Please try again later.', 'error');
+        setStatus('Too many submissions right now. Please try again later or email projects@hoopsnakedesigns.com.', 'error');
         return;
       }
 
-      setStatus('Submission could not be completed right now. Please try again later.', 'error');
+      setStatus('Message could not be sent right now. Please try again or email projects@hoopsnakedesigns.com.', 'error');
     } catch {
-      setStatus('Submission could not be completed right now. Please try again later.', 'error');
+      setStatus('Message could not be sent right now. Please try again or email projects@hoopsnakedesigns.com.', 'error');
     } finally {
       submitButton.disabled = false;
     }

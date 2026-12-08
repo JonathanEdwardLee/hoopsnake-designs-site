@@ -1,48 +1,24 @@
 export type FormFieldLimits = {
   name: number;
-  business_name: number;
   email: number;
-  project_type: number;
-  current_url: number;
-  problem: number;
-  budget_band: number;
-  timing: number;
-  must_have: number;
-  decision_path: number;
-  ongoing_support: number;
-  notes: number;
+  message: number;
+  tier: number;
   website: number;
 };
 
 export const fieldLimits: FormFieldLimits = {
   name: 120,
-  business_name: 160,
   email: 254,
-  project_type: 80,
-  current_url: 500,
-  problem: 4000,
-  budget_band: 40,
-  timing: 40,
-  must_have: 2000,
-  decision_path: 1200,
-  ongoing_support: 80,
-  notes: 2000,
+  message: 4000,
+  tier: 120,
   website: 0,
 };
 
 export type ClientFormPayload = {
   name: string;
-  business_name: string;
   email: string;
-  project_type: string;
-  current_url?: string;
-  problem: string;
-  budget_band: string;
-  timing: string;
-  must_have: string;
-  decision_path: string;
-  ongoing_support: string;
-  notes?: string;
+  message: string;
+  tier?: string;
   website?: string;
 };
 
@@ -54,30 +30,13 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const fieldLabels: Record<string, string> = {
   name: 'Name',
-  business_name: 'Business / project name',
   email: 'Email',
-  project_type: 'Project type',
-  current_url: 'Current site / product URL',
-  problem: 'Problem / desired outcome',
-  budget_band: 'Budget band',
-  timing: 'Timing',
-  must_have: 'Must-have features / integrations',
-  decision_path: 'Decision-maker / approval path',
-  ongoing_support: 'Expected ongoing support',
-  notes: 'Optional notes',
+  message: 'What do you need help with?',
+  tier: 'Selected package',
 };
 
 function withinLimit(value: string, max: number): boolean {
   return Array.from(value).length <= max;
-}
-
-function isValidHttpUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === 'http:' || url.protocol === 'https:';
-  } catch {
-    return false;
-  }
 }
 
 export function validateClientForm(input: Partial<ClientFormPayload>): ClientValidationResult {
@@ -89,21 +48,14 @@ export function validateClientForm(input: Partial<ClientFormPayload>): ClientVal
     errors.push(`${fieldLabels[field] ?? field}: ${message}`);
   };
 
-  if (input.website && input.website.trim() !== '') {
+  if (isHoneypotTriggered(input.website)) {
     addFieldError('website', 'Invalid submission.');
   }
 
-  const requiredFields: Array<keyof ClientFormPayload> = [
+  const requiredFields: Array<'name' | 'email' | 'message'> = [
     'name',
-    'business_name',
     'email',
-    'project_type',
-    'problem',
-    'budget_band',
-    'timing',
-    'must_have',
-    'decision_path',
-    'ongoing_support',
+    'message',
   ];
 
   for (const field of requiredFields) {
@@ -113,17 +65,10 @@ export function validateClientForm(input: Partial<ClientFormPayload>): ClientVal
     }
   }
 
-  if (typeof input.email === 'string') {
+  if (typeof input.email === 'string' && !fieldErrors.email) {
     const email = input.email.trim();
     if (!emailPattern.test(email) || !withinLimit(email, fieldLimits.email)) {
       addFieldError('email', 'Enter a valid email address.');
-    }
-  }
-
-  if (typeof input.current_url === 'string' && input.current_url.trim() !== '') {
-    const currentUrl = input.current_url.trim();
-    if (!withinLimit(currentUrl, fieldLimits.current_url) || !isValidHttpUrl(currentUrl)) {
-      addFieldError('current_url', 'Enter a valid http(s) URL or leave blank.');
     }
   }
 
@@ -138,24 +83,18 @@ export function validateClientForm(input: Partial<ClientFormPayload>): ClientVal
     return { ok: false, errors, fieldErrors };
   }
 
-  return {
-    ok: true,
-    data: {
-      name: input.name!.trim(),
-      business_name: input.business_name!.trim(),
-      email: input.email!.trim(),
-      project_type: input.project_type!.trim(),
-      current_url: input.current_url?.trim() || undefined,
-      problem: input.problem!.trim(),
-      budget_band: input.budget_band!.trim(),
-      timing: input.timing!.trim(),
-      must_have: input.must_have!.trim(),
-      decision_path: input.decision_path!.trim(),
-      ongoing_support: input.ongoing_support!.trim(),
-      notes: input.notes?.trim() || undefined,
-      website: input.website?.trim() || undefined,
-    },
+  const data: ClientFormPayload = {
+    name: input.name!.trim(),
+    email: input.email!.trim(),
+    message: input.message!.trim(),
   };
+
+  const tier = input.tier?.trim();
+  if (tier) {
+    data.tier = tier;
+  }
+
+  return { ok: true, data };
 }
 
 export function isHoneypotTriggered(website?: string): boolean {

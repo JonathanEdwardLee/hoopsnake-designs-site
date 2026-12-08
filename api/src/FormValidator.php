@@ -9,17 +9,9 @@ final class FormValidator
     /** @var array<string, int> */
     public const LIMITS = [
         'name' => 120,
-        'business_name' => 160,
         'email' => 254,
-        'project_type' => 80,
-        'current_url' => 500,
-        'problem' => 4000,
-        'budget_band' => 40,
-        'timing' => 40,
-        'must_have' => 2000,
-        'decision_path' => 1200,
-        'ongoing_support' => 80,
-        'notes' => 2000,
+        'message' => 4000,
+        'tier' => 120,
         'website' => 0,
     ];
 
@@ -35,15 +27,8 @@ final class FormValidator
 
         $required = [
             'name',
-            'business_name',
             'email',
-            'project_type',
-            'problem',
-            'budget_band',
-            'timing',
-            'must_have',
-            'decision_path',
-            'ongoing_support',
+            'message',
         ];
 
         foreach ($required as $field) {
@@ -59,17 +44,9 @@ final class FormValidator
 
         $data = [
             'name' => $this->sanitizeField($input, 'name'),
-            'business_name' => $this->sanitizeField($input, 'business_name'),
             'email' => $email,
-            'project_type' => $this->sanitizeField($input, 'project_type'),
-            'current_url' => $this->optionalField($input, 'current_url'),
-            'problem' => $this->sanitizeField($input, 'problem'),
-            'budget_band' => $this->sanitizeField($input, 'budget_band'),
-            'timing' => $this->sanitizeField($input, 'timing'),
-            'must_have' => $this->sanitizeField($input, 'must_have'),
-            'decision_path' => $this->sanitizeField($input, 'decision_path'),
-            'ongoing_support' => $this->sanitizeField($input, 'ongoing_support'),
-            'notes' => $this->optionalField($input, 'notes'),
+            'message' => $this->sanitizeField($input, 'message'),
+            'tier' => $this->optionalField($input, 'tier'),
         ];
 
         foreach ($data as $field => $value) {
@@ -81,10 +58,6 @@ final class FormValidator
             if ($limit !== null && mb_strlen($value) > $limit) {
                 return ['ok' => false, 'code' => 'validation'];
             }
-        }
-
-        if ($data['current_url'] !== null && !filter_var($data['current_url'], FILTER_VALIDATE_URL)) {
-            return ['ok' => false, 'code' => 'validation'];
         }
 
         return ['ok' => true, 'data' => $data];

@@ -20,8 +20,8 @@ await shot(page, 'mobile_390_hero.png', 390, 844);
 await shot(page, 'mobile_390_portfolio.png', 390, 844, async () => {
     await page.locator('#portfolio').scrollIntoViewIfNeeded();
 });
-await shot(page, 'mobile_390_project_fit.png', 390, 844, async () => {
-  await page.locator('#project-fit').scrollIntoViewIfNeeded();
+await shot(page, 'mobile_390_pricing.png', 390, 844, async () => {
+  await page.locator('#pricing').scrollIntoViewIfNeeded();
 });
 await shot(page, 'mobile_390_form.png', 390, 844, async () => {
   await page.locator('#project-review').scrollIntoViewIfNeeded();

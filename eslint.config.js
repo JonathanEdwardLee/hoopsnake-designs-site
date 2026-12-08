@@ -5,6 +5,6 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: ['node_modules/**', 'vendor/**', '.astro/**', 'scripts/**', 'site/_astro/**', 'site/index.html'],
+    ignores: ['node_modules/**', 'vendor/**', '.astro/**', 'dist/**', 'release/**', 'scripts/**', 'site/_astro/**', 'site/index.html'],
   },
 );

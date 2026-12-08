@@ -1,5 +1,6 @@
 ---
 import HoopsnakeMark from '@/components/HoopsnakeMark.astro';
+import { contactEmail } from '@/data/site';
 
 interface Props {
   title?: string;
@@ -7,12 +8,44 @@ interface Props {
 }
 
 const {
-  title = 'Hoopsnake Designs — Websites, apps, and digital products by Jonathan Edward Lee',
-  description = 'I design and build distinctive websites, apps, and digital tools through Hoopsnake Designs. Custom work for businesses, creative projects, and people who want something better than a template.',
+  title = 'Hoopsnake Designs — Mountain Home, AR Web Design, Site Fixes & Custom Apps | Jonathan Edward Lee',
+  description = 'I design and build fast, mobile-first websites for local small businesses in Mountain Home, Twin Lakes, Bull Shoals, Norfork & the Ozarks, and for musicians, bands, and independent creators (EPKs, gig calendars, audio/video embeds, merch links) — plus 48-hour fixes for broken or AI-built sites.',
 } = Astro.props;
 
 const canonical = 'https://hoopsnakedesigns.com/';
 const gaMeasurementId = 'G-X45GW26X65';
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Hoopsnake Designs',
+  url: canonical,
+  email: contactEmail,
+  description,
+  founder: {
+    '@type': 'Person',
+    name: 'Jonathan Edward Lee',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mountain Home',
+    addressRegion: 'AR',
+    addressCountry: 'US',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Mountain Home, AR' },
+    { '@type': 'City', name: 'Bull Shoals, AR' },
+    { '@type': 'City', name: 'Norfork, AR' },
+    { '@type': 'AdministrativeArea', name: 'Twin Lakes, Arkansas' },
+    { '@type': 'AdministrativeArea', name: 'Ozarks' },
+    { '@type': 'Country', name: 'United States' },
+  ],
+  priceRange: '$199 - $2,500+',
+  sameAs: [
+    'https://github.com/JonathanEdwardLee',
+    'https://www.linkedin.com/in/thewordjonlee',
+  ],
+};
 ---
 
 <!doctype html>
@@ -37,6 +70,7 @@ const gaMeasurementId = 'G-X45GW26X65';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
     <link rel="icon" href="/images/brand/hoopsnake-icon-32-v004.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/images/brand/hoopsnake-icon-192-v004.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/images/brand/hoopsnake-apple-touch-180-v004.png" sizes="180x180" />
@@ -56,6 +90,7 @@ const gaMeasurementId = 'G-X45GW26X65';
         </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="#portfolio">Portfolio</a>
+          <a href="#pricing">Pricing</a>
           <a href="#about">About</a>
           <a href="#project-review">Start a Project</a>
         </nav>
@@ -70,14 +105,15 @@ const gaMeasurementId = 'G-X45GW26X65';
             <strong>Hoopsnake Designs</strong>
           </div>
           <p class="footer-note">
-            I design and build websites, apps, and digital products through Hoopsnake Designs. Project inquiries go through the form on this page — no public mailbox is published here.
+            I design and build fast, mobile-first websites, apps, and digital tools through Hoopsnake Designs in Mountain Home, Arkansas — serving Twin Lakes, Bull Shoals, Norfork, the Ozarks, and US remote clients. Use the short form above or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
           <div class="footer-links">
             <a href="#portfolio">Portfolio</a>
+            <a href="#pricing">Pricing</a>
             <a href="#project-review">Start a Project</a>
-            <a href="#boundaries">Scope & privacy</a>
+            <a href="#boundaries">Scope &amp; privacy</a>
           </div>
-          <p class="footer-note">© {new Date().getFullYear()} Hoopsnake Designs.</p>
+          <p class="footer-note">© {new Date().getFullYear()} Hoopsnake Designs · Mountain Home, AR.</p>
         </div>
       </footer>
     </div>

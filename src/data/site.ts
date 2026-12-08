@@ -104,104 +104,123 @@ export const portfolioItems: PortfolioItem[] = [
 export const featuredPortfolio = portfolioItems.filter((item) => item.featured);
 export const moreWork = portfolioItems.filter((item) => !item.featured);
 
-export const capabilities = [
+export const contactEmail = 'projects@hoopsnakedesigns.com';
+
+export const serviceAreas = [
+  'Mountain Home, AR',
+  'Bull Shoals, AR',
+  'Norfork, AR',
+  'Twin Lakes / Ozarks',
+  'US Remote',
+] as const;
+
+export type OfferTier = {
+  id: string;
+  price: string;
+  turnaround: string;
+  name: string;
+  badge?: string;
+  featured?: boolean;
+  summary: string;
+  highlights: readonly string[];
+  optionalNote?: string;
+  ctaLabel: string;
+  prefillLine: string;
+};
+
+export const offerTiers: readonly OfferTier[] = [
   {
-    title: 'Websites',
-    copy: 'Custom one-page and small-site work with clear structure, mobile-first layout, and room for the project’s actual voice.',
+    id: 'polish-fix',
+    price: '$199',
+    turnaround: '48-hour turnaround',
+    name: '48-Hour Website / AI-App Polish & Fix',
+    summary:
+      'Fix broken mobile layouts, contact forms, dead links, typography, or Bolt/Lovable/Cursor/v0 prototypes fast.',
+    highlights: [
+      'Mobile layout, spacing, and typography cleanup',
+      'Broken contact forms, dead links, and UI bugs fixed',
+      'Fast rescue for Bolt, Lovable, Cursor, or v0 prototypes',
+    ],
+    ctaLabel: 'Book the $199 Fix',
+    prefillLine: 'Interested in: $199 — 48-Hour Website / AI-App Polish & Fix',
   },
   {
-    title: 'Web apps',
-    copy: 'Focused product interfaces when the job, audience, and ownership are clear enough to build against.',
+    id: 'launch-site',
+    price: '$850',
+    turnaround: '7-day turnaround',
+    name: '7-Day Local Business or Creator Launch Site',
+    badge: 'Most Popular',
+    featured: true,
+    summary:
+      'Built for Mountain Home / Twin Lakes / Ozarks local small businesses — and musicians, bands, and independent creators nationwide.',
+    highlights: [
+      'Custom 1–5 page mobile-first site (no bloated template)',
+      'Local businesses: tap-to-call, working contact form, and Google-ready local SEO',
+      'Musicians, bands & creators: EPKs, gig calendars, audio/video embeds, and merch links',
+    ],
+    optionalNote: 'Optional $99/mo care & updates retainer',
+    ctaLabel: 'Start the $850 Launch Site',
+    prefillLine: 'Interested in: $850 — 7-Day Local Business or Creator Launch Site',
+  },
+  {
+    id: 'custom-build',
+    price: '$2,500+',
+    turnaround: 'Scoped in writing',
+    name: 'Custom Web App, Interactive Tool, or Small-Business Workflow',
+    summary:
+      'Calculators, searchable directories, custom integrations, or Android and web apps built for a specific job.',
+    highlights: [
+      'Calculators, directories, and custom business workflows',
+      'Focused third-party integrations and publishing tools',
+      'Custom web apps or native Android apps with written scope',
+    ],
+    ctaLabel: 'Scope a Custom Build',
+    prefillLine: 'Interested in: $2,500+ — Custom Web App, Interactive Tool, or Small-Business Workflow',
+  },
+] as const;
+
+export const capabilities = [
+  {
+    title: 'Fast fixes & AI-app rescue',
+    copy: 'Cleanup for broken mobile layouts, contact forms, dead links, or Bolt, Lovable, Cursor, and v0 prototypes that need real engineering.',
+  },
+  {
+    title: 'Local business & creator sites',
+    copy: 'Custom mobile-first sites for Mountain Home / Twin Lakes / Ozarks small businesses (tap-to-call, forms, local SEO) and musicians, bands, and independent creators (EPKs, gig calendars, audio/video embeds, merch links).',
+  },
+  {
+    title: 'Web apps & directories',
+    copy: 'Focused calculators, searchable directories, and product interfaces when the job and audience are clear enough to build against.',
   },
   {
     title: 'Mobile apps',
     copy: 'Native and mobile-product work when a phone is the right place for the tool, not just a shrunk website.',
   },
   {
-    title: 'Interactive experiences',
-    copy: 'Character-led, game-like, or otherwise unusual pages that still have to load, read, and work.',
-  },
-  {
     title: 'Custom tools / integrations',
-    copy: 'Bounded workflow tools, publishing systems, and one well-chosen integration instead of a pile of extras.',
+    copy: 'Bounded small-business workflows, publishing systems, and one well-chosen integration instead of a pile of extras.',
   },
 ] as const;
 
 export const processStages = [
   {
     number: '01',
-    title: 'Review',
-    copy: "Send the project form when you're ready. I read it and reply about next steps.",
+    title: 'Send a note',
+    copy: "Pick a package or send a quick note below — or email me directly. I read it myself and reply about next steps.",
   },
   {
     number: '02',
-    title: 'Conversation',
-    copy: "If the project looks like a good fit, we'll have a focused conversation about goals, constraints, and who decides.",
+    title: 'Confirm scope',
+    copy: "For $199 fixes and $850 launch sites we align quickly on what's included. For custom builds we talk through goals and constraints.",
   },
   {
     number: '03',
-    title: 'Proposal',
+    title: 'Written plan',
     copy: "I'll put scope, timeline, deliverables, and investment in writing before I start building.",
   },
   {
     number: '04',
     title: 'Build + Launch',
-    copy: 'I implement, review, hand off, and launch. Larger apps and ongoing support get a separate scope.',
+    copy: 'I build, test on mobile, review with you, and launch. Optional $99/mo care & updates or separate custom scopes are available after launch.',
   },
 ] as const;
-
-export const projectTypes = [
-  'Website / small site',
-  'Web app',
-  'Interactive / game experience',
-  'Custom tool / integration',
-  'Other / not sure yet',
-] as const;
-
-export const primaryGoals = [
-  'Generate qualified leads',
-  'Replace or launch a site/product',
-  'Improve conversion or clarity',
-  'Add a bounded integration',
-  'Other focused outcome',
-] as const;
-
-export const budgetBands = [
-  'Below $3,500',
-  '$3,500 – $7,500',
-  '$7,500 – $15,000',
-  '$15,000+',
-  'Not sure yet',
-] as const;
-
-export const timingOptions = [
-  'Within 4 weeks',
-  '1–2 months',
-  '3+ months',
-  'Flexible / exploring',
-] as const;
-
-export const supportOptions = [
-  'One-time launch only',
-  'Light post-launch support',
-  'Ongoing support (separate scope)',
-  'Not sure yet',
-] as const;
-
-export type ProjectFitAnswers = {
-  projectType: (typeof projectTypes)[number];
-  primaryGoal: (typeof primaryGoals)[number];
-  budgetBand: (typeof budgetBands)[number];
-  timing: (typeof timingOptions)[number];
-};
-
-export type ProjectFitResult = {
-  summary: string;
-  fitNote: string;
-  prefill: Partial<{
-    project_type: string;
-    problem: string;
-    budget_band: string;
-    timing: string;
-  }>;
-};

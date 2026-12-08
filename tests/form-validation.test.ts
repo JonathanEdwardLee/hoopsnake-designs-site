@@ -3,31 +3,54 @@ import { isHoneypotTriggered, validateClientForm } from '@/lib/form-validation';
 
 const validPayload = {
   name: 'Ada Lovelace',
-  business_name: 'Analytical Engines LLC',
   email: 'ada@example.com',
-  project_type: 'Website / small site',
-  problem: 'Need a qualified lead system with premium presentation.',
-  budget_band: '$3,500 – $7,500',
-  timing: '1–2 months',
-  must_have: 'Project review form and one integration',
-  decision_path: 'Founder approves scope directly',
-  ongoing_support: 'One-time launch only',
+  message: 'Need a 48-hour mobile layout fix for https://example.com',
 };
 
 describe('form validation', () => {
-  it('accepts a valid payload', () => {
+  it('accepts a valid 3-field payload', () => {
     const result = validateClientForm(validPayload);
     expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data).toEqual(validPayload);
+    }
+  });
+
+  it('preserves optional selected tier context when present', () => {
+    const result = validateClientForm({
+      ...validPayload,
+      tier: '$199 — 48-Hour Website / AI-App Polish & Fix',
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.tier).toBe('$199 — 48-Hour Website / AI-App Polish & Fix');
+    }
   });
 
   it('rejects missing required fields', () => {
-    const result = validateClientForm({ ...validPayload, email: '' });
-    expect(result.ok).toBe(false);
+    for (const field of ['name', 'email', 'message'] as const) {
+      const result = validateClientForm({ ...validPayload, [field]: '' });
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.fieldErrors[field]).toBeDefined();
+      }
+    }
   });
 
   it('rejects invalid email addresses', () => {
     const result = validateClientForm({ ...validPayload, email: 'not-an-email' });
     expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.fieldErrors.email).toContain('valid email');
+    }
+  });
+
+  it('rejects values exceeding field length limits', () => {
+    const result = validateClientForm({ ...validPayload, name: 'a'.repeat(121) });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.fieldErrors.name).toContain('maximum length');
+    }
   });
 });
 
@@ -46,23 +69,6 @@ describe('honeypot', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.fieldErrors.website).toBeDefined();
-    }
-  });
-
-  it('rejects malformed optional URLs before submit', () => {
-    const result = validateClientForm({ ...validPayload, current_url: 'not-a-url' });
-    expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.fieldErrors.current_url).toContain('valid http(s) URL');
-    }
-  });
-
-  it('returns per-field errors for missing required values', () => {
-    const result = validateClientForm({ ...validPayload, email: '' });
-    expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.fieldErrors.email).toBeDefined();
-      expect(result.errors.length).toBeGreaterThan(0);
     }
   });
 });

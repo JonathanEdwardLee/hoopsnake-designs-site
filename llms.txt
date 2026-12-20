@@ -1,0 +1,25 @@
+# Hoopsnake Designs
+
+> Independent web design, data visualization, and engineering studio by Jonathan Edward Lee in Mountain Home, Arkansas—serving local small businesses across Twin Lakes & the Ozarks, musicians, and independent creators nationwide.
+
+- Home: https://hoopsnakedesigns.com/
+- Small Business Data & Field Notes: https://hoopsnakedesigns.com/insights/
+- Latest Visual Report: https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/
+- Start a Project: https://hoopsnakedesigns.com/#project-review
+- Email: projects@hoopsnakedesigns.com
+- GitHub: https://github.com/JonathanEdwardLee
+- LinkedIn: https://www.linkedin.com/in/thewordjonlee
+- Sitemap: https://hoopsnakedesigns.com/sitemap.xml
+
+## Productized Services
+- $199 — 48-Hour Website / AI-App Polish & Fix
+- $850 — 7-Day Local Business or Creator Launch Site (optional $99/mo care)
+- $2,500+ — Custom Web App, Interactive Tool, or Small-Business Workflow
+
+## Live Portfolio Properties Built & Maintained by Hoopsnake Designs
+- OzarksKey (Regional Data & Source Map): https://ozarkskey.com/
+- Auto Detailing Guide (50-State Directory, 1,356+ shops): https://www.autodetailingguide.com/
+- Can I Borrow This? (U.S. Library of Things & Tool Library Finder): https://caniborrowthis.com/
+- Psychical Excursion (23-Chapter Local-First PWA Guidebook): https://psychicalexcursion.com/
+- Agent Mercantile (x402 Base USDC Pay-Per-Call APIs): https://agentmercantile.com/
+- Snorkle Prawn (Interactive Novelty Arcade & Weird Mall): https://snorkleprawn.com/

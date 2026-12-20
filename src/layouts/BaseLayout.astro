@@ -124,10 +124,23 @@ const localBusinessSchema = {
             I design and build fast, mobile-first websites, apps, and digital tools through Hoopsnake Designs in Mountain Home, Arkansas — serving Twin Lakes, Bull Shoals, Norfork, the Ozarks, and US remote clients. Use the short form above or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
           <div class="footer-links">
-            <a href="#portfolio">Portfolio</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#project-review">Start a Project</a>
-            <a href="#boundaries">Scope &amp; privacy</a>
+            {isHome ? (
+              <>
+                <a href="#portfolio">Portfolio</a>
+                <a href="/insights/">Insights</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#project-review">Start a Project</a>
+                <a href="#boundaries">Scope &amp; privacy</a>
+              </>
+            ) : (
+              <>
+                <a href="/#portfolio">Portfolio</a>
+                <a href="/insights/">Insights</a>
+                <a href="/#pricing">Pricing</a>
+                <a href="/#project-review">Start a Project</a>
+                <a href="/#boundaries">Scope &amp; privacy</a>
+              </>
+            )}
           </div>
           <p class="footer-note">© {new Date().getFullYear()} Hoopsnake Designs · Mountain Home, AR.</p>
         </div>

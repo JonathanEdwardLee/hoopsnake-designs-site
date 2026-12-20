@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import '@/styles/global.css';
+---
+
+<BaseLayout
+  title="Small Business Data & Web Field Notes — Hoopsnake Designs"
+  description="Real data visuals and plain-English web engineering notes for Mountain Home, Twin Lakes, and Ozarks small businesses—built by Jonathan Edward Lee."
+  canonicalPath="/insights/"
+>
+  <section class="section-block insights-hero">
+    <p class="eyebrow">Hoopsnake Designs · Data &amp; Field Notes</p>
+    <h1>Small-business web facts, shown clearly.</h1>
+    <p class="insights-lede">
+      I’m an artist, tech nerd, and data-visual builder based in Mountain Home, Arkansas. Instead of vague marketing fluff, these field notes turn real web audits, speed benchmarks, and cost data into clear visuals you can actually use for your business.
+    </p>
+  </section>
+
+  <section class="section-block insights-list" aria-label="Published field notes">
+    <article class="insight-card">
+      <p class="insight-meta">December 20, 2026 · Data Visuals &amp; Local SEO · 4 min read</p>
+      <h2>
+        <a href="/insights/ozarks-small-business-web-audit-2026/">
+          What Actually Makes Local &amp; Independent Websites Show Up in Google and AI Search (2026 Field Data)
+        </a>
+      </h2>
+      <p>
+        Three real visual benchmarks from auditing six live sites in one Sunday: why empty JavaScript shells kill search visibility, how lean static stacks cut annual website overhead by ~96%, and the 4-layer stack local businesses need in 2026–2027.
+      </p>
+      <div class="insight-stats" aria-label="Article highlights">
+        <span><strong>8×</strong> more crawlable HTML on first byte</span>
+        <span><strong>~96%</strong> lower annual hosting/SSL overhead</span>
+        <span><strong>4 layers</strong> to rank in Google &amp; AI search</span>
+      </div>
+      <a class="button-primary" href="/insights/ozarks-small-business-web-audit-2026/">Read the visual report →</a>
+    </article>
+  </section>
+</BaseLayout>

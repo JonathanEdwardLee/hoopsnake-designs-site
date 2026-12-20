@@ -5,14 +5,17 @@ import { contactEmail } from '@/data/site';
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
 }
 
 const {
   title = 'Hoopsnake Designs — Mountain Home, AR Web Design, Site Fixes & Custom Apps | Jonathan Edward Lee',
   description = 'I design and build fast, mobile-first websites for local small businesses in Mountain Home, Twin Lakes, Bull Shoals, Norfork & the Ozarks, and for musicians, bands, and independent creators (EPKs, gig calendars, audio/video embeds, merch links) — plus 48-hour fixes for broken or AI-built sites.',
+  canonicalPath = '/',
 } = Astro.props;
 
-const canonical = 'https://hoopsnakedesigns.com/';
+const canonical = `https://hoopsnakedesigns.com${canonicalPath}`;
+const isHome = canonicalPath === '/';
 const gaMeasurementId = 'G-X45GW26X65';
 
 const localBusinessSchema = {
@@ -85,14 +88,27 @@ const localBusinessSchema = {
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="site-shell">
       <header class="site-header">
-        <a class="brand-lockup" href="#main">
+        <a class="brand-lockup" href={isHome ? '#main' : '/'}>
           <HoopsnakeMark class="brand-lockup-img" variant="lockup" labelled />
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="#portfolio">Portfolio</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#about">About</a>
-          <a href="#project-review">Start a Project</a>
+          {isHome ? (
+            <>
+              <a href="#portfolio">Portfolio</a>
+              <a href="/insights/">Insights</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#about">About</a>
+              <a href="#project-review">Start a Project</a>
+            </>
+          ) : (
+            <>
+              <a href="/#portfolio">Portfolio</a>
+              <a href="/insights/" aria-current="page">Insights</a>
+              <a href="/#pricing">Pricing</a>
+              <a href="/#about">About</a>
+              <a href="/#project-review">Start a Project</a>
+            </>
+          )}
         </nav>
       </header>
       <main id="main">

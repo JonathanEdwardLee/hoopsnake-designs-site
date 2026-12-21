@@ -7,7 +7,7 @@ const articleSchema = {
   '@type': 'Article',
   headline: 'What Actually Makes Local & Independent Websites Show Up in Google and AI Search (2026 Field Data)',
   description:
-    'Real data visuals from auditing six live websites: first-byte HTML crawlability, cutting annual small-business website overhead by ~96%, and the 4-layer local & AI search stack.',
+    'A practical Ozarks website audit covering initial HTML, example annual costs and local discovery.',
   datePublished: '2026-12-20',
   author: { '@type': 'Person', name: 'Jonathan Edward Lee' },
   publisher: { '@type': 'Organization', name: 'Hoopsnake Designs', url: 'https://hoopsnakedesigns.com/' },
@@ -26,17 +26,17 @@ const articleSchema = {
     <p class="eyebrow"><a href="/insights/">← All Insights</a> · Field Report · Dec 20, 2026</p>
     <h1>What Actually Makes Local &amp; Independent Websites Show Up in Google and AI Search (2026 Field Data)</h1>
     <p class="insights-lede">
-      Most small businesses in Mountain Home, Twin Lakes, and across the Ozarks don’t have a “design” problem—they have an <strong>invisible-website problem</strong> and an <strong>overpaying-for-basics problem</strong>. Here are three real measurements from auditing and upgrading six live websites in a single Sunday.
+      Here are three checks from a Sunday review of our own sites. Try them on your busiest service page before paying for a redesign.
     </p>
 
     <h2>1. The Invisible Website Trap: Empty JS Shells vs. Crawlable HTML</h2>
     <p>
-      Many modern “AI-built” or drag-and-drop websites look fine in your browser, but ship an almost empty HTML file (<code>&lt;div id="app"&gt;&lt;/div&gt;</code>) and rely on JavaScript to draw every word afterward. When Googlebot, ChatGPT, Perplexity, or an ad network crawls that page on first byte, it sees virtually nothing.
+      Open your service page with JavaScript disabled. Can you still find your town, service and phone number? Search engines can render scripts, but a page that includes those details in the initial HTML is useful even if a script fails.
     </p>
 
     <figure class="data-figure">
       <figcaption class="figure-title">
-        <strong>Real Benchmark:</strong> First-byte HTML size on a live 23-chapter guidebook route before vs. after static prerendering
+        <strong>Single example:</strong> Initial HTML size on a 23-chapter guidebook route before vs. after static prerendering
       </figcaption>
       <svg viewBox="0 0 640 190" role="img" aria-label="Bar chart comparing 2.05 KB empty JavaScript shell against 16.4 KB prerendered semantic HTML" class="data-svg">
         <rect x="0" y="0" width="640" height="190" fill="#fbf7f0" rx="4" />
@@ -44,27 +44,27 @@ const articleSchema = {
         <rect x="20" y="44" width="68" height="32" fill="#d8cfc0" rx="2" />
         <text x="98" y="65" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">2.05 KB (0 body words)</text>
 
-        <text x="20" y="114" fill="#215c3a" font-family="IBM Plex Mono, monospace" font-size="12">AFTER: PRERENDERED SEMANTIC HTML + JSON-LD (974ms BUILD)</text>
+        <text x="20" y="114" fill="#215c3a" font-family="IBM Plex Mono, monospace" font-size="12">AFTER: PRERENDERED SEMANTIC HTML + JSON-LD</text>
         <rect x="20" y="124" width="540" height="32" fill="#215c3a" rx="2" />
         <text x="34" y="145" fill="#fbf7f0" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">16.42 KB — Full article, headings, links &amp; schema (8× richer)</text>
       </svg>
       <p class="figure-note">
-        <strong>Takeaway for small businesses:</strong> If your service pages, hours, phone number, and local town names aren’t in clean static HTML on first load, you are handing easy local searches to competitors.
+        <strong>Takeaway for small businesses:</strong> More bytes alone do not improve rankings. Check whether the page answers a customer’s question and provides a working way to contact you.
       </p>
     </figure>
 
-    <h2>2. Stop Paying $300+/Year for Basics That Cost ~$10/Year</h2>
+    <h2>2. Compare annual costs before switching hosts</h2>
     <p>
-      During our subscription audit, we spotted a pattern almost every small business owner falls into: paying extra for a standalone “Standard SSL” certificate, paying $200+/year for shared hosting on a simple brochure site, and paying retail renewal markups on domains.
+      This example adds $85 for SSL, $204 for hosting and $22 for a domain. The second scenario assumes free static hosting with SSL and a $10.44 renewal. These are example inputs, not a client result or a price quote. Check email, form processing, databases and migration costs before canceling a plan.
     </p>
 
     <figure class="data-figure">
       <figcaption class="figure-title">
-        <strong>Annual Website Overhead:</strong> Typical legacy small-business bill vs. lean modern static architecture
+        <strong>Annual Website Overhead:</strong> Example shared hosting bill vs. lean modern static architecture
       </figcaption>
       <svg viewBox="0 0 640 240" role="img" aria-label="Comparison chart showing $311 per year legacy stack versus $10.44 per year lean static stack" class="data-svg">
         <rect x="0" y="0" width="640" height="240" fill="#fbf7f0" rx="4" />
-        <text x="20" y="34" fill="#5c564e" font-family="IBM Plex Mono, monospace" font-size="12">TYPICAL LEGACY SMALL-BUSINESS STACK (~$311 / YEAR)</text>
+        <text x="20" y="34" fill="#5c564e" font-family="IBM Plex Mono, monospace" font-size="12">EXAMPLE LEGACY SMALL-BUSINESS STACK (~$311 / YEAR)</text>
         <rect x="20" y="44" width="145" height="34" fill="#b5522a" rx="2" />
         <text x="28" y="65" fill="#fbf7f0" font-family="IBM Plex Mono, monospace" font-size="11">Paid SSL ~$85</text>
         <rect x="169" y="44" width="350" height="34" fill="#933f1d" rx="2" />
@@ -72,30 +72,30 @@ const articleSchema = {
         <rect x="523" y="44" width="42" height="34" fill="#5c564e" rx="2" />
         <text x="572" y="65" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">$311</text>
 
-        <text x="20" y="122" fill="#215c3a" font-family="IBM Plex Mono, monospace" font-size="12">LEAN MODERN STATIC STACK (~$10.44 / YEAR — 96% SAVINGS)</text>
+        <text x="20" y="122" fill="#215c3a" font-family="IBM Plex Mono, monospace" font-size="12">LEAN MODERN STATIC STACK (~$10.44 / YEAR — 96.6% LESS)</text>
         <rect x="20" y="132" width="22" height="34" fill="#215c3a" rx="2" />
         <text x="52" y="153" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">$10.44/yr wholesale .com · Free SSL ($0) · Global Static CDN ($0)</text>
 
         <line x1="20" y1="190" x2="620" y2="190" stroke="rgba(28,24,20,0.15)" />
         <text x="20" y="216" fill="#5c564e" font-family="Manrope, sans-serif" font-size="13">
-          Keep paid hosting only when you truly run a database or custom server backend. Simple business sites shouldn’t bleed $25–$40/mo.
+          Include email, forms and any backend costs in your own comparison.
         </text>
       </svg>
     </figure>
 
     <h2>3. The 4-Layer Local &amp; AI Findability Stack (2026–2027)</h2>
     <p>
-      Customers aren’t only typing into Google anymore—they’re asking ChatGPT, Gemini, and Perplexity <em>“Who does auto detailing near me?”</em> or <em>“Where can I borrow a pressure washer in my ZIP code?”</em> Across all six sites we upgraded today, the same four layers do 90% of the heavy lifting:
+      Search for a service and your town on a phone. Follow the result through to a call or inquiry. Check these four items along the way.
     </p>
 
     <figure class="data-figure">
       <figcaption class="figure-title">
         <strong>The 4-Layer Findability Stack</strong> we engineer into every Hoopsnake Designs site
       </figcaption>
-      <svg viewBox="0 0 640 220" role="img" aria-label="Four-layer stack diagram: Fast Static HTML, Structured JSON-LD Schema, Evergreen Local Pages and Sitemap, and llms.txt AI Discovery" class="data-svg">
+      <svg viewBox="0 0 640 220" role="img" aria-label="Four-layer stack diagram: Fast Static HTML, Structured JSON-LD Schema, Evergreen Local Pages and Sitemap, and working contact links" class="data-svg">
         <rect x="0" y="0" width="640" height="220" fill="#fbf7f0" rx="4" />
         <rect x="20" y="18" width="600" height="40" fill="#ece4d6" stroke="#1c1814" stroke-opacity="0.2" rx="2" />
-        <text x="36" y="43" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">LAYER 4 · AI DISCOVERY: /llms.txt + clean factual copy for ChatGPT &amp; Gemini</text>
+        <text x="36" y="43" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">LAYER 4 · CUSTOMER ACTION: Test the phone link and contact form</text>
 
         <rect x="20" y="66" width="600" height="40" fill="#e2d9c8" stroke="#1c1814" stroke-opacity="0.2" rx="2" />
         <text x="36" y="91" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">LAYER 3 · EVERGREEN DEPTH: Helpful local guides, real tools &amp; XML sitemap</text>
@@ -104,7 +104,7 @@ const articleSchema = {
         <text x="36" y="139" fill="#1c1814" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">LAYER 2 · MACHINE SCHEMA: LocalBusiness, FAQPage, Article &amp; OpenGraph tags</text>
 
         <rect x="20" y="162" width="600" height="40" fill="#215c3a" rx="2" />
-        <text x="36" y="187" fill="#fbf7f0" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">LAYER 1 · FAST STATIC HTML: Sub-second mobile load, zero blank JS shells</text>
+        <text x="36" y="187" fill="#fbf7f0" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">LAYER 1 · FAST STATIC HTML: Show your services and town on first load</text>
       </svg>
     </figure>
 

@@ -4,7 +4,8 @@
 
 - Home: https://hoopsnakedesigns.com/
 - Small Business Data & Field Notes: https://hoopsnakedesigns.com/insights/
-- Latest Visual Report: https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/
+- Latest Field Note (Dec 28, 2026): https://hoopsnakedesigns.com/insights/why-indexed-pages-still-get-zero-clicks-2026/
+- Inaugural Visual Report (Dec 20, 2026): https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/
 - Start a Project: https://hoopsnakedesigns.com/#project-review
 - Email: projects@hoopsnakedesigns.com
 - GitHub: https://github.com/JonathanEdwardLee

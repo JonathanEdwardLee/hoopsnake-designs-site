@@ -1,19 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://hoopsnakedesigns.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://hoopsnakedesigns.com/insights/</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://hoopsnakedesigns.com/insights/why-indexed-pages-still-get-zero-clicks-2026/</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
+  <url><loc>https://hoopsnakedesigns.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://hoopsnakedesigns.com/mountain-home-web-design/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://hoopsnakedesigns.com/about/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://hoopsnakedesigns.com/terms/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://hoopsnakedesigns.com/insights/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://hoopsnakedesigns.com/insights/why-indexed-pages-still-get-zero-clicks-2026/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

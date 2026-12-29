@@ -120,16 +120,16 @@ wait_for_server
 
 status="$(request GET /)"
 assert_status "GET /" 200 "$status"
-assert_body_contains "GET /" "Fast, mobile-first websites"
+assert_body_contains "GET /" "Handcrafted software, creative tools, and independent web worlds."
 assert_body_contains "GET /" "Mountain Home, Arkansas"
 assert_body_contains "GET /" '"@type":"LocalBusiness"'
 assert_body_contains "GET /" "Auto Detailing Guide"
 assert_body_contains "GET /" "My art project"
 assert_body_contains "GET /" "How I Work"
-assert_body_contains "GET /" "Pricing &amp; Scope"
-assert_body_contains "GET /" '$199'
-assert_body_contains "GET /" '$850'
-assert_body_contains "GET /" '$2,500+'
+assert_body_contains "GET /" "Software &amp; Select Commissions"
+assert_body_contains "GET /" "Paper Doll Animation Studio"
+assert_body_contains "GET /" "Free Beta"
+assert_body_contains "GET /" "/paper-doll-studio/"
 assert_body_contains "GET /" "projects@hoopsnakedesigns.com"
 assert_body_contains "GET /" "I'll follow up"
 assert_body_contains "GET /" "https://github.com/JonathanEdwardLee"
@@ -142,6 +142,10 @@ assert_body_not_contains "GET /" "orpheus-deck.webp"
 assert_body_not_contains "GET /" "Owned PIM project"
 assert_body_not_contains "GET /" "No public AI chat"
 assert_body_not_contains "GET /" '$3,500'
+
+status="$(request GET /paper-doll-studio/)"
+assert_status "GET /paper-doll-studio/" 200 "$status"
+assert_body_contains "GET /paper-doll-studio/" "Paper Doll Animation Studio"
 
 css_asset="$(find "$RELEASE/_astro" -maxdepth 1 -type f -name '*.css' | head -1)"
 if [[ -z "$css_asset" ]]; then

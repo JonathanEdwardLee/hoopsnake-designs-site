@@ -36,20 +36,20 @@ describe('HSD-005 first-person voice and credibility', () => {
 
   it('renames overlapping section labels without moving the sections', () => {
     expect(indexSource).toContain('>How I Work<');
-    expect(indexSource).toContain('Pricing &amp; Scope');
+    expect(indexSource).toContain('Software &amp; Select Commissions');
     expect(indexSource).toContain('id="how-we-work"');
     expect(indexSource).toContain('id="working-together"');
     expect(indexSource).not.toContain("How We'll Work Together");
     expect(indexSource).not.toContain('>Working Together<');
   });
 
-  it('uses first-person process, 3-tier offer pricing, and relationship labels', () => {
+  it('uses first-person process, flagship tool beta, and relationship labels', () => {
     expect(siteSource).toContain('I read it myself and reply about next steps.');
     expect(siteSource).toContain("I'll put scope, timeline, deliverables, and investment in writing before I start building.");
-    expect(siteSource).toContain('$199');
-    expect(siteSource).toContain('$850');
-    expect(siteSource).toContain('$2,500+');
+    expect(siteSource).toContain('Paper Doll Animation Studio');
+    expect(siteSource).toContain('Free Beta');
     expect(indexSource).not.toContain('$3,500');
+    expect(indexSource).not.toContain('$199');
     expect(featuredPortfolio.every((item) => item.relationship === 'Independent project')).toBe(true);
     expect(moreWork.find((item) => item.id === 'orpheus-deck')?.relationship).toBe('My Android app');
     expect(moreWork.find((item) => item.id === 'junkfeathers')?.relationship).toBe('My art project');

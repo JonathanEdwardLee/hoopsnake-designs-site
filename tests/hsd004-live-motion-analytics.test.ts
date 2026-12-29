@@ -25,10 +25,9 @@ describe('HSD-004 live motion and analytics', () => {
     expect(navChunk).toContain('href="#project-review">Start a Project');
     expect(navChunk).not.toContain('What I Build');
     expect(navChunk).not.toContain('Working Together');
-    expect(heroChunk).toContain('Start a Project');
-    expect(heroChunk).toContain('See Pricing');
+    expect(heroChunk).toContain('Try Paper Doll Studio (Free Beta)');
+    expect(heroChunk).toContain('Explore Studio Work');
     expect(heroChunk).not.toContain('View Portfolio');
-    expect(heroChunk.match(/Start a Project/g)?.length).toBe(1);
   });
 
   it('makes the emblem independently draggable without replacing the 56s spin', () => {

@@ -20,17 +20,19 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
 <BaseLayout>
   <section class="section-block hero-grid" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Mountain Home, Arkansas · Web Studio</p>
-      <h1 id="hero-title">Fast, mobile-first websites — built clean or fixed fast.</h1>
+      <p class="eyebrow">Independent Software &amp; Creative Studio · Mountain Home, AR</p>
+      <h1 id="hero-title">Handcrafted software, creative tools, and independent web worlds.</h1>
       <p>
-        I'm Jonathan Lee. I build fast, custom websites for local small businesses, musicians, and independent creators — and rescue broken or AI-built sites. You work with me directly.
+        I'm Jonathan Edward Lee. Hoopsnake Designs is my independent studio building original downloadable tools like <strong>Paper Doll Animation Studio</strong>, apps, and web properties — with select custom commissions open by inquiry. You work with me directly.
       </p>
       <div class="hero-actions">
-        <a class="button-primary" href="#project-review">Start a Project</a>
-        <a class="button-secondary" href="#pricing">See Pricing</a>
+        <a class="button-primary" href="/paper-doll-studio/">Try Paper Doll Studio (Free Beta)</a>
+        <a class="button-secondary" href="#portfolio">Explore Studio Work</a>
       </div>
-      <ul class="service-area-list" aria-label="Service areas">
-        {serviceAreas.map((area) => <li>{area}</li>)}
+      <ul class="service-area-list" aria-label="Studio focus">
+        <li>Paper Doll Studio (Beta)</li>
+        <li>8 Live Web &amp; App Properties</li>
+        <li>Mountain Home, AR · Remote Worldwide</li>
       </ul>
     </div>
     <div class="hero-device" aria-hidden="true">
@@ -42,6 +44,39 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="section-block featured-block" id="paper-doll-beta" aria-labelledby="flagship-title" data-reveal>
+    <p class="section-label">Flagship Software · Public Beta</p>
+    <article class="feature-piece layout-utility">
+      <div class="feature-visual">
+        <img
+          class="reveal-image"
+          src="/images/portfolio/paper-doll-studio.png"
+          alt="Paper Doll Animation Studio 16mm tabletop cutout workspace with sprocket filmstrip, Dope Sheet, and live MCP AI bridge"
+          width="1440"
+          height="900"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="feature-copy">
+        <p class="relationship-tag">Hoopsnake Studio Product · Free Web Beta</p>
+        <p class="tech-label">16MM CUTOUT STUDIO · LIVE MCP</p>
+        <h2 id="flagship-title" style="font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin: 0;">Paper Doll Animation Studio</h2>
+        <p>
+          Build stop-motion paper-doll videos without AI video drift or monthly credit bills. Cut photos with Freehand Scissors, auto-slice full-body photos into 6 pinned parts, scan hand drawings on your webcam, connect your own AI via live MCP, and export 1080p MP4s or transparent GIPHY GIFs.
+        </p>
+        <p style="font-size: 0.88rem; opacity: 0.82;">
+          Free public beta adds a small corner watermark on exports. Offline Pro Desktop Edition (watermark-free) coming soon.
+        </p>
+        <div class="hero-actions" style="margin-top: 0.5rem;">
+          <a class="button-primary" href="/paper-doll-studio/">Launch Free Web Beta →</a>
+          <a class="button-secondary" href="#project-review">Pro Edition Updates</a>
+        </div>
+      </div>
+    </article>
   </section>
 
   <span id="featured"></span>
@@ -130,9 +165,9 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
 
   <section class="section-block" id="what-i-build" aria-labelledby="build-title" data-reveal>
     <p class="section-label">What I Build</p>
-    <h2 id="build-title" class="section-title">Websites, fixes, and tools with a clear job.</h2>
+    <h2 id="build-title" class="section-title">Original creative tools, apps, and web worlds with real craft.</h2>
     <p class="section-lead">
-      Whether you need a broken AI-built prototype cleaned up in 48 hours, a fast local business site in a week, or a custom tool built to spec, the work stays direct and practical.
+      Hoopsnake Designs focuses on building independent software and owned digital properties — plus select custom commissions when a project calls for artist-led design and clean engineering.
     </p>
     <div class="capability-list">
       {capabilities.map((item) => (
@@ -201,10 +236,10 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
   <section class="section-block" id="pricing" aria-labelledby="working-title" data-reveal>
     <span id="working-together"></span>
     <span id="launch-system"></span>
-    <p class="section-label">Pricing &amp; Scope</p>
-    <h2 id="working-title" class="section-title">Three clear ways to work together.</h2>
+    <p class="section-label">Software &amp; Select Commissions</p>
+    <h2 id="working-title" class="section-title">Try the studio tools — or commission something original.</h2>
     <p class="section-lead">
-      Start with a 48-hour fix, launch a custom local business site in 7 days, or scope a custom web or mobile tool. I'll put scope, timeline, deliverables, and payment schedule in writing before work begins.
+      Launch Paper Doll Animation Studio free in your browser right now, or reach out for a select custom tool or creator site commission. I'll put scope, timeline, deliverables, and payment schedule in writing before work begins.
     </p>
 
     <div class="offer-grid" data-offer-grid>
@@ -222,25 +257,31 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
           </ul>
           {tier.optionalNote && <p class="offer-optional">{tier.optionalNote}</p>}
           <div class="offer-card__action">
-            <button
-              type="button"
-              class={tier.featured ? 'button-primary offer-cta' : 'button-secondary offer-cta'}
-              data-offer-select
-              data-offer-id={tier.id}
-              data-offer-label={`${tier.price} — ${tier.name}`}
-              data-offer-prefill={tier.prefillLine}
-            >
-              {tier.ctaLabel}
-            </button>
+            {tier.id === 'paper-doll-studio' ? (
+              <a class="button-primary offer-cta" href="/paper-doll-studio/">
+                {tier.ctaLabel}
+              </a>
+            ) : (
+              <button
+                type="button"
+                class="button-secondary offer-cta"
+                data-offer-select
+                data-offer-id={tier.id}
+                data-offer-label={`${tier.price} — ${tier.name}`}
+                data-offer-prefill={tier.prefillLine}
+              >
+                {tier.ctaLabel}
+              </button>
+            )}
           </div>
         </article>
       ))}
     </div>
 
     <div class="working-notes working-notes--row" id="boundaries">
-      <p><strong>Custom, not bloated.</strong> Clean, mobile-first code built to load fast and stay easy to maintain.</p>
+      <p><strong>Tools you own.</strong> Local-first software and clean code without artificial subscription traps.</p>
       <p><strong>Privacy for inquiries.</strong> Use the form or email for project inquiries only. Do not submit passwords, payment details, or sensitive credentials.</p>
-      <p><strong>After launch.</strong> One-time launch is the default. Optional $99/mo care &amp; updates or custom ongoing support are available whenever you want them.</p>
+      <p><strong>Select availability.</strong> My primary focus is building original studio products; I take on a limited number of custom commissions by inquiry.</p>
     </div>
   </section>
 

@@ -43,21 +43,21 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   });
 
   it('answers who, where, what, and next action in the hero', () => {
-    expect(heroChunk).toContain('Mountain Home, Arkansas');
-    expect(heroChunk).toContain('Fast, mobile-first websites');
-    expect(heroChunk).toContain('Start a Project');
+    expect(heroChunk).toContain('Mountain Home, AR');
+    expect(heroChunk).toContain('Handcrafted software, creative tools, and independent web worlds.');
+    expect(heroChunk).toContain('Try Paper Doll Studio (Free Beta)');
     expect(heroChunk).not.toContain('View Portfolio');
     expect(heroChunk).not.toMatch(/\$3,500/);
   });
 
-  it('places portfolio proof before the 3-tier offer ladder', () => {
+  it('places portfolio proof before the studio software & select commission cards', () => {
     expect(indexSource.indexOf('id="portfolio"')).toBeLessThan(indexSource.indexOf('id="more-work"'));
     expect(indexSource.indexOf('id="more-work"')).toBeLessThan(indexSource.indexOf('id="pricing"'));
     expect(indexSource).toContain('id="portfolio-title"');
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
-    expect(siteSource).toContain('$199');
-    expect(siteSource).toContain('$850');
-    expect(siteSource).toContain('$2,500+');
+    expect(siteSource).toContain('Free Beta');
+    expect(siteSource).toContain('Paper Doll Animation Studio');
+    expect(siteSource).toContain('Select');
     expect(indexSource).not.toContain('$3,500');
   });
 

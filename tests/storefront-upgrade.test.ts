@@ -24,39 +24,34 @@ describe('Storefront upgrade: local SEO, 3-tier offer ladder, and 3-field form',
     expect(serviceAreas).toContain('US Remote');
   });
 
-  it('replaces the $3,500 wall with the 3-tier productized offer ladder', () => {
+  it('positions Hoopsnake Designs around Paper Doll Animation Studio Beta and select commissions', () => {
     expect(offerTiers).toHaveLength(3);
-    expect(offerTiers.map((tier) => tier.price)).toEqual(['$199', '$850', '$2,500+']);
-    expect(offerTiers[0]?.name).toContain('48-Hour Website / AI-App Polish & Fix');
-    expect(offerTiers[1]?.badge).toBe('Most Popular');
-    expect(offerTiers[1]?.name).toContain('7-Day Local Business or Creator Launch Site');
-    expect(offerTiers[1]?.optionalNote).toContain('$99/mo');
-    expect(offerTiers[2]?.name).toContain('Custom Web App, Interactive Tool, or Small-Business Workflow');
+    expect(offerTiers.map((tier) => tier.price)).toEqual(['Free Beta', 'Custom', 'Select']);
+    expect(offerTiers[0]?.name).toContain('Paper Doll Animation Studio');
+    expect(offerTiers[0]?.badge).toBe('Flagship Tool');
+    expect(offerTiers[1]?.name).toContain('Custom Creative Tool');
+    expect(offerTiers[2]?.name).toContain('Independent Creator');
+    expect(indexSource).toContain('href="/paper-doll-studio/"');
     expect(indexSource).toContain('data-offer-select');
     expect(formScript).toContain('[data-offer-select]');
     expect(indexSource).not.toContain('$3,500');
+    expect(indexSource).not.toContain('$99/mo');
   });
 
-  it('highlights local small businesses and musicians/creators cleanly in hero and in full detail on the $850 tier', () => {
+  it('highlights Paper Doll Animation Studio Beta and independent creative software in the hero', () => {
     const heroChunk = indexSource.slice(0, indexSource.indexOf('id="featured"'));
-    const launchTier = offerTiers[1];
-    const launchTierCopy = `${launchTier?.summary ?? ''} ${(launchTier?.highlights ?? []).join(' ')}`;
+    const creatorTier = offerTiers[2];
+    const creatorTierCopy = `${creatorTier?.summary ?? ''} ${(creatorTier?.highlights ?? []).join(' ')}`;
 
-    expect(heroChunk).toContain('Mountain Home, Arkansas · Web Studio');
-    expect(heroChunk).toContain('local small businesses');
-    expect(heroChunk).toContain('musicians');
-    expect(heroChunk).toContain('independent creators');
-    expect(heroChunk).toContain('broken or AI-built sites');
+    expect(heroChunk).toContain('Independent Software &amp; Creative Studio');
+    expect(heroChunk).toContain('Paper Doll Animation Studio');
+    expect(heroChunk).toContain('/paper-doll-studio/');
+    expect(heroChunk).not.toContain('Bolt');
 
-    expect(launchTierCopy).toContain('local small businesses');
-    expect(launchTierCopy).toContain('Mountain Home');
-    expect(launchTierCopy).toContain('Twin Lakes');
-    expect(launchTierCopy).toContain('Ozarks');
-    expect(launchTierCopy).toContain('musicians, bands');
-    expect(launchTierCopy).toContain('EPKs');
-    expect(launchTierCopy).toContain('gig calendars');
-    expect(launchTierCopy).toContain('audio/video embeds');
-    expect(launchTierCopy).toContain('merch links');
+    expect(creatorTierCopy).toContain('Mountain Home');
+    expect(creatorTierCopy).toContain('Twin Lakes');
+    expect(creatorTierCopy).toContain('Musicians');
+    expect(creatorTierCopy).toContain('EPKs');
   });
 
   it('includes build-safe About portrait slot and polished layout rules', () => {

@@ -158,88 +158,88 @@ export type OfferTier = {
 
 export const offerTiers: readonly OfferTier[] = [
   {
-    id: 'polish-fix',
-    price: '$199',
-    turnaround: '48-hour turnaround',
-    name: '48-Hour Website / AI-App Polish & Fix',
-    summary:
-      'Fix broken mobile layouts, contact forms, dead links, typography, or Bolt/Lovable/Cursor/v0 prototypes fast.',
-    highlights: [
-      'Mobile layout, spacing, and typography cleanup',
-      'Broken contact forms, dead links, and UI bugs fixed',
-      'Fast rescue for Bolt, Lovable, Cursor, or v0 prototypes',
-    ],
-    ctaLabel: 'Book the $199 Fix',
-    prefillLine: 'Interested in: $199 — 48-Hour Website / AI-App Polish & Fix',
-  },
-  {
-    id: 'launch-site',
-    price: '$850',
-    turnaround: '7-day turnaround',
-    name: '7-Day Local Business or Creator Launch Site',
-    badge: 'Most Popular',
+    id: 'paper-doll-studio',
+    price: 'Free Beta',
+    turnaround: 'Public Web Demo',
+    name: 'Paper Doll Animation Studio',
+    badge: 'Flagship Tool',
     featured: true,
     summary:
-      'Built for Mountain Home / Twin Lakes / Ozarks local small businesses — and musicians, bands, and independent creators nationwide.',
+      '16mm tabletop cutout & stop-motion studio with Freehand Scissors, Full-Body Auto-Slicer, Webcam Paper Scanner, Live MCP AI control, and offline MP4/GIF export.',
     highlights: [
-      'Custom 1–5 page mobile-first site (no bloated template)',
-      'Local businesses: tap-to-call, working contact form, and Google-ready local SEO',
-      'Musicians, bands & creators: EPKs, gig calendars, audio/video embeds, and merch links',
+      'Free public web beta (includes small corner demo watermark on exports)',
+      'Connect Claude, Cursor, or Antigravity via live MCP — or animate by hand',
+      'Pro Desktop Edition (watermark-free + offline installer) coming soon',
     ],
-    optionalNote: 'Optional $99/mo care & updates retainer',
-    ctaLabel: 'Start the $850 Launch Site',
-    prefillLine: 'Interested in: $850 — 7-Day Local Business or Creator Launch Site',
+    optionalNote: 'Try it live right now at hoopsnakedesigns.com/paper-doll-studio/',
+    ctaLabel: 'Launch Free Web Beta',
+    prefillLine: 'Interested in: Paper Doll Animation Studio Pro Edition / Early Access',
   },
   {
-    id: 'custom-build',
-    price: '$2,500+',
+    id: 'custom-tool',
+    price: 'Custom',
     turnaround: 'Scoped in writing',
-    name: 'Custom Web App, Interactive Tool, or Small-Business Workflow',
+    name: 'Custom Creative Tool, Interactive App, or MCP Workflow',
     summary:
-      'Calculators, searchable directories, custom integrations, or Android and web apps built for a specific job.',
+      'Standalone desktop/web tools, interactive directories, games, or native Android apps built with artist-led craft and zero bloat.',
     highlights: [
-      'Calculators, directories, and custom business workflows',
-      'Focused third-party integrations and publishing tools',
-      'Custom web apps or native Android apps with written scope',
+      'Interactive utilities, calculators, and searchable directories',
+      'MCP-connected creative tools and deterministic local-first apps',
+      'Written scope, timeline, and full ownership before work begins',
     ],
-    ctaLabel: 'Scope a Custom Build',
-    prefillLine: 'Interested in: $2,500+ — Custom Web App, Interactive Tool, or Small-Business Workflow',
+    ctaLabel: 'Inquire About a Custom Tool',
+    prefillLine: 'Interested in: Custom Creative Tool / Interactive App Commission',
+  },
+  {
+    id: 'creator-site',
+    price: 'Select',
+    turnaround: 'Limited slots',
+    name: 'Independent Creator, Artist, or Local Business Site',
+    summary:
+      'Distinctive, art-directed websites for musicians, authors, makers, and Ozarks businesses who want genuine visual identity — not a generic template.',
+    highlights: [
+      'Custom mobile-first design with clean typography and zero monthly lock-in',
+      'Musicians & creators: EPKs, audio/video showcases, direct merch/book funnels',
+      'Local Ozarks businesses: Mountain Home, Twin Lakes, and regional visibility',
+    ],
+    ctaLabel: 'Request Select Commission',
+    prefillLine: 'Interested in: Select Website / Visual Identity Commission',
   },
 ] as const;
 
 export const capabilities = [
   {
-    title: 'Fast fixes & AI-app rescue',
-    copy: 'Cleanup for broken mobile layouts, contact forms, dead links, or Bolt, Lovable, Cursor, and v0 prototypes that need real engineering.',
+    title: 'Downloadable creative software',
+    copy: 'Local-first, tactile tools like Paper Doll Animation Studio — built for artists, musicians, and storytellers who want physical craft without monthly subscription traps.',
   },
   {
-    title: 'Local business & creator sites',
-    copy: 'Custom mobile-first sites for Mountain Home / Twin Lakes / Ozarks small businesses (tap-to-call, forms, local SEO) and musicians, bands, and independent creators (EPKs, gig calendars, audio/video embeds, merch links).',
+    title: 'AI-connected (MCP) studio tools',
+    copy: 'Real Model Context Protocol bridges that let creators chat naturally with their own AI to direct cameras, puppets, and timelines while keeping 100% hand control.',
   },
   {
-    title: 'Web apps & directories',
-    copy: 'Focused calculators, searchable directories, and product interfaces when the job and audience are clear enough to build against.',
+    title: 'Independent web worlds & directories',
+    copy: 'Original owned properties — from 50-state Route 66 directories and regional Ozarks hubs to x402 pay-per-call API storefronts and playful character arcades.',
   },
   {
-    title: 'Mobile apps',
-    copy: 'Native and mobile-product work when a phone is the right place for the tool, not just a shrunk website.',
+    title: 'Audio & mobile apps (via Junkfeathers)',
+    copy: 'Native Android audio tools like Orpheus Deck and creative music-tech experiments built for real musicians.',
   },
   {
-    title: 'Custom tools / integrations',
-    copy: 'Bounded small-business workflows, publishing systems, and one well-chosen integration instead of a pile of extras.',
+    title: 'Select custom commissions',
+    copy: 'When the fit is right, I take on select custom interactive tools, artist websites, and data-driven web builds — scoped clearly in writing.',
   },
 ] as const;
 
 export const processStages = [
   {
     number: '01',
-    title: 'Send a note',
-    copy: "Pick a package or send a quick note below — or email me directly. I read it myself and reply about next steps.",
+    title: 'Try the work',
+    copy: 'Test Paper Doll Animation Studio live or browse the 8 public projects above to see the craft firsthand.',
   },
   {
     number: '02',
-    title: 'Confirm scope',
-    copy: "For $199 fixes and $850 launch sites we align quickly on what's included. For custom builds we talk through goals and constraints.",
+    title: 'Send a note',
+    copy: "Have a custom tool, app, or select site commission in mind? Send a short note below — I read it myself and reply about next steps.",
   },
   {
     number: '03',
@@ -248,7 +248,7 @@ export const processStages = [
   },
   {
     number: '04',
-    title: 'Build + Launch',
-    copy: 'I build, test on mobile, review with you, and launch. Optional $99/mo care & updates or separate custom scopes are available after launch.',
+    title: 'Build + Ship',
+    copy: 'I design, build, test on desktop and mobile, and hand over clean code you own outright — with zero forced monthly retainers.',
   },
 ] as const;

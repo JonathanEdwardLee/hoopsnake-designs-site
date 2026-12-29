@@ -196,9 +196,9 @@ a:hover { color: var(--hsd-accent-strong); }
 .feature-visual img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: top center;
+  object-position: center;
 }
 .feature-copy { display: grid; gap: 0.7rem; max-width: 42ch; }
 .feature-copy h3, .portfolio-body h3, .capability-row h3 {
@@ -241,9 +241,9 @@ a:hover { color: var(--hsd-accent-strong); }
 .portfolio-visual img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
 }
 .portfolio-entry.layout-directory .portfolio-visual img {
   object-fit: contain;

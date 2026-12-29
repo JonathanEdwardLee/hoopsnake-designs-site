@@ -55,7 +55,7 @@ export const portfolioItems: PortfolioItem[] = [
     image: '/images/portfolio/agent-mercantile.webp',
     imageAlt: 'Agent Mercantile 3-view collage: x402 API storefront, VM12 Token Risk Preflight machine, and mobile view',
     featured: true,
-    layout: 'mono',
+    layout: 'utility',
   },
   {
     id: 'ozarkskey',

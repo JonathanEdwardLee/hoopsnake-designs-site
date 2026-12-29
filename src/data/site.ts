@@ -165,11 +165,11 @@ export const offerTiers: readonly OfferTier[] = [
     badge: 'Flagship Tool',
     featured: true,
     summary:
-      '16mm tabletop cutout & stop-motion studio with Freehand Scissors, Full-Body Auto-Slicer, Webcam Paper Scanner, Live MCP AI control, and offline MP4/GIF export.',
+      'Browser-based stop-motion paper doll studio with outfit/expression swaps, freehand photo cutting, music & lyric sync, autosave, and offline MP4/GIF export.',
     highlights: [
-      'Free public web beta (includes small corner demo watermark on exports)',
-      'Connect Claude, Cursor, or Antigravity via live MCP — or animate by hand',
-      'Pro Desktop Edition (watermark-free + offline installer) coming soon',
+      'Free public web beta with 1860s museum paper doll demo + real audio',
+      'Upload any song (MP3/WAV) or record your mic for beat & lip-sync shorts',
+      'Autosaves locally in your browser; watermark-free Pro edition planned later',
     ],
     optionalNote: 'Try it live right now at hoopsnakedesigns.com/paper-doll-studio/',
     ctaLabel: 'Launch Free Web Beta',

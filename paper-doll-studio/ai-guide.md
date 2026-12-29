@@ -1,4 +1,4 @@
-# Paper Doll Animation Studio — AI Director Guide
+# Paper Doll Animation Studio - AI Director Guide
 
 **Live App:** https://hoopsnakedesigns.com/paper-doll-studio/  
 **Maker:** Hoopsnake Designs (Jonathan Edward Lee)
@@ -21,7 +21,7 @@ Whenever the user asks you to **generate or update the animation**, return **ONE
   "lamp": { "x": 0.28, "y": 0.14, "shadowStrength": 0.8 },
   "shots": [
     {
-      "name": "Shot 1 · Establishing",
+      "name": "Shot 1 - Establishing",
       "startTime": 0,
       "camX": 0,
       "camY": 0,
@@ -48,7 +48,7 @@ Whenever the user asks you to **generate or update the animation**, return **ONE
 ```
 
 ### Rules for Great Cutout Direction
-1. **Use exact `partId` values** from the user's cast list — never invent part IDs.
+1. **Use exact `partId` values** from the user's cast list - never invent part IDs.
 2. **Keep captions punchy** (<= 10 words per cue) and pick 1 strong `accentWord` to highlight in crimson ink.
 3. **Sync gestures & shot cuts to beat timestamps** when provided.
 4. **Use `swapIndex`** to change facial expressions or outfits on parts that have multiple swaps.

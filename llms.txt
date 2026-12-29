@@ -1,9 +1,12 @@
 # Hoopsnake Designs
 
-> Independent web design, data visualization, and engineering studio by Jonathan Edward Lee in Mountain Home, Arkansas—serving local small businesses across Twin Lakes & the Ozarks, musicians, and independent creators nationwide.
+> Independent creative software, stop-motion animation tools, and web studio by Jonathan Edward Lee in Mountain Home, Arkansas—building original downloadable products and owned web worlds, with select custom commissions open by inquiry.
 
-## Studio Pages & Services
-- [Home — Portfolio & Flat-Rate Pricing](https://hoopsnakedesigns.com/): $199 48-hour fix, $850 7-day launch site, and $2,500+ custom web apps.
+## Flagship Studio Software
+- [Paper Doll Animation Studio (Free Public Web Beta)](https://hoopsnakedesigns.com/paper-doll-studio/): 16mm tabletop cutout & stop-motion studio with Freehand Scissors, Full-Body Auto-Slicer, Webcam Paper Scanner, Live MCP AI Server control, Dope Sheet, and offline MP4/GIF export (watermarked beta; Pro Desktop Edition coming soon).
+
+## Studio Pages
+- [Home — Studio Showcase & Select Commissions](https://hoopsnakedesigns.com/): Paper Doll Animation Studio Beta, 8 live public projects, and select custom tool/site commissions.
 - [Mountain Home, AR Web Design](https://hoopsnakedesigns.com/mountain-home-web-design/): Dedicated local web design guide for Mountain Home, Bull Shoals, Norfork, and the Twin Lakes Ozarks.
 - [Small Business Data & Field Notes](https://hoopsnakedesigns.com/insights/): Visual research reports on local SEO and web performance.
 - [Field Note #2: Why Indexed Pages Still Get Zero Clicks](https://hoopsnakedesigns.com/insights/why-indexed-pages-still-get-zero-clicks-2026/): Search Console CTR audit and visual breakdown.

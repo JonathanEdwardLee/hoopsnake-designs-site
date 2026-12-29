@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { offerTiers, serviceAreas } from '@/data/site';
+---
+
+<BaseLayout
+  title="Mountain Home, AR Web Design & Small Business Websites | Hoopsnake Designs"
+  description="Fast, mobile-first web design and 48-hour site fixes in Mountain Home, Bull Shoals, Norfork, and the Twin Lakes Ozarks — transparent flat pricing ($199, $850, $2,500+)."
+  canonicalPath="/mountain-home-web-design/"
+>
+  <article class="section">
+    <p class="eyebrow">Local Studio · Baxter County &amp; Twin Lakes</p>
+    <h1>Web Design for Mountain Home, Bull Shoals &amp; Ozarks Small Businesses</h1>
+    <p class="lede">
+      Most local small-business sites in the Twin Lakes area load slowly on phones, hide their phone number, or trap
+      owners in bloated monthly website builders. Hoopsnake Designs builds clean, fast, mobile-first websites with
+      transparent flat pricing and zero agency fluff.
+    </p>
+    <p>
+      <strong>Areas served in person &amp; remotely:</strong> {serviceAreas.join(' · ')}
+    </p>
+
+    <section class="section" aria-labelledby="local-pricing-heading">
+      <h2 id="local-pricing-heading">Transparent Flat-Rate Packages</h2>
+      <div class="local-tier-grid">
+        {
+          offerTiers.map((tier) => (
+            <div class="local-tier-card">
+              <p class="eyebrow">{tier.turnaround}</p>
+              <h3>{tier.price} — {tier.name}</h3>
+              <p>{tier.summary}</p>
+              <ul>
+                {tier.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+              <p><a class="button" href="/#project-review">{tier.ctaLabel} →</a></p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Why Local Ozarks Businesses Pick a Custom Static Site</h2>
+      <ul>
+        <li><strong>Instant mobile loading:</strong> Tourists on Bull Shoals or Norfork Lake cellular connections get your hours, map, and tap-to-call button immediately.</li>
+        <li><strong>Built for Google &amp; AI search:</strong> Structured LocalBusiness JSON-LD, clean sitemaps, and real service descriptions so ChatGPT, Google, and Maps understand what you do.</li>
+        <li><strong>You own your site:</strong> No locked-in proprietary template fees or surprise redesign bills.</li>
+      </ul>
+      <p>
+        <a class="button" href="/#project-review">Request a Free 15-Minute Project Review →</a>
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .local-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .local-tier-card {
+    padding: 1.35rem;
+    border: 1px solid var(--border, #d8d3c9);
+    border-radius: 14px;
+    background: var(--surface, #fff);
+  }
+  .local-tier-card h3 { margin-top: 0.25rem; }
+  .local-tier-card ul { padding-left: 1.2rem; }
+</style>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contactEmail } from '@/data/site';
+---
+
+<BaseLayout
+  title="About Hoopsnake Designs | Jonathan Edward Lee — Mountain Home, AR"
+  description="Meet Jonathan Edward Lee, founder of Hoopsnake Designs — an artist-led web design, data visualization, and software studio in Mountain Home, Arkansas."
+  canonicalPath="/about/"
+>
+  <article class="section">
+    <p class="eyebrow">About the Studio</p>
+    <h1>Artist-Led Web Design &amp; Practical Engineering</h1>
+    <p class="lede">
+      Hoopsnake Designs is an independent web design and software studio founded by Jonathan Edward Lee in Mountain
+      Home, Arkansas. We build distinct, fast, mobile-first websites, visual data reports, interactive directories, and
+      custom web tools — never cookie-cutter AI templates.
+    </p>
+    <h2>What Makes Our Work Different</h2>
+    <ul>
+      <li><strong>Visual range with real craft:</strong> From vintage Route 66 screenprint directories and playful infographic finders to clean developer APIs and offline-first reading apps.</li>
+      <li><strong>Built for both humans and AI discovery:</strong> Semantic HTML, verified structured data, fast Core Web Vitals, and clean mobile layouts on every launch.</li>
+      <li><strong>Direct communication:</strong> You work directly with the designer and builder — no account-manager handoffs.</li>
+    </ul>
+    <p>
+      Ready to talk through a website fix, launch site, or custom tool? Start on our{' '}
+      <a href="/#project-review">project review form</a> or email{' '}
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+    </p>
+  </article>
+</BaseLayout>

@@ -92,8 +92,8 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
                 class="reveal-image"
                 src={item.image}
                 alt={item.imageAlt}
-                width="1280"
-                height="720"
+                width="1600"
+                height="900"
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchpriority={index === 0 ? 'high' : undefined}
@@ -114,7 +114,7 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
       {moreWork.map((item) => (
         <article class={`portfolio-entry layout-${item.layout}`} data-reveal>
           <div class="portfolio-visual">
-            <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" width="640" height="400" />
+            <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" width="1600" height="900" />
           </div>
           <div class="portfolio-body">
             <p class="relationship-tag">{item.relationship}</p>

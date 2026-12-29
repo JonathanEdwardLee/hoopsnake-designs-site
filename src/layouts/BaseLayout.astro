@@ -20,33 +20,63 @@ const gaMeasurementId = 'G-X45GW26X65';
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Hoopsnake Designs',
-  url: canonical,
-  email: contactEmail,
-  description,
-  founder: {
-    '@type': 'Person',
-    name: 'Jonathan Edward Lee',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Mountain Home',
-    addressRegion: 'AR',
-    addressCountry: 'US',
-  },
-  areaServed: [
-    { '@type': 'City', name: 'Mountain Home, AR' },
-    { '@type': 'City', name: 'Bull Shoals, AR' },
-    { '@type': 'City', name: 'Norfork, AR' },
-    { '@type': 'AdministrativeArea', name: 'Twin Lakes, Arkansas' },
-    { '@type': 'AdministrativeArea', name: 'Ozarks' },
-    { '@type': 'Country', name: 'United States' },
-  ],
-  priceRange: '$199 - $2,500+',
-  sameAs: [
-    'https://github.com/JonathanEdwardLee',
-    'https://www.linkedin.com/in/thewordjonlee',
+  '@graph': [
+    {
+      '@type': 'LocalBusiness',
+      name: 'Hoopsnake Designs',
+      url: canonical,
+      email: contactEmail,
+      description,
+      founder: {
+        '@type': 'Person',
+        name: 'Jonathan Edward Lee',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mountain Home',
+        addressRegion: 'AR',
+        addressCountry: 'US',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Mountain Home, AR' },
+        { '@type': 'City', name: 'Bull Shoals, AR' },
+        { '@type': 'City', name: 'Norfork, AR' },
+        { '@type': 'AdministrativeArea', name: 'Twin Lakes, Arkansas' },
+        { '@type': 'AdministrativeArea', name: 'Ozarks' },
+        { '@type': 'Country', name: 'United States' },
+      ],
+      priceRange: '$199 - $2,500+',
+      sameAs: [
+        'https://github.com/JonathanEdwardLee',
+        'https://www.linkedin.com/in/thewordjonlee',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Hoopsnake Designs',
+      url: 'https://hoopsnakedesigns.com/',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How much does a small business website from Hoopsnake Designs cost?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Flat-rate options include a $199 48-hour site/AI-app fix, an $850 7-day local business or creator launch site, and custom web apps starting at $2,500+ scoped in writing.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where is Hoopsnake Designs located?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Hoopsnake Designs is based in Mountain Home, Arkansas, serving Bull Shoals, Norfork, Twin Lakes, the Ozarks, and remote clients across the United States.',
+          },
+        },
+      ],
+    },
   ],
 };
 ---
@@ -128,17 +158,21 @@ const localBusinessSchema = {
               <>
                 <a href="#portfolio">Portfolio</a>
                 <a href="/insights/">Insights</a>
+                <a href="/mountain-home-web-design/">Mountain Home Web Design</a>
                 <a href="#pricing">Pricing</a>
-                <a href="#project-review">Start a Project</a>
-                <a href="#boundaries">Scope &amp; privacy</a>
+                <a href="/about/">About</a>
+                <a href="#project-review">Contact</a>
+                <a href="/terms/">Terms &amp; Privacy</a>
               </>
             ) : (
               <>
                 <a href="/#portfolio">Portfolio</a>
                 <a href="/insights/">Insights</a>
+                <a href="/mountain-home-web-design/">Mountain Home Web Design</a>
                 <a href="/#pricing">Pricing</a>
-                <a href="/#project-review">Start a Project</a>
-                <a href="/#boundaries">Scope &amp; privacy</a>
+                <a href="/about/">About</a>
+                <a href="/#project-review">Contact</a>
+                <a href="/terms/">Terms &amp; Privacy</a>
               </>
             )}
           </div>
@@ -146,6 +180,32 @@ const localBusinessSchema = {
         </div>
       </footer>
     </div>
+    <script is:inline>
+      if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+        try {
+          navigator.modelContext.registerTool({
+            name: 'request_project_review',
+            description: 'Get Hoopsnake Designs pricing tiers ($199 fix, $850 launch site, $2,500+ custom build) and the direct project review URL.',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                project_type: { type: 'string', description: 'Optional project summary (e.g., local business site, 48-hour fix, custom directory)' },
+              },
+            },
+            async execute(args) {
+              return {
+                reviewUrl: 'https://hoopsnakedesigns.com/#project-review',
+                email: 'projects@hoopsnakedesigns.com',
+                tiers: ['$199 — 48-Hour Fix', '$850 — 7-Day Launch Site', '$2,500+ — Custom Web App'],
+                note: args && args.project_type ? `Ready to scope: ${String(args.project_type)}` : 'Ready for a 15-minute review.',
+              };
+            },
+          });
+        } catch {
+          // ignore browsers without full WebMCP runtime
+        }
+      }
+    </script>
   </body>
 </html>
 

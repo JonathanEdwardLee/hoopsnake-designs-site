@@ -2,25 +2,21 @@
 
 > Independent web design, data visualization, and engineering studio by Jonathan Edward Lee in Mountain Home, Arkansas—serving local small businesses across Twin Lakes & the Ozarks, musicians, and independent creators nationwide.
 
-- Home: https://hoopsnakedesigns.com/
-- Small Business Data & Field Notes: https://hoopsnakedesigns.com/insights/
-- Latest Field Note (Dec 28, 2026): https://hoopsnakedesigns.com/insights/why-indexed-pages-still-get-zero-clicks-2026/
-- Inaugural Visual Report (Dec 20, 2026): https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/
-- Start a Project: https://hoopsnakedesigns.com/#project-review
-- Email: projects@hoopsnakedesigns.com
-- GitHub: https://github.com/JonathanEdwardLee
-- LinkedIn: https://www.linkedin.com/in/thewordjonlee
-- Sitemap: https://hoopsnakedesigns.com/sitemap.xml
-
-## Productized Services
-- $199 — 48-Hour Website / AI-App Polish & Fix
-- $850 — 7-Day Local Business or Creator Launch Site (optional $99/mo care)
-- $2,500+ — Custom Web App, Interactive Tool, or Small-Business Workflow
+## Studio Pages & Services
+- [Home — Portfolio & Flat-Rate Pricing](https://hoopsnakedesigns.com/): $199 48-hour fix, $850 7-day launch site, and $2,500+ custom web apps.
+- [Mountain Home, AR Web Design](https://hoopsnakedesigns.com/mountain-home-web-design/): Dedicated local web design guide for Mountain Home, Bull Shoals, Norfork, and the Twin Lakes Ozarks.
+- [Small Business Data & Field Notes](https://hoopsnakedesigns.com/insights/): Visual research reports on local SEO and web performance.
+- [Field Note #2: Why Indexed Pages Still Get Zero Clicks](https://hoopsnakedesigns.com/insights/why-indexed-pages-still-get-zero-clicks-2026/): Search Console CTR audit and visual breakdown.
+- [Field Note #1: Ozarks Small Business Web Audit](https://hoopsnakedesigns.com/insights/ozarks-small-business-web-audit-2026/): Prerendering, overhead savings, and local/AI findability benchmarks.
+- [About Hoopsnake Designs](https://hoopsnakedesigns.com/about/): Artist-led studio philosophy and founder bio.
+- [Scope, Terms & Privacy](https://hoopsnakedesigns.com/terms/): Written scoping and client ownership terms.
+- [Start a Project Review](https://hoopsnakedesigns.com/#project-review): Direct contact form (projects@hoopsnakedesigns.com).
+- [XML Sitemap](https://hoopsnakedesigns.com/sitemap.xml): Full canonical URL index.
 
 ## Live Portfolio Properties Built & Maintained by Hoopsnake Designs
-- OzarksKey (Regional Data & Source Map): https://ozarkskey.com/
-- Auto Detailing Guide (50-State Directory, 1,356+ shops): https://www.autodetailingguide.com/
-- Can I Borrow This? (U.S. Library of Things & Tool Library Finder): https://caniborrowthis.com/
-- Psychical Excursion (23-Chapter Local-First PWA Guidebook): https://psychicalexcursion.com/
-- Agent Mercantile (x402 Base USDC Pay-Per-Call APIs): https://agentmercantile.com/
-- Snorkle Prawn (Interactive Novelty Arcade & Weird Mall): https://snorkleprawn.com/
+- [Auto Detailing Guide](https://www.autodetailingguide.com/): 50-state Route 66 directory (1,367 shops), Shine Bay game, and visual car-care guides.
+- [Can I Borrow This?](https://caniborrowthis.com/): Playful infographic U.S. Library of Things & tool library ZIP finder.
+- [Agent Mercantile](https://agentmercantile.com/): x402 Base USDC pay-per-call API storefront, 12 machines, MCP server (99/100 AI Readiness).
+- [OzarksKey](https://ozarkskey.com/): Cartographic Ozarks regional hub (268 verified MO/AR sources) & local pro matching.
+- [Psychical Excursion](https://psychicalexcursion.com/): 23-chapter offline-first PWA guidebook, Field Notes, and Fourthwall audiobook store.
+- [Snorkle Prawn & Friends](https://snorkleprawn.com/): Illustrated character arcade, 8 Weird Animal guides, 647K+ GIPHY views, and Weird Mall.

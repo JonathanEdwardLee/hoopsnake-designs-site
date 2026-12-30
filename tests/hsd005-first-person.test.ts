@@ -22,7 +22,7 @@ describe('HSD-005 first-person voice and credibility', () => {
     expect(indexSource).not.toContain('Inquiries are read by Jonathan');
     expect(formSource).toContain("I'll follow up");
     expect(formSource).not.toContain('Jonathan will follow up');
-    expect(layoutSource).toContain('I design and build fast, mobile-first websites');
+    expect(layoutSource).toContain('I build small electronics projects');
   });
 
   it('adds GitHub and LinkedIn as visible About text links', () => {
@@ -36,7 +36,7 @@ describe('HSD-005 first-person voice and credibility', () => {
 
   it('renames overlapping section labels without moving the sections', () => {
     expect(indexSource).toContain('>How I Work<');
-    expect(indexSource).toContain('Software &amp; Select Commissions');
+    expect(indexSource).toContain('Services &amp; pricing');
     expect(indexSource).toContain('id="how-we-work"');
     expect(indexSource).toContain('id="working-together"');
     expect(indexSource).not.toContain("How We'll Work Together");
@@ -44,7 +44,7 @@ describe('HSD-005 first-person voice and credibility', () => {
   });
 
   it('uses first-person process, flagship tool beta, and relationship labels', () => {
-    expect(siteSource).toContain('I read it myself and reply about next steps.');
+    expect(siteSource).toContain('Send a part number');
     expect(siteSource).toContain("I'll put scope, timeline, deliverables, and investment in writing before I start building.");
     expect(siteSource).toContain('Paper Doll Animation Studio');
     expect(siteSource).toContain('Free Beta');

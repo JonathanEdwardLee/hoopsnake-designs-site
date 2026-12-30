@@ -1,3 +1,4 @@
+import { track } from './analytics';
 import { validateClientForm } from '@/lib/form-validation';
 
 const root = document.querySelector<HTMLElement>('[data-review-root]');
@@ -14,6 +15,7 @@ if (root) {
   const nameInput = form?.querySelector<HTMLInputElement>('[name="name"]');
   const messageInput = form?.querySelector<HTMLTextAreaElement>('[name="message"]');
 
+  let service = 'general';
   let activePrefillPrefix = '';
 
   const setStatus = (message: string, tone: 'neutral' | 'success' | 'error' = 'neutral') => {
@@ -115,11 +117,21 @@ if (root) {
       const label = button.dataset.offerLabel?.trim() ?? '';
       const prefill = button.dataset.offerPrefill?.trim() ?? label;
       if (!label) return;
+      service = button.dataset.offerId || 'general';
+      track('service_selected', service);
       selectOfferTier(label, prefill);
     });
   });
 
+  const initialService = new URLSearchParams(location.search).get('service');
+  if (initialService) {
+    const choice = [...document.querySelectorAll<HTMLButtonElement>('[data-offer-select]')]
+      .find(button => button.dataset.offerId === initialService);
+    choice?.click();
+  }
+
   clearTierButton?.addEventListener('click', () => {
+    service = 'general';
     if (tierInput) tierInput.value = '';
     if (tierBanner) tierBanner.hidden = true;
     if (tierLabelNode) tierLabelNode.textContent = '';
@@ -169,7 +181,8 @@ if (root) {
 
       const result = (await response.json()) as { ok?: boolean; code?: string };
 
-      if (result.ok && result.code === 'received') {
+      if (response.ok && result.ok && result.code === 'received') {
+        track('generate_lead', service);
         form.hidden = true;
         if (tierBanner) tierBanner.hidden = true;
         if (success) success.hidden = false;
@@ -177,6 +190,7 @@ if (root) {
         return;
       }
 
+      track('inquiry_error', service);
       if (result.code === 'rate_limited') {
         setStatus('Too many submissions right now. Please try again later or email projects@hoopsnakedesigns.com.', 'error');
         return;
@@ -184,6 +198,7 @@ if (root) {
 
       setStatus('Message could not be sent right now. Please try again or email projects@hoopsnakedesigns.com.', 'error');
     } catch {
+      track('inquiry_error', service);
       setStatus('Message could not be sent right now. Please try again or email projects@hoopsnakedesigns.com.', 'error');
     } finally {
       submitButton.disabled = false;

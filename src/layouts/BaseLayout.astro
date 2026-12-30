@@ -1,6 +1,6 @@
 ---
 import HoopsnakeMark from '@/components/HoopsnakeMark.astro';
-import { contactEmail } from '@/data/site';
+import { contactEmail, priceList } from '@/data/site';
 
 interface Props {
   title?: string;
@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'Hoopsnake Designs — Mountain Home, AR Web Design, Site Fixes & Custom Apps | Jonathan Edward Lee',
-  description = 'I design and build fast, mobile-first websites for local small businesses in Mountain Home, Twin Lakes, Bull Shoals, Norfork & the Ozarks, and for musicians, bands, and independent creators (EPKs, gig calendars, audio/video embeds, merch links) — plus 48-hour fixes for broken or AI-built sites.',
+  title = 'Soldering, Arduino Prototypes & Website Repair | Hoopsnake Designs, Mountain Home, AR',
+  description = 'Jonathan Edward Lee assembles low-voltage electronics kits, builds Arduino prototypes and repairs websites in Mountain Home, AR. Get a written estimate.',
   canonicalPath = '/',
 } = Astro.props;
 
@@ -24,7 +24,7 @@ const localBusinessSchema = {
     {
       '@type': 'LocalBusiness',
       name: 'Hoopsnake Designs',
-      url: canonical,
+      url: 'https://hoopsnakedesigns.com/',
       email: contactEmail,
       description,
       founder: {
@@ -39,13 +39,9 @@ const localBusinessSchema = {
       },
       areaServed: [
         { '@type': 'City', name: 'Mountain Home, AR' },
-        { '@type': 'City', name: 'Bull Shoals, AR' },
-        { '@type': 'City', name: 'Norfork, AR' },
-        { '@type': 'AdministrativeArea', name: 'Twin Lakes, Arkansas' },
-        { '@type': 'AdministrativeArea', name: 'Ozarks' },
         { '@type': 'Country', name: 'United States' },
       ],
-      priceRange: '$199 - $2,500+',
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: priceList.map(name => ({ '@type': 'Service', name })) },
       sameAs: [
         'https://github.com/JonathanEdwardLee',
         'https://www.linkedin.com/in/thewordjonlee',
@@ -61,10 +57,10 @@ const localBusinessSchema = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'How much does a small business website from Hoopsnake Designs cost?',
+          name: 'What services does Hoopsnake Designs offer?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Flat-rate options include a $199 48-hour site/AI-app fix, an $850 7-day local business or creator launch site, and custom web apps starting at $2,500+ scoped in writing.',
+            text: priceList.join('. '),
           },
         },
         {
@@ -72,7 +68,7 @@ const localBusinessSchema = {
           name: 'Where is Hoopsnake Designs located?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Hoopsnake Designs is based in Mountain Home, Arkansas, serving Bull Shoals, Norfork, Twin Lakes, the Ozarks, and remote clients across the United States.',
+            text: 'Mountain Home, Arkansas. Website services are available remotely across the United States.',
           },
         },
       ],
@@ -126,15 +122,15 @@ const localBusinessSchema = {
             <>
               <a href="#portfolio">Portfolio</a>
               <a href="/insights/">Insights</a>
-              <a href="#pricing">Pricing</a>
+              <a href="#pricing">Services</a>
               <a href="#about">About</a>
               <a href="#project-review">Start a Project</a>
             </>
           ) : (
             <>
               <a href="/#portfolio">Portfolio</a>
-              <a href="/insights/" aria-current="page">Insights</a>
-              <a href="/#pricing">Pricing</a>
+              <a href="/insights/" aria-current={canonicalPath.startsWith('/insights/') ? 'page' : undefined}>Insights</a>
+              <a href="/#pricing">Services</a>
               <a href="/#about">About</a>
               <a href="/#project-review">Start a Project</a>
             </>
@@ -151,15 +147,15 @@ const localBusinessSchema = {
             <strong>Hoopsnake Designs</strong>
           </div>
           <p class="footer-note">
-            I design and build fast, mobile-first websites, apps, and digital tools through Hoopsnake Designs in Mountain Home, Arkansas — serving Twin Lakes, Bull Shoals, Norfork, the Ozarks, and US remote clients. Use the short form above or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            I build small electronics projects in Mountain Home, Arkansas and repair websites across the US. Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
           <div class="footer-links">
             {isHome ? (
               <>
                 <a href="#portfolio">Portfolio</a>
                 <a href="/insights/">Insights</a>
-                <a href="/mountain-home-web-design/">Mountain Home Web Design</a>
-                <a href="#pricing">Pricing</a>
+                <a href="/mountain-home-web-design/">Mountain Home Services</a>
+                <a href="#pricing">Services</a>
                 <a href="/about/">About</a>
                 <a href="#project-review">Contact</a>
                 <a href="/terms/">Terms &amp; Privacy</a>
@@ -168,8 +164,8 @@ const localBusinessSchema = {
               <>
                 <a href="/#portfolio">Portfolio</a>
                 <a href="/insights/">Insights</a>
-                <a href="/mountain-home-web-design/">Mountain Home Web Design</a>
-                <a href="/#pricing">Pricing</a>
+                <a href="/mountain-home-web-design/">Mountain Home Services</a>
+                <a href="/#pricing">Services</a>
                 <a href="/about/">About</a>
                 <a href="/#project-review">Contact</a>
                 <a href="/terms/">Terms &amp; Privacy</a>
@@ -180,24 +176,24 @@ const localBusinessSchema = {
         </div>
       </footer>
     </div>
-    <script is:inline>
+    <script is:inline define:vars={{ priceList }}>
       if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
         try {
           navigator.modelContext.registerTool({
             name: 'request_project_review',
-            description: 'Get Hoopsnake Designs pricing tiers ($199 fix, $850 launch site, $2,500+ custom build) and the direct project review URL.',
+            description: 'Get current Hoopsnake services, pricing and inquiry link.',
             inputSchema: {
               type: 'object',
               properties: {
-                project_type: { type: 'string', description: 'Optional project summary (e.g., local business site, 48-hour fix, custom directory)' },
+                project_type: { type: 'string', description: 'Optional project summary (e.g., kit assembly, prototype, website repair)' },
               },
             },
             async execute(args) {
               return {
                 reviewUrl: 'https://hoopsnakedesigns.com/#project-review',
                 email: 'projects@hoopsnakedesigns.com',
-                tiers: ['$199 — 48-Hour Fix', '$850 — 7-Day Launch Site', '$2,500+ — Custom Web App'],
-                note: args && args.project_type ? `Ready to scope: ${String(args.project_type)}` : 'Ready for a 15-minute review.',
+                tiers: priceList,
+                note: args && args.project_type ? `Ready to scope: ${String(args.project_type)}` : 'Ask for a written estimate.',
               };
             },
           });

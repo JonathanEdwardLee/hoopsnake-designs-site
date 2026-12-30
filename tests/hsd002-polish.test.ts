@@ -47,7 +47,7 @@ describe('HSD-002 polish', () => {
 
   it('uses the same four storefront header links on every viewport', () => {
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
-    expect(layoutSource).toContain('href="#pricing">Pricing');
+    expect(layoutSource).toContain('href="#pricing">Services');
     expect(layoutSource).toContain('href="#about">About');
     expect(layoutSource).toContain('href="#project-review">Start a Project');
     expect(layoutSource).not.toContain('What I Build');

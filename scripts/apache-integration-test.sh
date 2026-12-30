@@ -120,13 +120,13 @@ wait_for_server
 
 status="$(request GET /)"
 assert_status "GET /" 200 "$status"
-assert_body_contains "GET /" "Handcrafted software, creative tools, and independent web worlds."
+assert_body_contains "GET /" "Soldering, prototypes"
 assert_body_contains "GET /" "Mountain Home, Arkansas"
 assert_body_contains "GET /" '"@type":"LocalBusiness"'
 assert_body_contains "GET /" "Auto Detailing Guide"
 assert_body_contains "GET /" "My art project"
 assert_body_contains "GET /" "How I Work"
-assert_body_contains "GET /" "Software &amp; Select Commissions"
+assert_body_contains "GET /" "What do you need working?"
 assert_body_contains "GET /" "Paper Doll Animation Studio"
 assert_body_contains "GET /" "Free Beta"
 assert_body_contains "GET /" "/paper-doll-studio/"

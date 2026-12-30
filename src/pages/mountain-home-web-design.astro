@@ -1,71 +1,68 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { offerTiers, serviceAreas } from '@/data/site';
+import { offerTiers, contactEmail, servicePrices } from '@/data/site';
 ---
-
-<BaseLayout
-  title="Mountain Home, AR Web Design & Small Business Websites | Hoopsnake Designs"
-  description="Fast, mobile-first web design and 48-hour site fixes in Mountain Home, Bull Shoals, Norfork, and the Twin Lakes Ozarks — transparent flat pricing ($199, $850, $2,500+)."
-  canonicalPath="/mountain-home-web-design/"
->
-  <article class="section">
-    <p class="eyebrow">Local Studio · Baxter County &amp; Twin Lakes</p>
-    <h1>Web Design for Mountain Home, Bull Shoals &amp; Ozarks Small Businesses</h1>
-    <p class="lede">
-      Most local small-business sites in the Twin Lakes area load slowly on phones, hide their phone number, or trap
-      owners in bloated monthly website builders. Hoopsnake Designs builds clean, fast, mobile-first websites with
-      transparent flat pricing and zero agency fluff.
-    </p>
-    <p>
-      <strong>Areas served in person &amp; remotely:</strong> {serviceAreas.join(' · ')}
-    </p>
-
-    <section class="section" aria-labelledby="local-pricing-heading">
-      <h2 id="local-pricing-heading">Transparent Flat-Rate Packages</h2>
-      <div class="local-tier-grid">
-        {
-          offerTiers.map((tier) => (
-            <div class="local-tier-card">
-              <p class="eyebrow">{tier.turnaround}</p>
-              <h3>{tier.price} — {tier.name}</h3>
-              <p>{tier.summary}</p>
-              <ul>
-                {tier.highlights.map((h) => <li>{h}</li>)}
-              </ul>
-              <p><a class="button" href="/#project-review">{tier.ctaLabel} →</a></p>
-            </div>
-          ))
-        }
+<BaseLayout title="Mountain Home, AR | Soldering, Arduino Projects & Website Repair"
+  description="Through-hole soldering, kit assembly, Arduino prototypes and website fixes in Mountain Home, Arkansas. Schedule a visit with Jonathan Edward Lee."
+  canonicalPath="/mountain-home-web-design/">
+  <article class="section-block local">
+    <p class="eyebrow">Mountain Home, Arkansas · By appointment</p>
+    <h1>Have a board to assemble or a website to fix?</h1>
+    <p class="section-lead">I’m Jonathan Edward Lee. I visit homes and businesses in Mountain Home to look at a project, check connections or test a repair with you. Soldering and assembly happen at my bench. Web projects can also be handled remotely.</p>
+    <div class="hero-actions">
+      <a class="button-primary" href="/#project-review">Request an estimate</a>
+      <a class="button-secondary" href={`mailto:${contactEmail}`}>Email project photos</a>
+    </div>
+    <section class="offer-grid" aria-label="Services and prices">
+      {offerTiers.map(tier => (
+        <article class="offer-card">
+          <p class="tech-label">{tier.turnaround}</p>
+          <h2>{tier.name}</h2>
+          <p class="offer-price">{tier.price}</p>
+          <p>{tier.summary}</p>
+          <div class="offer-card__action">
+            <a class="button-secondary offer-cta" href={`/?service=${tier.id}#project-review`}>{tier.ctaLabel}</a>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section class="bench">
+      <div>
+        <p class="section-label">On the bench</p>
+        <h2>What to send for a soldering estimate</h2>
+        <p>Email photos of both sides of the board, a kit link or part number and the job details. Tell me which parts you have. I’ll confirm the price and how we’ll test it before you hand anything over.</p>
+        <p>I work on low-voltage kits, pin headers, switches and wiring. I don’t take mains-powered repairs, battery packs, safety systems or microsoldering. Parts, enclosures and any visit charges are agreed separately.</p>
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      </div>
+      <div>
+        <p class="section-label">Prototype example</p>
+        <h2>A counter for a packing table</h2>
+        <p>One push adds a finished box. A long press resets the batch. The test is simple. Press the button ten times, see ten on the display, then hold to clear it.</p>
+        <p>That’s the level of detail I need for a first estimate. For a device I’ve built and used in the field, <a href="/about/">see how Chronos works</a>.</p>
       </div>
     </section>
-
-    <section class="section">
-      <h2>Why Local Ozarks Businesses Pick a Custom Static Site</h2>
-      <ul>
-        <li><strong>Instant mobile loading:</strong> Tourists on Bull Shoals or Norfork Lake cellular connections get your hours, map, and tap-to-call button immediately.</li>
-        <li><strong>Built for Google &amp; AI search:</strong> Structured LocalBusiness JSON-LD, clean sitemaps, and real service descriptions so ChatGPT, Google, and Maps understand what you do.</li>
-        <li><strong>You own your site:</strong> No locked-in proprietary template fees or surprise redesign bills.</li>
-      </ul>
-      <p>
-        <a class="button" href="/#project-review">Request a Free 15-Minute Project Review →</a>
-      </p>
+    <section class="bench" id="web">
+      <div>
+        <p class="section-label">Business integrations · {servicePrices.integration}</p>
+        <h2>Follow a request from phone to inbox</h2>
+        <p>When a visitor requests an estimate, does it arrive where you work, with enough detail to reply? I can connect your website to an existing request or booking tool and walk through the result with you.</p>
+      </div>
+      <div>
+        <p class="section-label">Website care · {servicePrices.care}</p>
+        <h2>Keep an eye on the form</h2>
+        <p>Optional monthly checks cover one site and one inquiry form. You get the test result and a written report. Repairs and third-party fees are separate.</p>
+        <a class="button-primary" href="/#project-review">Discuss a web project</a>
+      </div>
     </section>
   </article>
 </BaseLayout>
-
 <style>
-  .local-tier-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: 1.25rem;
-    margin-top: 1rem;
-  }
-  .local-tier-card {
-    padding: 1.35rem;
-    border: 1px solid var(--border, #d8d3c9);
-    border-radius: 14px;
-    background: var(--surface, #fff);
-  }
-  .local-tier-card h3 { margin-top: 0.25rem; }
-  .local-tier-card ul { padding-left: 1.2rem; }
+  .local { overflow-wrap: anywhere; }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.1; }
+  h1 { font-size: clamp(2.2rem,5vw,4rem); max-width: 23ch; margin: .4em 0; }
+  h2 { margin: .25em 0; font-size: clamp(1.6rem, 3vw, 2rem); }
+  .hero-actions { margin-top: 1.5rem; }
+  .bench { border-top: 1px solid var(--hsd-line); margin-top: 2.5rem; padding-top: 2rem; display: grid; gap: 2rem; }
+  .bench p:not(.section-label) { line-height: 1.65; max-width: 60ch; }
+  @media(min-width: 760px) { .bench { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 </style>

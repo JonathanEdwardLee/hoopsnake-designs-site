@@ -44,20 +44,20 @@ describe('HSD-001 brand and portfolio rebuild', () => {
 
   it('answers who, where, what, and next action in the hero', () => {
     expect(heroChunk).toContain('Mountain Home, AR');
-    expect(heroChunk).toContain('Handcrafted software, creative tools, and independent web worlds.');
-    expect(heroChunk).toContain('Try Paper Doll Studio (Free Beta)');
+    expect(heroChunk).toContain('Soldering, prototypes & website repair.');
+    expect(heroChunk).toContain('Request an estimate');
     expect(heroChunk).not.toContain('View Portfolio');
     expect(heroChunk).not.toMatch(/\$3,500/);
   });
 
-  it('places portfolio proof before the studio software & select commission cards', () => {
+  it('puts services before portfolio proof', () => {
     expect(indexSource.indexOf('id="portfolio"')).toBeLessThan(indexSource.indexOf('id="more-work"'));
-    expect(indexSource.indexOf('id="more-work"')).toBeLessThan(indexSource.indexOf('id="pricing"'));
+    expect(indexSource.indexOf('id="pricing"')).toBeLessThan(indexSource.indexOf('id="portfolio"'));
     expect(indexSource).toContain('id="portfolio-title"');
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
     expect(siteSource).toContain('Free Beta');
     expect(siteSource).toContain('Paper Doll Animation Studio');
-    expect(siteSource).toContain('Select');
+    expect(siteSource).toContain('Arduino prototypes');
     expect(indexSource).not.toContain('$3,500');
   });
 
@@ -102,7 +102,7 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   });
 
   it('keeps first-person inquiry copy and a human reviewer', () => {
-    expect(siteSource).toContain('I read it myself and reply about next steps.');
+    expect(siteSource).toContain('Send a part number');
     expect(indexSource).toContain("I read every message myself and I'll follow up with next steps.");
     expect(formSource).toContain("I read every inquiry myself and I'll follow up by email with next steps.");
     expect(indexSource).not.toMatch(/Hoopsnake reviews/i);

@@ -136,9 +136,6 @@ export const contactEmail = 'projects@hoopsnakedesigns.com';
 
 export const serviceAreas = [
   'Mountain Home, AR',
-  'Bull Shoals, AR',
-  'Norfork, AR',
-  'Twin Lakes / Ozarks',
   'US Remote',
 ] as const;
 
@@ -158,97 +155,44 @@ export type OfferTier = {
 
 export const offerTiers: readonly OfferTier[] = [
   {
-    id: 'paper-doll-studio',
-    price: 'Free Beta',
-    turnaround: 'Public Web Demo',
-    name: 'Paper Doll Animation Studio',
-    badge: 'Flagship Tool',
-    featured: true,
-    summary:
-      'Browser-based stop-motion paper doll studio with outfit/expression swaps, freehand photo cutting, music & lyric sync, autosave, and offline MP4/GIF export.',
-    highlights: [
-      'Free public web beta with 1860s museum paper doll demo + real audio',
-      'Upload any song (MP3/WAV) or record your mic for beat & lip-sync shorts',
-      'Autosaves locally in your browser; watermark-free Pro edition planned later',
-    ],
-    optionalNote: 'Try it live right now at hoopsnakedesigns.com/paper-doll-studio/',
-    ctaLabel: 'Launch Free Web Beta',
-    prefillLine: 'Interested in: Paper Doll Animation Studio Pro Edition / Early Access',
+    id: 'soldering', price: 'By quote', turnaround: 'Bench work',
+    name: 'Soldering & kit assembly',
+    summary: 'Have a board, a bag of parts and a diagram? I assemble low-voltage kits and wire small controls.',
+    highlights: ['Through-hole components and pin headers', 'Switches, leads and connectors', 'Continuity checks and assembly photos'],
+    ctaLabel: 'Ask about assembly', prefillLine: 'I need help assembling a board or wiring a connector.',
   },
   {
-    id: 'custom-tool',
-    price: 'Custom',
-    turnaround: 'Scoped in writing',
-    name: 'Custom Creative Tool, Interactive App, or MCP Workflow',
-    summary:
-      'Standalone desktop/web tools, interactive directories, games, or native Android apps built with artist-led craft and zero bloat.',
-    highlights: [
-      'Interactive utilities, calculators, and searchable directories',
-      'MCP-connected creative tools and deterministic local-first apps',
-      'Written scope, timeline, and full ownership before work begins',
-    ],
-    ctaLabel: 'Inquire About a Custom Tool',
-    prefillLine: 'Interested in: Custom Creative Tool / Interactive App Commission',
+    id: 'prototype', price: 'By quote', turnaround: 'One-off builds', featured: true, badge: 'Hardware + code',
+    name: 'Arduino prototypes',
+    summary: 'Tell me what should happen when someone pushes a button, turns a dial or trips a sensor.',
+    highlights: ['A working low-voltage bench prototype', 'Arduino sketch and labeled wiring notes', 'Demonstration of the agreed behavior'],
+    ctaLabel: 'Describe a prototype', prefillLine: 'I want a working prototype. Here is what it should do:',
   },
   {
-    id: 'creator-site',
-    price: 'Select',
-    turnaround: 'Limited slots',
-    name: 'Independent Creator, Artist, or Local Business Site',
-    summary:
-      'Distinctive, art-directed websites for musicians, authors, makers, and Ozarks businesses who want genuine visual identity — not a generic template.',
-    highlights: [
-      'Custom mobile-first design with clean typography and zero monthly lock-in',
-      'Musicians & creators: EPKs, audio/video showcases, direct merch/book funnels',
-      'Local Ozarks businesses: Mountain Home, Twin Lakes, and regional visibility',
-    ],
-    ctaLabel: 'Request Select Commission',
-    prefillLine: 'Interested in: Select Website / Visual Identity Commission',
+    id: 'website', price: 'From $199', turnaround: 'Remote available',
+    name: 'Website & AI project repair',
+    summary: 'Your site looks finished, but the quote never arrives or the live version behaves differently. I trace one failure and fix it.',
+    highlights: ['Forms, links and publishing problems', 'Desktop and mobile checks', 'A repeatable test and a change summary'],
+    ctaLabel: 'Request a website fix', prefillLine: 'I need a website repair. Here is the link and what went wrong:',
   },
-] as const;
+];
+
+export const servicePrices = { integration: 'From $599', care: 'From $49/month' };
+export const priceList = [
+  ...offerTiers.map(t => t.name + ' — ' + t.price),
+  'Business software integration — ' + servicePrices.integration,
+  'Website care — ' + servicePrices.care,
+];
 
 export const capabilities = [
-  {
-    title: 'Downloadable creative software',
-    copy: 'Local-first, tactile tools like Paper Doll Animation Studio — built for artists, musicians, and storytellers who want physical craft without monthly subscription traps.',
-  },
-  {
-    title: 'AI-connected (MCP) studio tools',
-    copy: 'Real Model Context Protocol bridges that let creators chat naturally with their own AI to direct cameras, puppets, and timelines while keeping 100% hand control.',
-  },
-  {
-    title: 'Independent web worlds & directories',
-    copy: 'Original owned properties — from 50-state Route 66 directories and regional Ozarks hubs to x402 pay-per-call API storefronts and playful character arcades.',
-  },
-  {
-    title: 'Audio & mobile apps (via Junkfeathers)',
-    copy: 'Native Android audio tools like Orpheus Deck and creative music-tech experiments built for real musicians.',
-  },
-  {
-    title: 'Select custom commissions',
-    copy: 'When the fit is right, I take on select custom interactive tools, artist websites, and data-driven web builds — scoped clearly in writing.',
-  },
+  { title: 'Controls you can turn', copy: 'I built Chronos, a stage-tested timing controller. One knob sets the tempo. A press starts or stops the clock, and an OLED shows the setting.' },
+  { title: 'A request you can follow', copy: 'For my OzarksKey directory, the local project form sends a request to a server and waits for confirmation. Copying the details is a separate action.' },
+  { title: 'Tools you can try', copy: 'Paper Doll Animation Studio (Free Beta) lets you cut up your own artwork, set pivots and time the motion in a browser.' },
 ] as const;
 
 export const processStages = [
-  {
-    number: '01',
-    title: 'Try the work',
-    copy: 'Test Paper Doll Animation Studio live or browse the 8 public projects above to see the craft firsthand.',
-  },
-  {
-    number: '02',
-    title: 'Send a note',
-    copy: "Have a custom tool, app, or select site commission in mind? Send a short note below — I read it myself and reply about next steps.",
-  },
-  {
-    number: '03',
-    title: 'Written plan',
-    copy: "I'll put scope, timeline, deliverables, and investment in writing before I start building.",
-  },
-  {
-    number: '04',
-    title: 'Build + Ship',
-    copy: 'I design, build, test on desktop and mobile, and hand over clean code you own outright — with zero forced monthly retainers.',
-  },
+  { number: '01', title: 'Show the problem', copy: 'Send a part number, kit link or website URL and tell me what should happen.' },
+  { number: '02', title: 'Agree on a test', copy: 'We define a result you can check, like pressing a button to advance a counter or receiving a test inquiry.' },
+  { number: '03', title: 'Written plan', copy: "I'll put scope, timeline, deliverables, and investment in writing before I start building." },
+  { number: '04', title: 'Test together', copy: 'I demonstrate the result and hand over the agreed files, parts and instructions.' },
 ] as const;

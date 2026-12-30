@@ -20,13 +20,13 @@ describe('HSD-004 live motion and analytics', () => {
 
   it('keeps a clean storefront header and focused hero actions', () => {
     expect(navChunk).toContain('href="#portfolio">Portfolio');
-    expect(navChunk).toContain('href="#pricing">Pricing');
+    expect(navChunk).toContain('href="#pricing">Services');
     expect(navChunk).toContain('href="#about">About');
     expect(navChunk).toContain('href="#project-review">Start a Project');
     expect(navChunk).not.toContain('What I Build');
     expect(navChunk).not.toContain('Working Together');
-    expect(heroChunk).toContain('Try Paper Doll Studio (Free Beta)');
-    expect(heroChunk).toContain('Explore Studio Work');
+    expect(heroChunk).toContain('Request an estimate');
+    expect(heroChunk).toContain('Services &amp; pricing');
     expect(heroChunk).not.toContain('View Portfolio');
   });
 

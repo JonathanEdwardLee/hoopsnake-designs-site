@@ -1,11 +1,15 @@
 type GtagFn = (...args: unknown[]) => void;
 
-function track(eventName: string): void {
+export function track(eventName: string, service?: string): void {
   const gtag = (window as Window & { gtag?: GtagFn }).gtag;
   if (typeof gtag !== 'function') {
     return;
   }
-  gtag('event', eventName);
+  try {
+    gtag('event', eventName, service ? { service } : {});
+  } catch {
+    // Analytics must never interrupt a customer request.
+  }
 }
 
 document.querySelectorAll<HTMLAnchorElement>('a[href="#project-review"]').forEach((link) => {

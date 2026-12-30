@@ -7,6 +7,8 @@ import ServiceBlueprint from '@/components/ServiceBlueprint.astro';
 import {
   capabilities,
   contactEmail,
+  contactPhone,
+  contactPhoneHref,
   featuredPortfolio,
   moreWork,
   offerTiers,
@@ -346,14 +348,17 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
         </div>
       </div>
 
-      <aside class="direct-contact-card" aria-label="Direct email and local service area">
-        <p class="section-label">Prefer email?</p>
-        <h3>Email me directly</h3>
+      <aside class="direct-contact-card" aria-label="Direct email, phone, and local service area">
+        <p class="section-label">Prefer email or phone?</p>
+        <h3>Contact me directly</h3>
         <p>
           For a hardware estimate, attach photos and the model number. For a site repair, include the page link and the steps that failed.
         </p>
         <p class="direct-email-wrap">
           <a class="direct-email-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
+        <p class="direct-email-wrap">
+          <a class="direct-email-link" href={contactPhoneHref}>{contactPhone}</a>
         </p>
         <hr class="direct-contact-rule" />
         <p class="tech-label">Local &amp; Remote</p>

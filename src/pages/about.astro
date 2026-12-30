@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { contactEmail } from '@/data/site';
+import { contactEmail, contactPhone, contactPhoneHref } from '@/data/site';
 ---
 
 <BaseLayout
@@ -15,8 +15,9 @@ import { contactEmail } from '@/data/site';
     <h2>One knob, one display, one job</h2>
     <p>I built Chronos to control the timing of a hardware sequencer on stage. Turning the knob sets the tempo. Pressing it starts or stops the pulse. I wired and soldered the board, programmed the display and used it live. It’s a working prototype, still awaiting a finished enclosure.</p>
     <p>That same approach works for a parts counter, a tabletop exhibit or a test fixture. We define what the input should do and how to check the result.</p>
-    <p>Explore <a href="/#portfolio">my independent software projects</a> or send a note through the{' '}
-      <a href="/#project-review">project review form</a> or email{' '}
+    <p>Explore <a href="/#portfolio">my independent software projects</a>, send a note through the{' '}
+      <a href="/#project-review">project review form</a>, call/text{' '}
+      <a href={contactPhoneHref}>{contactPhone}</a>, or email{' '}
       <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
     </p>
   </article>

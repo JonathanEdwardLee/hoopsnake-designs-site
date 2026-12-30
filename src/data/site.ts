@@ -133,6 +133,9 @@ export const featuredPortfolio = portfolioItems.filter((item) => item.featured);
 export const moreWork = portfolioItems.filter((item) => !item.featured);
 
 export const contactEmail = 'projects@hoopsnakedesigns.com';
+export const contactPhone = '(870) 686-2981';
+export const contactPhoneHref = 'tel:+18706862981';
+export const contactPhoneSchema = '+1-870-686-2981';
 
 export const serviceAreas = [
   'Mountain Home, AR',

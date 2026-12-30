@@ -1,6 +1,6 @@
 ---
 import HoopsnakeMark from '@/components/HoopsnakeMark.astro';
-import { contactEmail, priceList } from '@/data/site';
+import { contactEmail, contactPhone, contactPhoneHref, contactPhoneSchema, priceList } from '@/data/site';
 
 interface Props {
   title?: string;
@@ -29,6 +29,7 @@ const localBusinessSchema = {
       logo: 'https://hoopsnakedesigns.com/images/brand/hoopsnake-icon-light-v005.png',
       image: ogImage,
       email: contactEmail,
+      telephone: contactPhoneSchema,
       description,
       founder: {
         '@type': 'Person',
@@ -176,7 +177,7 @@ const localBusinessSchema = {
             <strong>Hoopsnake Designs</strong>
           </div>
           <p class="footer-note">
-            I build small electronics projects in Mountain Home, Arkansas and repair websites across the US. Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            I build small electronics projects in Mountain Home, Arkansas and repair websites across the US. Call/text <a href={contactPhoneHref}>{contactPhone}</a> or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
           <div class="footer-links">
             {isHome ? (
@@ -241,6 +242,7 @@ const localBusinessSchema = {
               return {
                 reviewUrl: 'https://hoopsnakedesigns.com/#project-review',
                 email: 'projects@hoopsnakedesigns.com',
+                phone: '(870) 686-2981',
                 tiers: priceList,
                 note: args && args.project_type ? `Ready to scope: ${String(args.project_type)}` : 'Ask for a written estimate.',
               };

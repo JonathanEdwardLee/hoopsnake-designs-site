@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { offerTiers, contactEmail, servicePrices } from '@/data/site';
+import { offerTiers, contactEmail, contactPhone, contactPhoneHref, servicePrices } from '@/data/site';
 ---
 <BaseLayout title="Mountain Home, AR | Soldering, Arduino Projects & Website Repair"
   description="Through-hole soldering, kit assembly, Arduino prototypes and website fixes in Mountain Home, Arkansas. Schedule a visit with Jonathan Edward Lee."
@@ -32,7 +32,7 @@ import { offerTiers, contactEmail, servicePrices } from '@/data/site';
         <h2>What to send for a soldering estimate</h2>
         <p>Email photos of both sides of the board, a kit link or part number and the job details. Tell me which parts you have. I’ll confirm the price and how we’ll test it before you hand anything over.</p>
         <p>I work on low-voltage kits, pin headers, switches and wiring. I don’t take mains-powered repairs, battery packs, safety systems or microsoldering. Parts, enclosures and any visit charges are agreed separately.</p>
-        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <p><a href={contactPhoneHref}>{contactPhone}</a> · <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
       </div>
       <div>
         <p class="section-label">Prototype example</p>

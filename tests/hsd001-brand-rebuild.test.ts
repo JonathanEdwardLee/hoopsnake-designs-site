@@ -22,7 +22,6 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   const layoutSource = read('src/layouts/BaseLayout.astro');
   const globalCss = read('src/styles/global.css');
   const formSource = read('src/scripts/form.ts');
-  const motionSource = read('src/scripts/motion-loop.ts');
   const siteSource = read('src/data/site.ts');
   const heroChunk = indexSource.slice(0, indexSource.indexOf('id="featured"'));
 
@@ -35,16 +34,18 @@ describe('HSD-001 brand and portfolio rebuild', () => {
     expect(layoutSource).not.toContain('Rakkas');
   });
 
-  it('uses a warm paper surface instead of a dark agency treatment', () => {
+  it('uses dark obsidian default with Arkansas Razorback Red and light-mode toggle', () => {
+    expect(globalCss).toContain('color-scheme: dark');
     expect(globalCss).toContain('color-scheme: light');
-    expect(globalCss).toContain('--hsd-bg: #f4efe6');
-    expect(globalCss).toContain('--hsd-accent: #b5522a');
-    expect(globalCss).not.toContain('color-scheme: dark');
+    expect(globalCss).toContain('--hsd-bg: #0f1012');
+    expect(globalCss).toContain('--hsd-accent: #9d2235');
+    expect(layoutSource).toContain('data-theme="dark"');
+    expect(layoutSource).toContain('data-theme-toggle');
   });
 
   it('answers who, where, what, and next action in the hero', () => {
     expect(heroChunk).toContain('Mountain Home, AR');
-    expect(heroChunk).toContain('Soldering, prototypes & website repair.');
+    expect(heroChunk).toContain('Soldering, prototypes &amp; <em>website repair.</em>');
     expect(heroChunk).toContain('Request an estimate');
     expect(heroChunk).not.toContain('View Portfolio');
     expect(heroChunk).not.toMatch(/\$3,500/);
@@ -92,13 +93,14 @@ describe('HSD-001 brand and portfolio rebuild', () => {
     expect(layoutSource).toContain('Hoopsnake Designs');
   });
 
-  it('keeps the hoopsnake loop motion with reduced-motion support', () => {
-    expect(indexSource).toContain('data-motion-loop');
-    expect(motionSource).toContain('setPointerCapture');
-    expect(motionSource).toContain('prefers-reduced-motion: reduce');
-    expect(motionSource).not.toContain('preventDefault');
+  it('keeps the interactive Living Circuit Loom centerpiece with reduced-motion support', () => {
+    const circuitSource = read('src/scripts/circuit-loom.ts');
+    const centerpieceSource = read('src/components/CircuitCenterpiece.astro');
+    expect(indexSource).toContain('CircuitCenterpiece');
+    expect(centerpieceSource).toContain('data-circuit-loom');
+    expect(circuitSource).toContain('setPointerCapture');
+    expect(circuitSource).toContain('prefers-reduced-motion: reduce');
     expect(globalCss).toContain('touch-action: pan-y');
-    expect(globalCss).toContain('animation: loop-spin 56s linear infinite');
   });
 
   it('keeps first-person inquiry copy and a human reviewer', () => {

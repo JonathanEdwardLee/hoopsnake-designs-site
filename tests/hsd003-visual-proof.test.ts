@@ -58,14 +58,15 @@ describe('HSD-003 visual proof and approved logo', () => {
     ]);
   });
 
-  it('implements the founder logo pack without redrawing the silhouette', () => {
-    expect(markSource).toContain('/images/brand/hoopsnake-emblem.png');
-    expect(markSource).toContain('/images/brand/hoopsnake-lockup.png');
+  it('implements the official 2026-12-30 logo pack across dark and light surfaces', () => {
+    expect(markSource).toContain('/images/brand/hoopsnake-icon-dark-v005.svg');
+    expect(markSource).toContain('/images/brand/hoopsnake-icon-light-v005.svg');
+    expect(markSource).toContain('/images/brand/hoopsnake-wordmark-dark-v005.png');
+    expect(markSource).toContain('/images/brand/hoopsnake-wordmark-light-v005.png');
     expect(layoutSource).toContain('variant="lockup"');
-    expect(indexSource).toContain('class="hero-mark"');
-    expect(globalCss).toContain('animation: loop-spin 56s linear infinite');
-    expect(globalCss).toMatch(/prefers-reduced-motion[\s\S]*\.hero-mark \{ animation: none/);
-    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-emblem.png'))).toBe(true);
-    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-lockup.png'))).toBe(true);
+    expect(indexSource).toContain('CircuitCenterpiece');
+    expect(globalCss).toContain('prefers-reduced-motion: reduce');
+    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-icon-dark-v005.svg'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-wordmark-dark-v005.png'))).toBe(true);
   });
 });

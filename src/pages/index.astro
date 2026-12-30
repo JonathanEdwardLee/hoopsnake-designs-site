@@ -2,7 +2,8 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import HoopsnakeMark from '@/components/HoopsnakeMark.astro';
+import CircuitCenterpiece from '@/components/CircuitCenterpiece.astro';
+import ServiceBlueprint from '@/components/ServiceBlueprint.astro';
 import {
   capabilities,
   contactEmail,
@@ -20,8 +21,11 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
 <BaseLayout>
   <section class="section-block hero-grid" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Jonathan Edward Lee · Mountain Home, AR</p>
-      <h1 id="hero-title">Soldering, prototypes & website repair.</h1>
+      <p class="eyebrow">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>// Mountain Home, AR · <span data-cst-clock>CST</span></span>
+      </p>
+      <h1 id="hero-title">Soldering, prototypes &amp; <em>website repair.</em></h1>
       <p>
         I'm Jonathan Edward Lee. I assemble small circuit boards, build working Arduino controls and fix websites that lose customer requests. I visit homes and businesses in Mountain Home by appointment.
       </p>
@@ -34,14 +38,8 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
         <li><a href="/paper-doll-studio/">Paper Doll Animation Studio · Free Beta</a></li>
       </ul>
     </div>
-    <div class="hero-device" aria-hidden="true">
-      <div class="hoopsnake-loop" data-motion-loop>
-        <div class="loop-interior">
-          <div class="hero-mark-user">
-            <HoopsnakeMark class="hero-mark" />
-          </div>
-        </div>
-      </div>
+    <div class="hero-device">
+      <CircuitCenterpiece />
     </div>
   </section>
 
@@ -61,6 +59,7 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
             <span class="tech-label">{tier.turnaround}</span>
             {tier.badge && <span class="offer-badge">{tier.badge}</span>}
           </div>
+          <ServiceBlueprint tierId={tier.id} />
           <p class="offer-price">{tier.price}</p>
           <h3>{tier.name}</h3>
           <p class="offer-summary">{tier.summary}</p>
@@ -367,5 +366,5 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
 </BaseLayout>
 
 <script src="../scripts/form.ts"></script>
-<script src="../scripts/motion-loop.ts"></script>
+<script src="../scripts/circuit-loom.ts"></script>
 <script src="../scripts/scroll-reveal.ts"></script>

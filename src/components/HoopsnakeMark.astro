@@ -9,26 +9,39 @@ const { class: className = 'hsd-mark', variant = 'emblem', labelled = false } = 
 
 const assets = {
   emblem: {
-    src: '/images/brand/hoopsnake-emblem.png',
-    width: 1254,
-    height: 1254,
+    dark: '/images/brand/hoopsnake-icon-dark-v005.svg',
+    light: '/images/brand/hoopsnake-icon-light-v005.svg',
+    width: 106,
+    height: 106,
   },
   lockup: {
-    src: '/images/brand/hoopsnake-lockup.png',
-    width: 2172,
-    height: 724,
+    dark: '/images/brand/hoopsnake-wordmark-dark-v005.png',
+    light: '/images/brand/hoopsnake-wordmark-light-v005.png',
+    width: 1200,
+    height: 249,
   },
 } as const;
 
 const asset = assets[variant];
 ---
 
-<img
-  class={className}
-  src={asset.src}
-  width={asset.width}
-  height={asset.height}
-  alt={labelled ? 'Hoopsnake Designs' : ''}
-  decoding="async"
-  role={labelled ? undefined : 'presentation'}
-/>
+<span class={`hsd-brand-pair ${className}`}>
+  <img
+    class="hsd-brand-img hsd-brand-img--dark"
+    src={asset.dark}
+    width={asset.width}
+    height={asset.height}
+    alt={labelled ? 'Hoopsnake Designs' : ''}
+    decoding="async"
+    role={labelled ? undefined : 'presentation'}
+  />
+  <img
+    class="hsd-brand-img hsd-brand-img--light"
+    src={asset.light}
+    width={asset.width}
+    height={asset.height}
+    alt={labelled ? 'Hoopsnake Designs' : ''}
+    decoding="async"
+    role={labelled ? undefined : 'presentation'}
+  />
+</span>

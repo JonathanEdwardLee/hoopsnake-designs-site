@@ -57,7 +57,7 @@ describe('HSD-005 first-person voice and credibility', () => {
   });
 
   it('enlarges the desktop lockup without changing the mobile min size', () => {
-    expect(globalCss).toContain('height: clamp(2.45rem, 5.2vw, 3.2rem)');
-    expect(globalCss).toMatch(/@media \(min-width: 960px\) \{\s*\.brand-lockup-img \{ height: 3\.55rem; \}/);
+    expect(globalCss).toContain('height: clamp(2.1rem, 4.4vw, 2.75rem)');
+    expect(globalCss).toMatch(/@media \(min-width: 960px\) \{\s*\.brand-lockup-img \{ height: 2\.95rem; \}/);
   });
 });

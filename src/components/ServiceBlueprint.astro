@@ -1,0 +1,69 @@
+---
+interface Props {
+  tierId: string;
+}
+
+const { tierId } = Astro.props;
+---
+
+<div class="service-blueprint" aria-hidden="true">
+  {tierId === 'soldering' && (
+    <svg viewBox="0 0 320 96" fill="none" class="blueprint-svg">
+      <rect x="0.5" y="0.5" width="319" height="95" rx="2" class="bp-frame" />
+      <path d="M24 24 H84 L102 42 H146" class="bp-trace" />
+      <path d="M24 70 H72 L96 46 H146" class="bp-trace" />
+      <path d="M174 44 H222 L240 26 H292" class="bp-trace bp-trace--accent" />
+      <path d="M174 56 H228 L244 72 H292" class="bp-trace" />
+      <rect x="146" y="28" width="28" height="44" rx="2" class="bp-chip" />
+      <line x1="152" y1="36" x2="168" y2="36" class="bp-dim" />
+      <line x1="152" y1="44" x2="168" y2="44" class="bp-dim" />
+      <line x1="152" y1="52" x2="168" y2="52" class="bp-dim" />
+      <line x1="152" y1="60" x2="168" y2="60" class="bp-dim" />
+      <circle cx="24" cy="24" r="4.5" class="bp-pad" />
+      <circle cx="24" cy="70" r="4.5" class="bp-pad" />
+      <circle cx="292" cy="26" r="5" class="bp-pad bp-pad--accent" />
+      <circle cx="292" cy="26" r="10.5" class="bp-reticle" />
+      <circle cx="292" cy="72" r="4.5" class="bp-pad" />
+      <line x1="146" y1="14" x2="174" y2="14" class="bp-dim" stroke-dasharray="2 2" />
+      <text x="14" y="15" class="bp-caption">// fig. 01 · pcb &amp; through-hole</text>
+      <text x="242" y="86" class="bp-caption bp-caption--accent">0.0Ω OK</text>
+    </svg>
+  )}
+
+  {tierId === 'prototype' && (
+    <svg viewBox="0 0 320 96" fill="none" class="blueprint-svg">
+      <rect x="0.5" y="0.5" width="319" height="95" rx="2" class="bp-frame" />
+      <circle cx="58" cy="54" r="22" class="bp-chip" />
+      <circle cx="58" cy="54" r="14" class="bp-dim" stroke-dasharray="3 2" />
+      <line x1="58" y1="54" x2="70" y2="43" class="bp-trace bp-trace--accent" />
+      <circle cx="58" cy="54" r="3.5" class="bp-pad bp-pad--accent" />
+      <path d="M80 54 H114 L126 42 H164" class="bp-trace bp-trace--accent" />
+      <rect x="164" y="28" width="54" height="44" rx="2" class="bp-chip" />
+      <text x="191" y="53" text-anchor="middle" class="bp-caption">MCU</text>
+      <path d="M218 42 H234 V32 H248 V52 H262 V32 H276 V52 H294" class="bp-trace bp-trace--accent" />
+      <path d="M218 62 H294" class="bp-dim" stroke-dasharray="2 3" />
+      <circle cx="294" cy="52" r="4" class="bp-pad bp-pad--accent" />
+      <circle cx="294" cy="52" r="9.5" class="bp-reticle" />
+      <text x="14" y="15" class="bp-caption">// fig. 02 · arduino &amp; pwm</text>
+      <text x="234" y="86" class="bp-caption bp-caption--accent">D2–D13 LIVE</text>
+    </svg>
+  )}
+
+  {tierId === 'website' && (
+    <svg viewBox="0 0 320 96" fill="none" class="blueprint-svg">
+      <rect x="0.5" y="0.5" width="319" height="95" rx="2" class="bp-frame" />
+      <rect x="20" y="26" width="110" height="52" rx="2" class="bp-chip" />
+      <line x1="20" y1="38" x2="130" y2="38" class="bp-dim" />
+      <rect x="30" y="46" width="66" height="8" rx="1" class="bp-dim" />
+      <rect x="30" y="60" width="42" height="10" rx="1" class="bp-pad--accent" />
+      <path d="M130 52 H214" class="bp-trace bp-trace--accent" />
+      <path d="M208 47 L216 52 L208 57" class="bp-trace bp-trace--accent" />
+      <rect x="220" y="32" width="76" height="40" rx="2" class="bp-chip" />
+      <text x="258" y="55" text-anchor="middle" class="bp-caption bp-caption--accent">200 OK</text>
+      <circle cx="288" cy="32" r="4" class="bp-pad bp-pad--accent" />
+      <circle cx="288" cy="32" r="9" class="bp-reticle" />
+      <text x="14" y="15" class="bp-caption">// fig. 03 · verified delivery</text>
+      <text x="146" y="45" class="bp-caption">POST /api</text>
+    </svg>
+  )}
+</div>

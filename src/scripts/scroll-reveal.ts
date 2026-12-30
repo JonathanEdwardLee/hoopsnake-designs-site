@@ -1,41 +1,43 @@
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+import { animate, inView } from 'motion';
 
-function revealNow(node: Element): void {
-  node.classList.add('is-revealed');
-}
+const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
 
-function initScrollReveal(): void {
-  const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (nodes.length === 0) {
-    return;
-  }
+if (revealNodes.length > 0) {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealAll = () => {
+    revealNodes.forEach((node) => node.classList.add('is-revealed'));
+  };
 
-  if (motionQuery.matches || typeof IntersectionObserver !== 'function') {
-    nodes.forEach(revealNow);
-    return;
-  }
+  if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+    revealAll();
+  } else {
+    document.documentElement.classList.add('js-reveal');
+    revealNodes.forEach((node, index) => {
+      const delay = Math.min(index % 4, 3) * 0.06;
+      node.style.setProperty('--reveal-delay', `${Math.round(delay * 1000)}ms`);
 
-  document.documentElement.classList.add('js-reveal');
+      inView(
+        node,
+        () => {
+          node.classList.add('is-revealed');
+          animate(
+            node,
+            { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] },
+            { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
+          );
+        },
+        { margin: '0px 0px -8% 0px' },
+      );
+    });
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          continue;
+    // Safety net for tall viewports / fast scrolls
+    window.setTimeout(() => {
+      revealNodes.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          node.classList.add('is-revealed');
         }
-        revealNow(entry.target);
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.14, rootMargin: '0px 0px -6% 0px' },
-  );
-
-  nodes.forEach((node, index) => {
-    if (node instanceof HTMLElement) {
-      node.style.setProperty('--reveal-delay', `${(index % 4) * 45}ms`);
-    }
-    observer.observe(node);
-  });
+      });
+    }, 350);
+  }
 }
-
-initScrollReveal();

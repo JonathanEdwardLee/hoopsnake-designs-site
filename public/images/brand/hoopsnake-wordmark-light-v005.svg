@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 112" fill="none">
+  <title>Hoopsnake Designs — Official Wordmark (light)</title>
+  <desc>Official Brand Wordmark approved by Jonathan on 2026-12-30. Unified OO geometry with exact ink-to-ink kerning (H-OO = OO-P = S-N = 14.25u).</desc>
+  <defs>
+  <mask id="hs-wm-light-mA">
+    <rect x="-20" y="-20" width="150" height="150" fill="white"/>
+    <path d="M 54.224 76.912 A 24.000 24.000 0 0 1 45.058 59.674" stroke="black" stroke-width="12.40" stroke-linecap="round"/>
+  </mask>
+  <mask id="hs-wm-light-mB">
+    <rect x="-20" y="-20" width="150" height="150" fill="white"/>
+    <path d="M 51.776 29.088 A 24.000 24.000 0 0 1 60.942 46.326" stroke="black" stroke-width="12.40" stroke-linecap="round"/>
+  </mask>
+  </defs>
+  <text x="72.55" y="69" fill="#141414" font-family="'Century Gothic', 'Avenir Next', 'Segoe UI', sans-serif" font-size="62" font-weight="500" letter-spacing="5">H</text>
+  <g transform="translate(114.80, 0) scale(0.90)">
+  <g mask="url(#hs-wm-light-mB)">
+  <path d="M 76.416 35.175 A 24.000 24.000 0 1 1 68.127 34.016" stroke="#961E2B" stroke-width="6.0" stroke-linecap="butt" fill="none"/>
+  <path d="M 73.728 43.449 A 8.700 8.700 0 0 1 79.105 26.900" stroke="#961E2B" stroke-width="5.640" stroke-linecap="butt" fill="none"/>
+  </g>
+  <g mask="url(#hs-wm-light-mA)">
+  <path d="M 44.416 25.175 A 24.000 24.000 0 1 1 36.127 24.016" stroke="#141414" stroke-width="6.0" stroke-linecap="butt" fill="none"/>
+  <path d="M 41.728 33.449 A 8.700 8.700 0 0 1 47.105 16.900" stroke="#141414" stroke-width="5.640" stroke-linecap="butt" fill="none"/>
+  </g>
+  </g>
+  <text x="210.20" y="69" fill="#141414" font-family="'Century Gothic', 'Avenir Next', 'Segoe UI', sans-serif" font-size="62" font-weight="500" letter-spacing="5">PSNAKE</text>
+  <text x="270.00" y="100" text-anchor="middle" fill="#4A4A4A" font-family="'Century Gothic', 'Avenir Next', 'Segoe UI', sans-serif" font-size="17" font-weight="500" letter-spacing="14">DESIGNS</text>
+</svg>

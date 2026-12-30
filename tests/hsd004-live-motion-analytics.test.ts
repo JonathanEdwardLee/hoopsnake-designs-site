@@ -9,7 +9,6 @@ describe('HSD-004 live motion and analytics', () => {
   const indexSource = read('src/pages/index.astro');
   const layoutSource = read('src/layouts/BaseLayout.astro');
   const globalCss = read('src/styles/global.css');
-  const motionSource = read('src/scripts/motion-loop.ts');
   const revealSource = read('src/scripts/scroll-reveal.ts');
   const analyticsSource = read('src/scripts/analytics.ts');
   const heroChunk = indexSource.slice(0, indexSource.indexOf('id="featured"'));
@@ -30,21 +29,24 @@ describe('HSD-004 live motion and analytics', () => {
     expect(heroChunk).not.toContain('View Portfolio');
   });
 
-  it('makes the emblem independently draggable without replacing the 56s spin', () => {
-    expect(indexSource).toContain('class="hero-mark-user"');
-    expect(globalCss).toContain('animation: loop-spin 56s linear infinite');
-    expect(globalCss).toContain('transform: rotate(var(--user-rot, 0deg))');
-    expect(motionSource).toContain('setPointerCapture');
-    expect(motionSource).toContain("pointerType === 'touch'");
-    expect(motionSource).toContain('MAX_FLING_DEG_PER_MS');
-    expect(motionSource).toContain('prefers-reduced-motion: reduce');
-    expect(motionSource).not.toContain('preventDefault');
+  it('renders the 4-mode interactive Living Circuit Loom with pointer and reduced-motion support', () => {
+    const circuitSource = read('src/scripts/circuit-loom.ts');
+    const centerpieceSource = read('src/components/CircuitCenterpiece.astro');
+    expect(indexSource).toContain('CircuitCenterpiece');
+    expect(centerpieceSource).toContain('data-loom-mode="pcb"');
+    expect(centerpieceSource).toContain('data-loom-mode="arduino"');
+    expect(centerpieceSource).toContain('data-loom-mode="cad"');
+    expect(centerpieceSource).toContain('data-loom-mode="halftone"');
+    expect(circuitSource).toContain('setPointerCapture');
+    expect(circuitSource).toContain('prefers-reduced-motion: reduce');
+    expect(circuitSource).toContain('bezier-easing');
   });
 
-  it('adds reduced-motion-safe scroll reveal without a motion library', () => {
+  it('adds reduced-motion-safe scroll reveal with lightweight motion toolkit', () => {
     expect(indexSource).toContain('data-reveal');
     expect(revealSource).toContain('IntersectionObserver');
     expect(revealSource).toContain('js-reveal');
+    expect(revealSource).toContain("from 'motion'");
     expect(globalCss).toContain('.js-reveal [data-reveal]');
     expect(indexSource).not.toContain('framer-motion');
     expect(indexSource).not.toContain('gsap');
@@ -62,14 +64,14 @@ describe('HSD-004 live motion and analytics', () => {
     expect(read('src/scripts/form.ts')).not.toContain('gtag');
   });
 
-  it('references cache-safe approved favicon PNGs', () => {
-    expect(layoutSource).toContain('/images/brand/hoopsnake-icon-32-v004.png');
-    expect(layoutSource).toContain('/images/brand/hoopsnake-icon-192-v004.png');
-    expect(layoutSource).toContain('/images/brand/hoopsnake-apple-touch-180-v004.png');
-    expect(layoutSource).not.toContain('href="/favicon.svg"');
-    expect(layoutSource).not.toContain('hoopsnake-favicon.png');
-    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-icon-32-v004.png'))).toBe(true);
-    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-icon-192-v004.png'))).toBe(true);
-    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-apple-touch-180-v004.png'))).toBe(true);
+  it('references cache-safe approved v005 favicon PNGs', () => {
+    expect(layoutSource).toContain('/images/brand/hoopsnake-icon-32-v005.png');
+    expect(layoutSource).toContain('/images/brand/hoopsnake-icon-192-v005.png');
+    expect(layoutSource).toContain('/images/brand/hoopsnake-apple-touch-180-v005.png');
+    expect(layoutSource).toContain('/favicon.ico');
+    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-icon-32-v005.png'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-icon-192-v005.png'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/images/brand/hoopsnake-apple-touch-180-v005.png'))).toBe(true);
+    expect(existsSync(resolve(root, 'public/favicon.ico'))).toBe(true);
   });
 });

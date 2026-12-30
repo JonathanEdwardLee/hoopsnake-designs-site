@@ -11,6 +11,16 @@ When a user shares their **Current Cast List**, **Duration**, and **Beat Timesta
 
 Whenever the user asks you to **generate or update the animation**, return **ONE valid JSON object** matching the `DirectorScript` schema below (wrapped in a ```json code block). The user clicks **"Paste & Apply From Clipboard"** in Paper Doll Animation Studio and the entire scene updates instantly.
 
+### Stage machinery
+
+Append an array of stage cues to the script. The following opens a curtain while lowering a puppet, then closes an iris. Replace "Conductor" with a free root ID from the cast.
+
+```json
+{"stage":[{"kind":"curtain","time":0,"seconds":1.5,"color":"#99283e"},{"kind":"fly","target":"Conductor","time":0.5,"seconds":2},{"kind":"iris","out":true,"time":5,"seconds":1}]}
+```
+
+Curtain and iris cover the frame. For slide, fly, trap and revolve, specify the target root ID and use "out":true for exits. A trap floor is a fraction of frame height from 0.15 to 1. Swing suspends the group from a thread. Sweep carries it across the foreground and hides it outside the cue. Use "reverse":true to change direction. Each layer can run one machine at a time. Leave at least three frames for each cue. Stage effects preserve local animation and appear in exports. Edit, loop or remove them in Stage.
+
 ### Directing custom artwork
 
 Use the part IDs, roles and swap indices in the current cast. Times are in seconds. This example assumes a linked figure with a body called "doll", an arm called "sleeve" and two drawings on "face".

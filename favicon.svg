@@ -1,3 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAF60lEQVR4nKVXTUxUVxR2YAT5m2GAgWGY9978EAvhp8jKsCFApXZDCEQIrZXWpBvDjsRirJbohhpL2hAh1kiwJCVxQe0CKDalG1tXWggQCRvSlhgrxBojkFaG03POff8zA9Te5HDf8O495zv/5x04EH8lITkTvHud5VR57mslW5A4HIeSkpLSXpMO7cbbvhwqHUhJSanIzc39wl/kfxAIBH6TpMCqJEl/IK3GUsD2HNCf8e7vfr//AfL6EnlW2uXYhfPKzs7+NBgMbodCIQiFgoDPSEoC2u2dcYZ44R71eLJ748nUTZOTk/N5OBwGRZF3kLYVRdlJRKFgcAcZ64QCdtR7xjlZ/JZl4iXvEG+U0W93Bz+kpaU1ElI8/AovEwgQu0FBtEgkEoEgPhcW+iAvLw/QvOD1eqGoqAjCYWE1465seSbe9B5lvW2WzdHp8xX8RObCg9F4ACKRMAtxu92AvoWamhpoaWmBdzs6oKmpCaqqqkg7KCjIB9WKMQoggCjJIFlajPNfp9Ppw5cvjcOyhpi1Jc0wNqCyshI+6+uDubk52NraAvN69uwZTE5OQkNDA3g8ngQg8DfylCXppdOZ7NMDACO03I6WDlMQ0TNp1t3dDevr6xahz/96zoLtq6urCwG744CQdSKZZgAVsQAEeb15MHzzps78xYsX8NX169Dc3AzV1dVo+jehtbUVFhYW+P3GxgZsbm7CB52dDFyAiFWOZJoAHKywo6SAxLSBwcFBXfjP9+7B0aNHweVy6YFH8eByZUFZWRmsra3xuStXrsD9X+5DaWkpvi8CEVsmy+JuA6BZQAgnn+fkeKATtdDWxMQEBlgBU3FxRMttdlNxcTHk53uhrq4Olh49YivQGh4ehqysLM4cSzbtDkDsAdRufn6eGdGO1Q0k1NbqVzWoZIkBETisfNDe3ga3bt2CwWvX4PDhwzYriNhKAEBhRpTbbW1tuvbt+Ez+JM1NOW0jSRdC9QGjHM6d64HV1VUoKSlhV4mg3gMA5Tv5uL+/n4XPzs6ir/1qgTELl1SSLTtZhFxCqTgzMwNrT58igDdUAEYsxAFgDj4PjI+PM4DR0VGuAcKPVo2JJCJJkAaEBFFBqq2thT6sG729vWjVHI6tXQAoKoAgH56ammIAQ0NDXP0iqu9jAEixAIgXxUJFeTlEo1GYnp4WPCLhvQAYVW9sbIwB3L5921rZ5FgQdiIrUsy0nTjBPMa+GWMeEbUm7BIDMgtyYwxcvHiRLy8tLZkqmBIn+OzxIOtxdPnyZeZx6dIliwUIQGpqqhVAUMsC9F9+fj7U19fD9vY2Mzh16n2hATJIDEDtHUFFBCPyWllZ4fuNjceYJ1lmj0JkTUXyHa3FxUXhb64DIdXPsUAo+Ahkeno6DAwM8F3KBCrnQrhiskBCACIQqbIdO/YWRLejzOjOt3cYFM0BEawHWu8XFFLbtR8yMjLgk/Pn9Rpy/Phx5qVpr7ly11JM2pAA8tuFCxd0ZnfRItVHjrB/KciIMfUEco/L7YKKinIYGRnRz/f09IgU1qun0eJTbQDK41U40o4a0tWrV3Wm1H5v3LjBfYK0ewfp9OnTcBM75vqa0a4JON01cl+2W8BoxziQyJhef1sOqflMfvWgFmfOnIHHjx/H9H77+vXhQ56UaB7QzS5bCZXbQpkBTT5Pp1g4ZnmwlGkks850pAVpQzX947NnuUgtLy/DkydPuNY/RKFfY/M5efI9KMIClJeXa2paFqVwJFN2/P7CB2bZ/AWEbfMjEeHSP/GmGGJI9ZzigiolWaa0tIS7HQUfaUz/14qZYUWDiDe9y8rK/FAzvsUK2E6/V9PslRhOrQzEfBgGMT1L3GYJlKL+XxdsCjhZmD1KPOkMypgwy9QWT6cOhyMFm8h3xMg6xcROycaHSVCfHRMRnSGeWIzGUcZBs8wYELQyMzM7MN9/RC2fIvKN/0EvsUn96fP5fkCe7fFkxQOhmyY5OTkbo9WPu592HDLUff+Ed90m/nG/C+Ot//Q5vY+V8HP/X+VvH/69j63xAAAAAElFTkSuQmCC" width="32" height="32"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 106" fill="none">
+  <title>Hoopsnake Designs — Official Standalone Mark (favicon)</title>
+  <desc>Official Brand Mark approved by Jonathan on 2026-12-30. Compass-pure 180-degree collinear C-arc with 91.4-degree true over/under interlock.</desc>
+  <defs>
+  <mask id="hs-icon-favicon-mA">
+    <rect x="-20" y="-20" width="150" height="150" fill="white"/>
+    <path d="M 54.224 76.912 A 24.000 24.000 0 0 1 45.058 59.674" stroke="black" stroke-width="12.40" stroke-linecap="round"/>
+  </mask>
+  <mask id="hs-icon-favicon-mB">
+    <rect x="-20" y="-20" width="150" height="150" fill="white"/>
+    <path d="M 51.776 29.088 A 24.000 24.000 0 0 1 60.942 46.326" stroke="black" stroke-width="12.40" stroke-linecap="round"/>
+  </mask>
+  </defs>
+  <g mask="url(#hs-icon-favicon-mB)">
+  <path d="M 76.416 35.175 A 24.000 24.000 0 1 1 68.127 34.016" stroke="#961E2B" stroke-width="6.0" stroke-linecap="butt" fill="none"/>
+  <path d="M 73.728 43.449 A 8.700 8.700 0 0 1 79.105 26.900" stroke="#961E2B" stroke-width="5.640" stroke-linecap="butt" fill="none"/>
+  </g>
+  <g mask="url(#hs-icon-favicon-mA)">
+  <path d="M 44.416 25.175 A 24.000 24.000 0 1 1 36.127 24.016" stroke="#141414" stroke-width="6.0" stroke-linecap="butt" fill="none"/>
+  <path d="M 41.728 33.449 A 8.700 8.700 0 0 1 47.105 16.900" stroke="#141414" stroke-width="5.640" stroke-linecap="butt" fill="none"/>
+  </g>
 </svg>

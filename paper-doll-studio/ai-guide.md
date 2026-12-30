@@ -11,6 +11,26 @@ When a user shares their **Current Cast List**, **Duration**, and **Beat Timesta
 
 Whenever the user asks you to **generate or update the animation**, return **ONE valid JSON object** matching the `DirectorScript` schema below (wrapped in a ```json code block). The user clicks **"Paste & Apply From Clipboard"** in Paper Doll Animation Studio and the entire scene updates instantly.
 
+### Directing custom artwork
+
+Use the part IDs, roles and swap indices in the current cast. Times are in seconds. This example assumes a linked figure with a body called "doll", an arm called "sleeve" and two drawings on "face".
+
+```json
+{"gestures":[{"id":"doll","move":"walk","time":0,"seconds":2,"cycles":2,"distance":140},{"id":"sleeve","move":"wave","time":2,"seconds":1},{"id":"face","move":"expression","swap":1,"time":2,"seconds":1}]}
+```
+
+Choose wave, point, nod, bow, hop, turn, glide, walk, expression or greet. A greeting takes a second root ID as "partner". Walk uses all linked arm and leg roles. Place props on hands using Perform → Attach to. Wave and point assume a hanging arm. Use direction -1 to mirror a gesture. Walk and glide offset later poses by the distance travelled in pixels. Use zero for walking in place. Gestures add motion to existing poses. Allow four or more frames per cycle and up to 16 cycles per gesture. Split takes longer than 30 seconds. The editor can undo an entire script at once.
+
+### Cutting to music
+
+When the briefing includes a music grid, use a sequence by itself to replace camera cuts in a section. This example starts at 12 seconds and alternates wide and close shots every two beats for eight beats total.
+
+```json
+{"sequence":{"start":12,"count":4,"beats":2,"a":"@wide","b":"@close","transition":"cut"}}
+```
+
+Use existing camera IDs or the two presets shown above. Choose 1 to 64 shots and 0.5, 1, 2, 4, 8 or 16 beats per shot. Transitions are `cut`, `paper-flip` and `slide-table`. Snap rounds the start to the nearest beat. Keep the entire sequence inside the project. Add an optional `action` with a saved action name to fit that performance once across the sequence. Omit it to preserve the puppet tracks.
+
 ### Editing an existing performance
 
 Use only fields needed for the requested change. Get the current shot IDs and action names from the briefing. For example, if the project contains cut5 and Double take, this changes one shot and reuses a performance.

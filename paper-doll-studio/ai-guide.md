@@ -11,6 +11,16 @@ When a user shares their **Current Cast List**, **Duration**, and **Beat Timesta
 
 Whenever the user asks you to **generate or update the animation**, return **ONE valid JSON object** matching the `DirectorScript` schema below (wrapped in a ```json code block). The user clicks **"Paste & Apply From Clipboard"** in Paper Doll Animation Studio and the entire scene updates instantly.
 
+### Editing an existing performance
+
+Use only fields needed for the requested change. Get the current shot IDs and action names from the briefing. For example, if the project contains cut5 and Double take, this changes one shot and reuses a performance.
+
+```json
+{"moveCuts":[{"id":"cut5","frame":70}],"cues":[{"name":"Double take","time":6,"reverse":true}],"motionCurve":"hand-set"}
+```
+
+Frames start at zero at the output animation fps. Cue time is in seconds. Use "hold" to switch poses only at their keys. For pinned pieces animate rotation around the joint. Each cue replaces the original layers over its own interval. The shots and subtitles arrays replace their respective lists. Choreography replaces the full animation of each included part. Avoid those replacements for a small timing edit.
+
 ### DirectorScript JSON Schema
 ```json
 {

@@ -95,30 +95,40 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
   <section class="section-block featured-block" id="paper-doll-beta" aria-labelledby="flagship-title" data-reveal>
     <p class="section-label">Flagship Software · Public Beta</p>
     <article class="feature-piece layout-utility">
-      <div class="feature-visual">
+      <div class="feature-visual" style="display: grid; gap: 0.75rem;">
         <img
           class="reveal-image"
-          src="/images/portfolio/paper-doll-studio.png"
-          alt="Paper Doll Animation Studio workspace showing the 1890s Gentleman Storyteller singing on a layered paper stage with outfit swaps, captions, and audio timeline"
+          src="/images/portfolio/paper-doll-studio-welcome.png"
+          alt="Paper Doll Animation Studio startup playbill showing quick-start options: Animate your drawing, Start a blank film, Build a jointed puppet, Instant dance, The Last Ticket, The Paper Two-Step, and Parlor Waltz"
           width="1440"
           height="900"
           loading="eager"
           decoding="async"
           fetchpriority="high"
         />
+        <img
+          class="reveal-image"
+          src="/images/portfolio/paper-doll-studio.png"
+          alt="Paper Doll Animation Studio workspace showing Pip the jointed paper doll dancing with synced lyrics, Tap Space to sing lip-sync, Paint and touch up controls, and audio timeline"
+          width="1440"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div class="feature-copy">
         <p class="relationship-tag">Hoopsnake Studio Product · Free Web Beta</p>
-        <p class="tech-label">STOP-MOTION CUTOUT STUDIO · MUSIC &amp; LYRIC SHORTS</p>
+        <p class="tech-label">FREE BROWSER 2D CUTOUT STUDIO · MUSIC, LYRIC &amp; DANCE SHORTS</p>
         <h2 id="flagship-title" style="font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin: 0;">Paper Doll Animation Studio</h2>
         <p>
-          Build handmade stop-motion paper doll shorts, music videos with synced lyrics, and narrated clips right in your browser—without AI video drift or monthly credit bills. Cut photos or drawings by hand, swap outfits and expressions on the timeline, sync to any MP3/WAV or mic recording, and export MP4s or looping GIFs.
+          Build handmade 2D stop-motion paper doll shorts, music videos with synced lyrics, and narrated cutout clips right in your browser—no account, no cloud upload, and no AI video drift. Draw or cut out jointed characters, paint eyes and swappable expressions, tap Spacebar to lip-sync vocals or lyrics, sync 27+ dances and camera zooms to any MP3/WAV song's BPM, and export 1080p MP4s or looping GIFs.
         </p>
-        <p style="font-size: 0.88rem; opacity: 0.82;">
-          Free public beta in active development (small corner watermark on exports). Offline Pro Desktop Edition coming later once the core studio is rock-solid.
+        <p style="font-size: 0.88rem; opacity: 0.84;">
+          Works with your own AI too: export a <code>.hoopcut.json</code> file via <strong>Save for AI</strong> (or paste scene directions) using the open <a href="/paper-doll-studio/ai-guide.md">AI Director Guide</a>. Free public beta in active development (small corner watermark on exports).
         </p>
         <div class="hero-actions" style="margin-top: 0.5rem;">
           <a class="button-primary" href="/paper-doll-studio/">Launch Free Web Beta →</a>
+          <a class="button-secondary" href="/paper-doll-studio/ai-guide.md">AI Director Guide</a>
           <a class="button-secondary" href="#project-review">Send Feedback</a>
         </div>
       </div>

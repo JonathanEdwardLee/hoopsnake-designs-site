@@ -39,6 +39,7 @@ class ComposerStaticInit5c064dab8b8ad662eb694ef714a1621a
         'Hsd\\Api\\ProjectReviewHandler' => __DIR__ . '/../..' . '/src/ProjectReviewHandler.php',
         'Hsd\\Api\\RuntimeConfig' => __DIR__ . '/../..' . '/src/RuntimeConfig.php',
         'Hsd\\Api\\SmtpMailAdapter' => __DIR__ . '/../..' . '/src/MailAdapter.php',
+        'Hsd\\Api\\StudioLicenseHandler' => __DIR__ . '/../..' . '/src/StudioLicenseHandler.php',
         'PHPMailer\\PHPMailer\\DSNConfigurator' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/DSNConfigurator.php',
         'PHPMailer\\PHPMailer\\Exception' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/Exception.php',
         'PHPMailer\\PHPMailer\\OAuth' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/OAuth.php',

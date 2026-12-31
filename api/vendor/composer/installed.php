@@ -3,7 +3,7 @@
         'name' => 'hoopsnake/designs-site-api',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'd05570201c85919cbf4bb2cf93d0246bcbff919d',
+        'reference' => '793f0e9daedf2afd45d46a9fa3066e3c4b8bb5ae',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'hoopsnake/designs-site-api' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'd05570201c85919cbf4bb2cf93d0246bcbff919d',
+            'reference' => '793f0e9daedf2afd45d46a9fa3066e3c4b8bb5ae',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

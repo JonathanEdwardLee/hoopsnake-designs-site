@@ -16,6 +16,7 @@ return array(
     'Hsd\\Api\\ProjectReviewHandler' => $baseDir . '/src/ProjectReviewHandler.php',
     'Hsd\\Api\\RuntimeConfig' => $baseDir . '/src/RuntimeConfig.php',
     'Hsd\\Api\\SmtpMailAdapter' => $baseDir . '/src/MailAdapter.php',
+    'Hsd\\Api\\StudioLicenseHandler' => $baseDir . '/src/StudioLicenseHandler.php',
     'PHPMailer\\PHPMailer\\DSNConfigurator' => $vendorDir . '/phpmailer/phpmailer/src/DSNConfigurator.php',
     'PHPMailer\\PHPMailer\\Exception' => $vendorDir . '/phpmailer/phpmailer/src/Exception.php',
     'PHPMailer\\PHPMailer\\OAuth' => $vendorDir . '/phpmailer/phpmailer/src/OAuth.php',

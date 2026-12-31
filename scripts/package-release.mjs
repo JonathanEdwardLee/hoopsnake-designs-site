@@ -19,6 +19,7 @@ mkdirSync(releaseApi, { recursive: true });
 cpSync(distDir, releaseDir, { recursive: true });
 cpSync(path.join(root, 'api', 'src'), path.join(releaseApi, 'src'), { recursive: true });
 cpSync(path.join(root, 'public', 'api', 'project-review.php'), path.join(releaseApi, 'project-review.php'));
+cpSync(path.join(root, 'public', 'api', 'studio-license.php'), path.join(releaseApi, 'studio-license.php'));
 cpSync(path.join(root, 'api', 'deploy', 'composer.json'), path.join(releaseApi, 'composer.json'));
 cpSync(path.join(root, 'deploy', '.htaccess'), path.join(releaseDir, '.htaccess'));
 cpSync(path.join(root, 'deploy', 'api.htaccess'), path.join(releaseApi, '.htaccess'));

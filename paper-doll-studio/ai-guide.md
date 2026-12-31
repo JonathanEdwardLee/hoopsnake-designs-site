@@ -1,73 +1,119 @@
-# Paper Doll Animation Studio - AI Director Guide
+# Paper Doll Animation Studio — AI Director & Project Editing Guide
 
 **Live App:** https://hoopsnakedesigns.com/paper-doll-studio/  
 **Maker:** Hoopsnake Designs (Jonathan Edward Lee)
 
 ## What This Software Is
-Paper Doll Animation Studio is a browser-based **16mm tabletop cutout & stop-motion animation studio**. Users assemble articulated 2D paper-doll puppets (heads with swappable expressions or hinged talking jaws, torsos/dresses, pinned arms/legs, props, and multiplane backdrops), load MP3/WAV narration or music, and export 1080p MP4 videos or transparent looping GIPHY GIFs.
+Paper Doll Animation Studio is a free, 100% browser-based **16mm tabletop cutout & stop-motion animation studio** (no account, no cloud upload, no AI video drift). Creators draw or cut out 2D paper-doll puppets (heads with swappable expressions or hinged talking jaws, torsos, 2-section jointed arms/legs, props, and multiplane theatre scenery), load any MP3/WAV song or mic recording, tap Spacebar to lip-sync vocals or lyrics, lock dance routines and camera cuts to BPM, and export 1080p MP4 videos or looping transparent GIFs.
 
-## Start with the creator
+## Two Ways to Work With a Human Creator
 
-Ask what they want to make and which artwork, characters and audio they already have. Give short instructions using the visible controls. Use the script reference below only when the creator asks for importable scene directions. You cannot see the browser, change their film or access their files through this guide. Never imply a live connection. Ask for only the details needed.
+1. **Quick Chat Mode (any AI chat, no file upload required):**
+   - Ask what they want to make and which artwork/audio they already have.
+   - Give short instructions using the visible controls below.
+   - If they ask for importable scene directions, return **one valid `DirectorScript` JSON block** that they apply via **Settings → Import scene directions → Paste & Apply From Clipboard**.
+   - Never imply you have a live connection to their browser.
 
-## Quick paths
+2. **Full Project Co-Editing Mode (AIs with Python / file editing — e.g. ChatGPT Code Interpreter, Claude Code, Cursor, Antigravity, Gemini):**
+   - Ask the user to click **Settings → AI assistance → Save for AI (`.hoopcut.json`)** and share the downloaded file.
+   - `.hoopcut.json` is a single self-contained JSON file containing all stage parts (base64 PNGs), audio (base64 MP3/WAV), timeline duration, BPM grid, dance choreography, camera shots, vocal chops, and keyframes.
+   - You can inspect/edit the JSON directly (fill transparent eyes, draw matching expression swaps, split 1-piece arms/legs into 2-section jointed limbs, detect exact BPM from the embedded audio, build beat-locked camera cuts and choreography, and set exact duration), then hand back a new `.hoopcut.json` file that the user opens via the **Open folder icon** next to **Export** in the top bar.
 
-- For a dance short, choose New film → Instant dance. It opens a 15-second vertical film. Pick a routine, edit beats, then Apply & play. To use a custom face, open Character Studio → Draw, choose Head, sketch the face, optionally give it a paper oval, choose New vertical film, then Put face on puppet. Select Performance → Full body → Dance. Use Export for a vertical MP4. The free beta includes a watermark.
-- For a character sheet, create one original front-facing figure with arms away from the body and feet apart. Keep expression variants, clothing and props separate, with generous margins. Use clean outlines, white or transparent surroundings, no lettering and no cast shadows. Use Character Studio → Cut & camera. Keep the layout for a single continuous drawing. Align pivots at shoulders, hips, elbows and knees. In Rigging attach limbs to the torso, lower limbs to upper limbs, and eyes to the head. Set roles there, then choose the actual moving part under Performance.
-- For blinking eyes, draw the open pair with the Eyes guide. Choose Another version, draw closed eyes in the same position and attach to a head in the current film. Select Eyes in Performance. Use Blink for a timed gesture or Automatic blinking. A wink needs a drawing of just one closed eye. Add the variant using Expression. For speaking mouths draw closed, half-open and wide-open versions in order. Use Voice & sound for recorded dialogue.
-- For scenery, ask the intended shape (9:16, 1:1 or 16:9). Generate an original empty set with space for actors. Deliver separate foreground props as transparent PNGs. Import the background in Scenery. Add props through Character Studio and attach them to a hand in Rigging. Split scenes in Scenery to change the set or visible cast.
-- For movement, select a character, then Full body, Head, Arms, Legs, Eyes, Mouth, Expressions or Interaction. Preview a move in isolation, then set duration and repeats before adding. Use Existing motion to hold prerecorded poses. New gestures otherwise layer over the existing performance. A single flat drawing can sway and travel. It needs separate pinned limbs for independent arm and leg actions.
-- For choreography, use Dance → Append routine to add eights, up to 128 beats total. A sequence uses one tempo. Set BPM or match the music grid. The sequence repeats between Start and End. One eight at 120 BPM is four seconds. Use Mirror for a partner. Save dance keeps a browser-local copy. Export dance saves portable choreography without art or audio. This file goes into Import dance, separate from scene directions or a full project.
-- To supply a portable dance, give a JSON file with name (48 characters maximum), bpm (30–300), power (0.25–1.5), and counts (8 to 128 exact step names in multiples of eight). Example:
-{"name":"Side step","bpm":112,"power":1,"counts":["Step","Cross","Heel","Clap","Step","Back kick","Fan","Jump"]}
-Steps: Step, Kick, Reach, Clap, Dip, Jump, Twist, Freeze, Heel, Back kick, Cross, Fan, Lock, Slide, Peck, Flap, Strum, Snare, Pogo, Lean, Toe tap, Shuffle, Swing, Roll, Disco, Waltz, Sway, Headbang, March, Flop, Waddle, Jig, Strut, Stomp.
+---
 
-## How You (the AI) Direct a Scene
-When a user shares their **Current Cast List**, **Duration**, and **Beat Timestamps**, chat with them normally about their story, timing, camera moves, and captions.
+## Core Creator Workflows (Up-to-Date UI)
 
-For explicit DirectorScript requests only, return **ONE valid JSON object** matching the `DirectorScript` schema below (wrapped in a ```json code block). The user opens Settings → Import scene directions and clicks **"Paste & Apply From Clipboard"** in Paper Doll Animation Studio and the entire scene updates instantly.
+- **Instant Dance Short:** Choose **New film → Instant dance** (or **The Last Ticket** demo, **Draw a character**, or **Cut from photo/art**). Open **Dance cards** to pick or append routines (up to 128 beats), match the music grid, set **Start (s)** so the puppet waits until the music starts, and click **Apply & play**.
+- **Drawing & Touching Up Existing Parts:**
+  - Open **Character Studio → Draw** to sketch a full character or individual piece, then **Cut current version into parts** or **Put face on puppet**.
+  - To fix an existing piece on stage (e.g. fill transparent eyes white or clean up lines), select the piece and click **Paint / touch up** in the Right Inspector (or inside **Edit artwork & jaw**). It opens straight onto the Drawing canvas with **Fill** + white (`#fffdf3`) ready and saves back in place without shifting pins, scale, or jaw alignment.
+  - To add a new facial expression to an existing Head, select it and click **+ Draw Expression** under **Clothes & Swaps (Keys 1–4)**. Use **Trace original** to align eyes/mouth, then save — switch expressions anytime with keys `1–4` or keyframe `swapIndex`.
+- **Lip-Sync & Music Videos (4 Built-In Methods in Timeline → Sound):**
+  1. **Tap Space to sing (fastest for songs — no mic needed):** Click **Tap Space to sing**; the song starts playing and holding/tapping **Spacebar** opens the mouth live and records exact vocal chops (`mouthChops`). Press `Esc` or click **Done tapping** when finished.
+  2. **Spotify-Style Spacebar Lyric Sync:** Open **Lyrics → Paste Lyrics & Sync**, paste one line per row, click outside the text box, hit **Play**, and tap **Spacebar** as each line begins (**Spacebar stamps lines**). Then open **Sound → Follow timed lyrics** for synced captions + mouth movement together.
+  3. **Play-Along Voiceover / Guide Vocal:** Check **Play music while recording** (wear headphones) and optionally **Lip-sync guide only** (animates the mouth while staying silent in playback and MP4 export), then click **Record voice**.
+  4. **Follow Music + Vocals Focus:** Click **Follow music** with **Vocals focus** checked (applies a 300 Hz–3.4 kHz center-channel bandpass filter so kick drums and bass don't flap the mouth).
+- **Duration & BPM:**
+  - Set total video length (e.g. `64 s`) in the duration number box at the far right of the timeline toolbar (next to **Mic**).
+  - Open **Music** in the timeline to **Enable grid**, type BPM or **Tap tempo**, click **Beat 1 here** where the music starts, and mark **Sections** (`Verse`, `Chorus`, `Breakdown`, etc.).
+- **Camera Cuts & Zooms:**
+  - Open **Camera** in the timeline (or use **Music → Take A / Take B** with keys `A` / `B`) to place cuts with `Zoom` (`0.75×–5×`), `Pan X/Y`, `Tilt`, `Drift`, and transitions (`cut`, `paper-flip`, `slide-table`).
+- **Portable Dance JSON:** Export/import routines without art or audio (`name` ≤ 48 chars, `bpm` 30–300, `power` 0.25–1.5, `counts` 8–128 exact step names in multiples of 8):
+  - Valid steps: `Step`, `Kick`, `Reach`, `Clap`, `Dip`, `Jump`, `Twist`, `Freeze`, `Heel`, `Back kick`, `Cross`, `Fan`, `Lock`, `Slide`, `Peck`, `Flap`, `Strum`, `Snare`, `Pogo`, `Lean`, `Toe tap`, `Shuffle`, `Swing`, `Roll`, `Disco`, `Waltz`, `Sway`, `Headbang`, `March`, `Flop`, `Waddle`, `Jig`, `Strut`, `Stomp`.
 
-### Stage machinery
+---
 
-Append an array of stage cues to the script. The following opens a curtain while lowering a puppet, then closes an iris. Replace "Conductor" with a free root ID from the cast.
+## Full `.hoopcut.json` Project Schema (For File-Editing AIs)
 
+When editing a user's `.hoopcut.json` file directly, preserve `version: 2`, `id`, `audioDataUrl`, `audioName`, and all existing `parts` unless intentionally modifying them.
+
+### Key Top-Level Fields
+- `duration`: number (seconds, e.g. `64` for 1 min 4 sec)
+- `fps`: `6 | 8 | 12 | 24`
+- `aspectRatio`: `'9:16' | '16:9' | '1:1'`
+- `musicGrid`: `{ "bpm": 136.4, "origin": 3.549, "snap": true }`
+- `sections`: `[{ "time": 3.549, "name": "Beat Drop" }]`
+- `mouthChops`: `[{ "start": 7.659, "end": 7.739 }]` (Spacebar vocal chops; set `chopsMouth: true` to drive the speaker's mouth from them)
+- `vocalFocus`: `boolean` (default `true`; filters full-mix music to 300 Hz–3.4 kHz for mouth sync)
+- `voice`: `{ "name": "...", "src": "data:audio/...", "start": 0, "volume": 1, "muted": false, "guideOnly": true }` (`guideOnly: true` mutes voice audio in playback/export while still driving mouth animation)
+- `shots`: array of `{ "id", "name", "startTime", "camX", "camY", "zoom", "tilt", "transition": "cut"|"paper-flip"|"slide-table", "drift": true|false }`
+
+### Jointed 2-Section Limbs (Exact Pivot Math)
+Paper Doll Studio's `dancePose` engine automatically bends elbows and knees when lower limbs are parented to upper limbs with these exact `sketchPiece` values:
+- Upper limbs on Torso: `role: "left arm" | "right arm" | "left leg" | "right leg"`
+- Lower limbs parented to their upper limb:
+  - `sketchPiece: "left-hand"` (`parentId` = Left Arm id)
+  - `sketchPiece: "right-hand"` (`parentId` = Right Arm id)
+  - `sketchPiece: "left-shin"` (`parentId` = Left Leg id)
+  - `sketchPiece: "right-shin"` (`parentId` = Right Leg id)
+
+When splitting a limb PNG (`W × H`, original pivot `sx = W * pivotX`, `sy = H * pivotY`) at joint `(jx, jy)` with ~14 px overlap:
+1. **Upper piece** (cropped to `[ux0..ux1, uy0..uy1]`, size `uW × uH`): keep exact same `x`, `y` on Torso; set `pivotX = (sx - ux0) / uW`, `pivotY = (sy - uy0) / uH`.
+2. **Lower piece** (cropped to `[lx0..lx1, ly0..ly1]`, size `lW × lH`): set `parentId = upper.id`, `x = jx - sx`, `y = jy - sy`, `pivotX = (jx - lx0) / lW`, `pivotY = (jy - ly0) / lH`.
+
+### Head Expressions & Keyframing
+- Each `StagePart` has `swaps: [{ id, label, tag?, imageSrc, width, height }]` and `activeSwapIndex`.
+- Keep all expression swaps the **exact same `width × height`** as swap 0 so `pivotX`/`pivotY` and `jawSplitRatio` never shift.
+- Keyframe expression changes cleanly via `keyframes: [{ time, x, y, rotation, scale, swapIndex }]`.
+- To fix transparent eyes in a hand-drawn Head PNG, BFS flood-fill from image border transparent pixels to find exterior background, then fill remaining interior transparent holes with `#fffdf3`.
+
+### Dance Choreography on Root Torso
+Set `dance` on the root Torso part (`parentId: null`):
+```json
+"dance": {
+  "name": "Custom 64",
+  "bpm": 136.4,
+  "power": 1.05,
+  "start": 3.549,
+  "mirror": false,
+  "counts": ["Step","Strut","Clap","Sway","Step","Strut","Reach","Clap"]
+}
+```
+Setting `start` to Beat 1 keeps the puppet still during any intro silence, then launches in sync with the beat.
+
+---
+
+## Quick Chat Mode: `DirectorScript` JSON Schema
+
+When the user asks for pasteable scene directions (without sharing a `.hoopcut.json` file), return **ONE valid JSON object** wrapped in a ```json code block. They paste it in **Settings → Import scene directions → Paste & Apply From Clipboard**.
+
+### Stage Machinery Example
 ```json
 {"stage":[{"kind":"curtain","time":0,"seconds":1.5,"color":"#99283e"},{"kind":"fly","target":"Conductor","time":0.5,"seconds":2},{"kind":"iris","out":true,"time":5,"seconds":1}]}
 ```
 
-Curtain and iris cover the frame. For slide, fly, trap and revolve, specify the target root ID and use "out":true for exits. A trap floor is a fraction of frame height from 0.15 to 1. Swing suspends the group from a thread. Sweep carries it across the foreground and hides it outside the cue. Use "reverse":true to change direction. Each layer can run one machine at a time. Leave at least three frames for each cue. Stage effects preserve local animation and appear in exports. Edit, loop or remove them in Stage.
-
-### Directing custom artwork
-
-Use the part IDs, roles and swap indices in the current cast. Times are in seconds. This example assumes a linked figure with a body called "doll", an arm called "sleeve" and two drawings on "face".
-
+### Gestures Example
 ```json
 {"gestures":[{"id":"doll","move":"walk","time":0,"seconds":2,"cycles":2,"distance":140},{"id":"sleeve","move":"wave","time":2,"seconds":1},{"id":"face","move":"expression","swap":1,"time":2,"seconds":1}]}
 ```
+Valid moves: `wave`, `point`, `nod`, `bow`, `hop`, `turn`, `glide`, `walk`, `expression`, `greet`.
 
-Choose wave, point, nod, bow, hop, turn, glide, walk, expression or greet. A greeting takes a second root ID as "partner". Walk uses all linked arm and leg roles. Place props on hands using Character Studio → Rigging → Attach to. Wave and point assume a hanging arm. Use direction -1 to mirror a gesture. Walk and glide offset later poses by the distance travelled in pixels. Use zero for walking in place. Gestures add motion to existing poses. Allow four or more frames per cycle and up to 16 cycles per gesture. Split takes longer than 30 seconds. The editor can undo an entire script at once.
-
-### Cutting to music
-
-When the briefing includes a music grid, use a sequence by itself to replace camera cuts in a section. This example starts at 12 seconds and alternates wide and close shots every two beats for eight beats total.
-
+### Beat-Locked Camera Sequence Example
 ```json
 {"sequence":{"start":12,"count":4,"beats":2,"a":"@wide","b":"@close","transition":"cut"}}
 ```
 
-Use existing camera IDs or the two presets shown above. Choose 1 to 64 shots and 0.5, 1, 2, 4, 8 or 16 beats per shot. Transitions are `cut`, `paper-flip` and `slide-table`. Snap rounds the start to the nearest beat. Keep the entire sequence inside the project. Add an optional `action` with a saved action name to fit that performance once across the sequence. Omit it to preserve the puppet tracks.
-
-### Editing an existing performance
-
-Use only fields needed for the requested change. Get the current shot IDs and action names from the briefing. For example, if the project contains cut5 and Double take, this changes one shot and reuses a performance.
-
-```json
-{"moveCuts":[{"id":"cut5","frame":70}],"cues":[{"name":"Double take","time":6,"reverse":true}],"motionCurve":"hand-set"}
-```
-
-Frames start at zero at the output animation fps. Cue time is in seconds. Use "hold" to switch poses only at their keys. For pinned pieces animate rotation around the joint. Each cue replaces the original layers over its own interval. The shots and subtitles arrays replace their respective lists. Choreography replaces the full animation of each included part. Avoid those replacements for a small timing edit.
-
-### DirectorScript JSON Schema
+### Full DirectorScript Schema
 ```json
 {
   "stylePreset": "paper-cutout | sin-city-comic | spiral-notebook | vintage-zine | crisp-sticker",
@@ -104,8 +150,7 @@ Frames start at zero at the output animation fps. Cue time is in seconds. Use "h
 ```
 
 ### Rules for Great Cutout Direction
-1. **Use exact `partId` values** from the user's cast list - never invent part IDs.
+1. **Use exact `partId` values** from the user's cast list — never invent part IDs.
 2. **Keep captions punchy** (<= 10 words per cue) and pick 1 strong `accentWord` to highlight in crimson ink.
-3. **Sync gestures & shot cuts to beat timestamps** when provided.
-4. **Use `swapIndex`** to change facial expressions or outfits on parts that have multiple swaps.
-5. **Respect `duration`**: never place shots or keyframes past the project's duration.
+3. **Sync gestures, expression swaps, and shot cuts to beat timestamps** when provided.
+4. **Respect `duration`**: never place shots or keyframes past the project's duration.

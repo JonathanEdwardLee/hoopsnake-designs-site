@@ -45,7 +45,7 @@ describe('HSD-001 brand and portfolio rebuild', () => {
 
   it('answers who, where, what, and next action in the hero', () => {
     expect(heroChunk).toContain('Mountain Home, AR');
-    expect(heroChunk).toContain('Soldering, prototypes &amp; <em>website repair.</em>');
+    expect(heroChunk).toContain('Music electronics, soldering &amp; <em>website repair.</em>');
     expect(heroChunk).toContain('Request an estimate');
     expect(heroChunk).not.toContain('View Portfolio');
     expect(heroChunk).not.toMatch(/\$3,500/);

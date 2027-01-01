@@ -158,11 +158,11 @@ export type OfferTier = {
 
 export const offerTiers: readonly OfferTier[] = [
   {
-    id: 'soldering', price: 'By quote', turnaround: 'Bench work',
-    name: 'Soldering & kit assembly',
-    summary: 'Have a board, a bag of parts and a diagram? I assemble low-voltage kits and wire small controls.',
-    highlights: ['Through-hole components and pin headers', 'Switches, leads and connectors', 'Continuity checks and assembly photos'],
-    ctaLabel: 'Ask about assembly', prefillLine: 'I need help assembling a board or wiring a connector.',
+    id: 'soldering', price: 'By quote', turnaround: 'Local & mail-in',
+    name: 'Music electronics & soldering',
+    summary: 'Guitar & bass pickup/preamp wiring, pedal kits, scratchy pots, loose jacks and low-voltage through-hole boards.',
+    highlights: ['Guitar & bass pickups, active preamps & 1/4" jacks', 'DIY guitar pedal, synth & through-hole kit assembly', 'Continuity checks and clear assembly photos'],
+    ctaLabel: 'Ask about a repair or kit', prefillLine: 'I need help with music electronics, guitar/bass wiring, or kit soldering:',
   },
   {
     id: 'prototype', price: 'By quote', turnaround: 'One-off builds', featured: true, badge: 'Hardware + code',
@@ -174,9 +174,9 @@ export const offerTiers: readonly OfferTier[] = [
   {
     id: 'website', price: 'From $199', turnaround: 'Remote available',
     name: 'Website & AI project repair',
-    summary: 'Your site looks finished, but the quote never arrives or the live version behaves differently. I trace one failure and fix it.',
-    highlights: ['Forms, links and publishing problems', 'Desktop and mobile checks', 'A repeatable test and a change summary'],
-    ctaLabel: 'Request a website fix', prefillLine: 'I need a website repair. Here is the link and what went wrong:',
+    summary: 'Modernize an older website or finish a site started as an AI project—fixing broken forms, layout bugs and publishing snags.',
+    highlights: ['Older site cleanups and unfinished AI builds', 'Forms, links, mobile layout and publishing fixes', 'A repeatable test and a clear change summary'],
+    ctaLabel: 'Request a website fix', prefillLine: 'I need a website update or AI project fix. Here is the link and what went wrong:',
   },
 ];
 
@@ -188,7 +188,7 @@ export const priceList = [
 ];
 
 export const capabilities = [
-  { title: 'Controls you can turn', copy: 'I built Chronos, a stage-tested timing controller. One knob sets the tempo. A press starts or stops the clock, and an OLED shows the setting.' },
+  { title: 'Music gear & custom controls', copy: 'I built Chronos, a stage-tested timing controller with a single tempo knob and OLED display, and wired a Darkglass active preamp and new pickup into my own bass guitar.' },
   { title: 'A request you can follow', copy: 'For my OzarksKey directory, the local project form sends a request to a server and waits for confirmation. Copying the details is a separate action.' },
   { title: 'Tools you can try', copy: 'Paper Doll Animation Studio (Free Beta) lets you cut up your own artwork, set pivots and time the motion in a browser.' },
 ] as const;

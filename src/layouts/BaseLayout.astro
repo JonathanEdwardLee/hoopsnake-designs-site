@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'Soldering, Arduino Prototypes & Website Repair | Hoopsnake Designs, Mountain Home, AR',
-  description = 'Jonathan Edward Lee assembles low-voltage electronics kits, builds Arduino prototypes and repairs websites in Mountain Home, AR. Get a written estimate.',
+  title = 'Music Electronics Repair, Soldering & Website Modernization | Hoopsnake Designs, Mountain Home, AR',
+  description = 'Jonathan Edward Lee handles guitar & bass wiring, pedal & kit soldering, Arduino prototypes, and modernizing older websites or finishing AI projects in Mountain Home, AR.',
   canonicalPath = '/',
 } = Astro.props;
 
@@ -69,10 +69,18 @@ const localBusinessSchema = {
         },
         {
           '@type': 'Question',
+          name: 'What music electronics and soldering jobs do you take?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Low-voltage through-hole and point-to-point soldering including guitar and bass pickup/preamp installations, 1/4-inch jacks, potentiometers, DIY guitar pedal kits, synth kits, and Arduino prototypes. Mains power, tube amp high-voltage work, and microsoldering are excluded.',
+          },
+        },
+        {
+          '@type': 'Question',
           name: 'Where is Hoopsnake Designs located?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Mountain Home, Arkansas. Website services are available remotely across the United States.',
+            text: 'Mountain Home, Arkansas. Available in person by appointment if needed in the Mountain Home area, with mail-in electronics and remote website services across the United States.',
           },
         },
       ],
@@ -177,7 +185,7 @@ const localBusinessSchema = {
             <strong>Hoopsnake Designs</strong>
           </div>
           <p class="footer-note">
-            I build small electronics projects in Mountain Home, Arkansas and repair websites across the US. Call/text <a href={contactPhoneHref}>{contactPhone}</a> or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            I handle music electronics soldering and small hardware builds in Mountain Home, Arkansas, and modernize websites across the US. Call/text <a href={contactPhoneHref}>{contactPhone}</a> or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
           <div class="footer-links">
             {isHome ? (

@@ -22,7 +22,7 @@ describe('HSD-005 first-person voice and credibility', () => {
     expect(indexSource).not.toContain('Inquiries are read by Jonathan');
     expect(formSource).toContain("I'll follow up");
     expect(formSource).not.toContain('Jonathan will follow up');
-    expect(layoutSource).toContain('I build small electronics projects');
+    expect(layoutSource).toContain('I handle music electronics soldering');
   });
 
   it('adds GitHub and LinkedIn as visible About text links', () => {

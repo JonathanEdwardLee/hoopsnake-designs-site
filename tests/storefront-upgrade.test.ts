@@ -17,7 +17,7 @@ describe('Storefront upgrade: local SEO, 3-tier offer ladder, and 3-field form',
     expect(layoutSource).not.toContain('streetAddress');
     expect(layoutSource).toContain('priceList');
     expect(layoutSource).not.toContain('48-hour');
-    expect(indexSource).toContain('within Mountain Home by appointment');
+    expect(indexSource).toContain('only in the Mountain Home area');
   });
 
   it('offers bench work, prototypes and repairs with separate software access', () => {

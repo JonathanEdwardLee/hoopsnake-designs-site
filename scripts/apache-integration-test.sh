@@ -120,7 +120,7 @@ wait_for_server
 
 status="$(request GET /)"
 assert_status "GET /" 200 "$status"
-assert_body_contains "GET /" "Soldering, prototypes"
+assert_body_contains "GET /" "Music electronics, soldering"
 assert_body_contains "GET /" "Mountain Home, Arkansas"
 assert_body_contains "GET /" '"@type":"LocalBusiness"'
 assert_body_contains "GET /" "Auto Detailing Guide"

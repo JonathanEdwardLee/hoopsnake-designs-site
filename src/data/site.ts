@@ -188,14 +188,14 @@ export const priceList = [
 ];
 
 export const capabilities = [
-  { title: 'Music gear & custom controls', copy: 'I built Chronos, a stage-tested timing controller with a single tempo knob and OLED display, and wired a Darkglass active preamp and new pickup into my own bass guitar.' },
-  { title: 'A request you can follow', copy: 'For my OzarksKey directory, the local project form sends a request to a server and waits for confirmation. Copying the details is a separate action.' },
-  { title: 'Tools you can try', copy: 'Paper Doll Animation Studio (Free Beta) lets you cut up your own artwork, set pivots and time the motion in a browser.' },
+  { title: 'Music gear & custom controls', copy: 'I built Chronos, a stage-tested hardware tempo controller with a single knob and OLED display, and wired a Darkglass active preamp and new pickup into my own bass guitar.' },
+  { title: 'Lead forms that actually deliver', copy: 'For my OzarksKey local directory, every project inquiry runs through a verified server pipeline with clear confirmation—so customer leads never quietly disappear.' },
+  { title: 'Interactive web tools', copy: 'Paper Doll Animation Studio (Free Beta) lets anyone cut out their own artwork, rig movable joints, sync vocals or music, and export 1080p videos right in a browser.' },
 ] as const;
 
 export const processStages = [
   { number: '01', title: 'Show the problem', copy: 'Send a part number, kit link or website URL and tell me what should happen.' },
-  { number: '02', title: 'Agree on a test', copy: 'We define a result you can check, like pressing a button to advance a counter or receiving a test inquiry.' },
+  { number: '02', title: 'Agree on a test', copy: 'We agree on a clear finish line—like a wired pedal working on the bench, or a live test inquiry landing in your inbox.' },
   { number: '03', title: 'Written plan', copy: "I'll put scope, timeline, deliverables, and investment in writing before I start building." },
   { number: '04', title: 'Test together', copy: 'I demonstrate the result and hand over the agreed files, parts and instructions.' },
 ] as const;

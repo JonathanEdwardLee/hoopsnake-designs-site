@@ -23,6 +23,10 @@ Paper Doll Animation Studio is a free, 100% browser-based **16mm tabletop cutout
 
 ## Core Creator Workflows (Up-to-Date UI)
 
+- **Three animation methods:** From **New film**, choose one method and stay with it for that character.
+  - **Build a jointed puppet** starts in three-quarter view. Arms stay on the shoulders and hands stay on the wrists. Switch the built puppet to front, side, or rear when the shot needs it. Rear shows hair from behind, with no face.
+  - **Build a paper cutout** makes a flat construction-paper figure. Hands stay on the arms. Talking swaps the whole head. Hold each pose at 12 frames.
+  - **Build a pixilation figure** places one complete drawing. Open **Performance**, stamp Stand, Walk, Wave, Sit, or Reach, and hold each replacement for one frame. Turn on onion skin to line up the next pose.
 - **Instant Dance Short:** Choose **New film → Instant dance** (or **The Last Ticket** demo, **Draw a character**, or **Cut from photo/art**). Open **Dance cards** to pick or append routines (up to 128 beats), match the music grid, set **Start (s)** so the puppet waits until the music starts, and click **Apply & play**.
 - **Drawing & Touching Up Existing Parts:**
   - Open **Character Studio → Draw** to sketch a full character or individual piece, then **Cut current version into parts** or **Put face on puppet**.

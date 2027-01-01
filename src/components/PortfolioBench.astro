@@ -1,0 +1,317 @@
+---
+import { portfolioItems } from '@/data/site';
+
+const exhibitOrder = [
+  'snorkleprawn',
+  'orpheus-deck',
+  'agent-mercantile',
+  'auto-detailing-guide',
+  'ozarkskey',
+  'can-i-borrow-this',
+  'psychical-excursion',
+  'junkfeathers',
+] as const;
+
+const orderedItems = exhibitOrder
+  .map((id) => portfolioItems.find((item) => item.id === id))
+  .filter((item): item is (typeof portfolioItems)[number] => Boolean(item));
+
+const figMeta: Record<string, { fig: string; tag: string; cta: string; shortDesc: string }> = {
+  snorkleprawn: {
+    fig: '// FIG. 01 · CHARACTER',
+    tag: 'IDLE',
+    cta: 'Visit the playground',
+    shortDesc: 'A playground built around my hand-drawn characters. Poke Snorkle Prawn here, then visit the site for reaction GIFs, weird animals and the Fidget Arcade.',
+  },
+  'orpheus-deck': {
+    fig: '// FIG. 02 · ANDROID',
+    tag: 'APP SCREENS',
+    cta: 'View on Google Play',
+    shortDesc: 'A four-track recorder for Android built around the controls of a cassette deck. Switch screens to inspect the recorder, an overdub and the Chronos metronome.',
+  },
+  'agent-mercantile': {
+    fig: '// FIG. 03 · X402 API',
+    tag: 'LIVE QUOTE DEMO',
+    cta: 'Visit Agent Mercantile',
+    shortDesc: 'Pay-per-call x402 USDC API storefront with 12 machines and an MCP server. Trigger a sample 402 quote preview here without spending anything.',
+  },
+  'auto-detailing-guide': {
+    fig: '// FIG. 04 · ROUTE 66',
+    tag: 'POLISH PREVIEW',
+    cta: 'Visit Auto Detailing Guide',
+    shortDesc: '50-state directory (1,367 shops) in vintage Route 66 style with an NPS corridor map and Shine Bay canvas game. Drag the polish slider to buff the frame.',
+  },
+  ozarkskey: {
+    fig: '// FIG. 05 · REGIONAL MAP',
+    tag: 'OZARKS HUB',
+    cta: 'Visit OzarksKey',
+    shortDesc: 'Cartographic Ozarks regional hub (268 verified MO/AR sources), live events radar, outdoor data visuals and local pro matching.',
+  },
+  'can-i-borrow-this': {
+    fig: '// FIG. 06 · UTILITY',
+    tag: 'ZIP FINDER',
+    cta: 'Visit Can I Borrow This?',
+    shortDesc: 'Playful infographic U.S. Library of Things & tool library ZIP finder covering 35 item categories, flagship tool libraries and lending guides.',
+  },
+  'psychical-excursion': {
+    fig: '// FIG. 07 · EDITORIAL PWA',
+    tag: 'AUDIOBOOK',
+    cta: 'Visit Psychical Excursion',
+    shortDesc: '23-chapter offline-capable guidebook, dark-mode Field Notes essays, 14-minute audio sample player and direct Fourthwall audiobook store.',
+  },
+  junkfeathers: {
+    fig: '// FIG. 08 · MACHINE UI',
+    tag: 'ART & AUDIO',
+    cta: 'Visit Junkfeathers',
+    shortDesc: 'Music and technology archive with a monochrome machine-interface, 214 cataloged songs, vocal pitch coach and REAPER DAW theme.',
+  },
+};
+---
+
+<div class="portfolio-bench" data-portfolio-bench>
+  <div class="portfolio-bench__header">
+    <div>
+      <p class="section-label">Portfolio</p>
+      <h2 id="portfolio-title" class="section-title portfolio-bench__title">
+        Try a piece of <em>the work.</em>
+      </h2>
+    </div>
+    <p class="portfolio-bench__lead">
+      Two exhibits sit open on the bench so the page stays fast. Pick any of the 8 projects below to swap it in, or open the full link directory.
+    </p>
+  </div>
+
+  <div class="exhibit-grid" data-exhibit-grid>
+    {orderedItems.map((item, idx) => {
+      const meta = figMeta[item.id] ?? {
+        fig: `// FIG. 0${idx + 1}`,
+        tag: item.label,
+        cta: 'View public project',
+        shortDesc: item.description,
+      };
+      const isInitial = idx < 2;
+      return (
+        <article
+          class={`exhibit-card${isInitial ? ' is-open' : ''}`}
+          data-exhibit-card={item.id}
+          data-exhibit-slot={idx === 0 ? 'a' : idx === 1 ? 'b' : ''}
+          hidden={!isInitial}
+        >
+          <div class="exhibit-frame">
+            <div class="exhibit-frame__bar">
+              <span class="tech-label">{meta.fig}</span>
+              <span class="exhibit-frame__status" data-exhibit-status={item.id}>{meta.tag}</span>
+            </div>
+
+            {item.id === 'snorkleprawn' ? (
+              <div class="exhibit-stage exhibit-stage--paper" data-snorkle-stage>
+                <button
+                  type="button"
+                  class="snorkle-poke-btn"
+                  data-snorkle-poke
+                  aria-label="Poke Snorkle Prawn"
+                >
+                  <img
+                    class="snorkle-sprite"
+                    src="/images/portfolio/snorkle-idle.webp"
+                    data-idle-src="/images/portfolio/snorkle-idle.webp"
+                    data-reaction-src="/images/portfolio/snorkle-reaction.webp"
+                    alt="Snorkle Prawn hand-drawn character with yellow bangs"
+                    width="480"
+                    height="360"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </button>
+              </div>
+            ) : item.id === 'orpheus-deck' ? (
+              <div class="exhibit-stage exhibit-stage--dark orpheus-proof" data-orpheus-stage data-active-screen="0">
+                <button type="button" class="orpheus-thumb is-active" data-orpheus-thumb="0" aria-label="Show Orpheus Deck main recorder">
+                  <img
+                    class="orpheus-proof__screen"
+                    src="/images/portfolio/orpheus-play-main.webp"
+                    alt="Orpheus Deck main four-track recorder interface"
+                    width="720"
+                    height="1280"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </button>
+                <button type="button" class="orpheus-thumb" data-orpheus-thumb="1" aria-label="Show Orpheus Deck recording overdub">
+                  <img
+                    class="orpheus-proof__screen"
+                    src="/images/portfolio/orpheus-play-recording.webp"
+                    alt="Orpheus Deck recording and overdub state"
+                    width="720"
+                    height="1280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <button type="button" class="orpheus-thumb" data-orpheus-thumb="2" aria-label="Show Orpheus Deck Chronos metronome">
+                  <img
+                    class="orpheus-proof__screen"
+                    src="/images/portfolio/orpheus-play-chronos.webp"
+                    alt="Orpheus Deck Chronos metronome overlay"
+                    width="720"
+                    height="1280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              </div>
+            ) : item.id === 'agent-mercantile' ? (
+              <div class="exhibit-stage exhibit-stage--terminal" data-mercantile-stage>
+                <div class="mercantile-console">
+                  <div class="mercantile-console__top">
+                    <span class="tech-label">HTTP/1.1 402 PAYMENT REQUIRED</span>
+                    <span class="mercantile-pill">BASE USDC</span>
+                  </div>
+                  <pre class="mercantile-code" data-mercantile-output>{`machine: VM01 · Site Audit Preflight
+price:   0.02 USDC / call
+network: base-mainnet (x402)
+status:  Ready — click below to sample`}</pre>
+                </div>
+              </div>
+            ) : item.id === 'auto-detailing-guide' ? (
+              <div class="exhibit-stage exhibit-stage--polish" data-polish-stage>
+                <img
+                  class="exhibit-img exhibit-img--dull"
+                  data-lazy-src={item.image}
+                  alt={item.imageAlt}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="polish-reveal" data-polish-reveal style="clip-path: inset(0 48% 0 0);">
+                  <img
+                    class="exhibit-img exhibit-img--gloss"
+                    data-lazy-src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="polish-divider" data-polish-divider style="left: 52%;" aria-hidden="true"></div>
+              </div>
+            ) : (
+              <div class="exhibit-stage exhibit-stage--media">
+                <img
+                  class="exhibit-img"
+                  data-lazy-src={item.image}
+                  alt={item.imageAlt}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+
+            {item.id === 'snorkleprawn' && (
+              <div class="exhibit-controls exhibit-controls--split">
+                <button type="button" class="exhibit-control-main" data-snorkle-poke>
+                  Don’t poke Snorkle Prawn.
+                </button>
+                <button
+                  type="button"
+                  class="exhibit-sound-toggle"
+                  data-snorkle-sound
+                  aria-pressed="false"
+                  title="Toggle poke sound effect"
+                >
+                  Sound: Off
+                </button>
+              </div>
+            )}
+
+            {item.id === 'orpheus-deck' && (
+              <div class="exhibit-tabs" role="tablist" aria-label="Orpheus Deck screens">
+                <button type="button" role="tab" aria-selected="true" class="exhibit-tab is-active" data-orpheus-tab="0">Deck</button>
+                <button type="button" role="tab" aria-selected="false" class="exhibit-tab" data-orpheus-tab="1">Recording</button>
+                <button type="button" role="tab" aria-selected="false" class="exhibit-tab" data-orpheus-tab="2">Chronos</button>
+              </div>
+            )}
+
+            {item.id === 'agent-mercantile' && (
+              <div class="exhibit-controls">
+                <button type="button" class="exhibit-control-main" data-mercantile-sample>
+                  Run sample 402 quote ↻
+                </button>
+              </div>
+            )}
+
+            {item.id === 'auto-detailing-guide' && (
+              <div class="exhibit-controls exhibit-controls--slider">
+                <label class="tech-label" for="adg-polish-range">Buff &amp; Polish</label>
+                <input
+                  id="adg-polish-range"
+                  type="range"
+                  min="5"
+                  max="95"
+                  value="52"
+                  class="polish-range"
+                  data-polish-range
+                  aria-label="Slide to polish the Auto Detailing Guide preview"
+                />
+              </div>
+            )}
+          </div>
+
+          <div class="exhibit-copy">
+            <p class="relationship-tag">{item.relationship}</p>
+            <h3>{item.title}</h3>
+            <p>{meta.shortDesc}</p>
+            <a class="exhibit-link" href={item.href} target="_blank" rel="noopener noreferrer">
+              {meta.cta} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="specimen-shelf" id="more-work" aria-label="Switch portfolio exhibits">
+    <div class="specimen-shelf__head">
+      <span class="tech-label">Swap any project onto the bench · 01–08</span>
+      <span class="specimen-shelf__hint">Click a project to inspect it above (lazy-loaded on demand)</span>
+    </div>
+    <div class="specimen-pills" role="group" aria-label="Project exhibits">
+      {orderedItems.map((item, idx) => (
+        <button
+          type="button"
+          class={`specimen-pill${idx < 2 ? ' is-active' : ''}`}
+          data-exhibit-pick={item.id}
+          aria-pressed={idx < 2 ? 'true' : 'false'}
+        >
+          <span class="specimen-pill__num">0{idx + 1}</span>
+          <span>{item.title}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <details class="portfolio-archive">
+    <summary>
+      <span>All 8 public projects &amp; direct links</span>
+      <span class="tech-label">Open list</span>
+    </summary>
+    <ul class="portfolio-archive__list">
+      {orderedItems.map((item, idx) => (
+        <li>
+          <span class="tech-label">0{idx + 1}</span>
+          <div>
+            <strong>{item.title}</strong>
+            <span class="portfolio-archive__rel"> · {item.relationship}</span>
+            <p>{item.description}</p>
+          </div>
+          <a href={item.href} target="_blank" rel="noopener noreferrer">Visit ↗</a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</div>

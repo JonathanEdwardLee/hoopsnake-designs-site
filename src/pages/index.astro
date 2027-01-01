@@ -3,14 +3,13 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CircuitCenterpiece from '@/components/CircuitCenterpiece.astro';
+import PortfolioBench from '@/components/PortfolioBench.astro';
 import ServiceBlueprint from '@/components/ServiceBlueprint.astro';
 import {
   capabilities,
   contactEmail,
   contactPhone,
   contactPhoneHref,
-  featuredPortfolio,
-  moreWork,
   offerTiers,
   processStages,
   servicePrices,
@@ -95,26 +94,52 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
   <section class="section-block featured-block" id="paper-doll-beta" aria-labelledby="flagship-title" data-reveal>
     <p class="section-label">Flagship Software · Public Beta</p>
     <article class="feature-piece layout-utility">
-      <div class="feature-visual" style="display: grid; gap: 0.75rem;">
-        <img
-          class="reveal-image"
-          src="/images/portfolio/paper-doll-studio-welcome.png?v=20261231"
-          alt="Paper Doll Animation Studio startup playbill showing Light and Dark desk themes, Animate your drawing, Start a blank film, Build a jointed puppet, Instant dance, The Last Ticket, Sidewalk Stroll, and Paper Sea Voyage"
-          width="1440"
-          height="900"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
-        <img
-          class="reveal-image"
-          src="/images/portfolio/paper-doll-studio.png?v=20261231"
-          alt="Paper Doll Animation Studio workspace showing The Last Ticket raccoon conductor scene in the paper theatre stage with Cast and Layers, Pose and Stage FX panels, and 16mm filmstrip audio timeline"
-          width="1440"
-          height="900"
-          loading="lazy"
-          decoding="async"
-        />
+      <div class="feature-visual paper-doll-viewer" data-paper-doll-viewer>
+        <div class="exhibit-frame">
+          <div class="exhibit-frame__bar">
+            <span class="tech-label">// FLAGSHIP · BROWSER STUDIO</span>
+            <span class="exhibit-frame__status" data-paper-doll-caption>THE LAST TICKET WORKSPACE</span>
+          </div>
+          <div class="paper-doll-viewer__stage">
+            <img
+              class="reveal-image"
+              data-paper-doll-img
+              src="/images/portfolio/paper-doll-studio.png?v=20261231"
+              alt="Paper Doll Animation Studio workspace showing The Last Ticket raccoon conductor scene in the paper theatre stage with Cast and Layers, Pose and Stage FX panels, and 16mm filmstrip audio timeline"
+              width="1440"
+              height="900"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="exhibit-tabs" role="tablist" aria-label="Paper Doll Studio views">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="exhibit-tab is-active"
+              data-paper-doll-tab
+              data-src="/images/portfolio/paper-doll-studio.png?v=20261231"
+              data-caption="THE LAST TICKET WORKSPACE"
+              data-alt="Paper Doll Animation Studio workspace showing The Last Ticket raccoon conductor scene in the paper theatre stage with Cast and Layers, Pose and Stage FX panels, and 16mm filmstrip audio timeline"
+            >
+              Studio Workspace
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="exhibit-tab"
+              data-paper-doll-tab
+              data-src="/images/portfolio/paper-doll-studio-welcome.png?v=20261231"
+              data-caption="STARTUP PLAYBILL"
+              data-alt="Paper Doll Animation Studio startup playbill showing Light and Dark desk themes, Animate your drawing, Start a blank film, Build a jointed puppet, Instant dance, The Last Ticket, Sidewalk Stroll, and Paper Sea Voyage"
+            >
+              Startup Playbill
+            </button>
+          </div>
+        </div>
       </div>
       <div class="feature-copy">
         <p class="relationship-tag">Hoopsnake Studio Product · Free Web Beta</p>
@@ -137,86 +162,7 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
 
   <span id="featured"></span>
   <section class="section-block featured-block" id="portfolio" aria-labelledby="portfolio-title">
-    <p class="section-label">Portfolio</p>
-    <h2 id="portfolio-title" class="visually-hidden">Portfolio</h2>
-
-    <div class="featured-stack">
-      {featuredPortfolio.map((item, index) => (
-        <article
-          class={`feature-piece layout-${item.layout}`}
-          data-reveal
-          data-reveal-dir={index % 2 === 0 ? 'left' : 'right'}
-        >
-          <div class="feature-visual">
-            {item.id === 'orpheus-deck' ? (
-              <div class="orpheus-proof">
-                <img
-                  class="orpheus-proof__screen"
-                  src="/images/portfolio/orpheus-play-main.webp"
-                  alt={item.imageAlt}
-                  width="1080"
-                  height="1920"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="orpheus-proof__screen"
-                  src="/images/portfolio/orpheus-play-recording.webp"
-                  alt="Orpheus Deck recording and overdub state"
-                  width="720"
-                  height="1280"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="orpheus-proof__screen"
-                  src="/images/portfolio/orpheus-play-chronos.webp"
-                  alt="Orpheus Deck Chronos metronome overlay"
-                  width="720"
-                  height="1280"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            ) : (
-              <img
-                class="reveal-image"
-                src={item.image}
-                alt={item.imageAlt}
-                width="1600"
-                height="900"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                fetchpriority={index === 0 ? 'high' : undefined}
-              />
-            )}
-          </div>
-          <div class="feature-copy">
-            <p class="relationship-tag">{item.relationship}</p>
-            <p class="tech-label">{item.label}</p>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            <a href={item.href} target="_blank" rel="noopener noreferrer">View public project</a>
-          </div>
-        </article>
-      ))}
-    </div>
-    <div class="portfolio-mosaic" id="more-work">
-      {moreWork.map((item) => (
-        <article class={`portfolio-entry layout-${item.layout}`} data-reveal>
-          <div class="portfolio-visual">
-            <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" width="1600" height="900" />
-          </div>
-          <div class="portfolio-body">
-            <p class="relationship-tag">{item.relationship}</p>
-            <p class="tech-label">{item.label}</p>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            <a href={item.href} target="_blank" rel="noopener noreferrer">View public project</a>
-          </div>
-        </article>
-      ))}
-    </div>
+    <PortfolioBench />
   </section>
 
   <section class="section-block" id="what-i-build" aria-labelledby="build-title" data-reveal>
@@ -383,3 +329,4 @@ const hasHeadshot = existsSync(path.resolve(process.cwd(), 'public/images/brand/
 <script src="../scripts/form.ts"></script>
 <script src="../scripts/circuit-loom.ts"></script>
 <script src="../scripts/scroll-reveal.ts"></script>
+<script src="../scripts/portfolio-bench.ts"></script>

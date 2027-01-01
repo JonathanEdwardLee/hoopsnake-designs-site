@@ -52,9 +52,10 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   });
 
   it('puts services before portfolio proof', () => {
-    expect(indexSource.indexOf('id="portfolio"')).toBeLessThan(indexSource.indexOf('id="more-work"'));
+    const benchSource = read('src/components/PortfolioBench.astro');
     expect(indexSource.indexOf('id="pricing"')).toBeLessThan(indexSource.indexOf('id="portfolio"'));
-    expect(indexSource).toContain('id="portfolio-title"');
+    expect(benchSource).toContain('id="portfolio-title"');
+    expect(benchSource).toContain('id="more-work"');
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
     expect(siteSource).toContain('Free Beta');
     expect(siteSource).toContain('Paper Doll Animation Studio');
@@ -63,6 +64,7 @@ describe('HSD-001 brand and portfolio rebuild', () => {
   });
 
   it('keeps the approved public project set and truthful relationship labels', () => {
+    const benchSource = read('src/components/PortfolioBench.astro');
     for (const title of [
       'Auto Detailing Guide',
       'Can I Borrow This?',
@@ -72,8 +74,8 @@ describe('HSD-001 brand and portfolio rebuild', () => {
     ]) {
       expect(siteSource).toContain(title);
     }
-    expect(indexSource).toContain('featuredPortfolio.map');
-    expect(indexSource).toContain('moreWork.map');
+    expect(indexSource).toContain('<PortfolioBench />');
+    expect(benchSource).toContain('orderedItems.map');
     expect(siteSource).toContain('Independent project');
     expect(siteSource).toContain('My art project');
     expect(siteSource).toContain('My Android app');

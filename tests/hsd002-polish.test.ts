@@ -33,7 +33,7 @@ describe('HSD-002 polish', () => {
     ]);
     expect(moreWork.every((item) => !featuredPortfolio.some((featured) => featured.id === item.id))).toBe(true);
     expect(portfolioItems).toHaveLength(8);
-    expect(indexSource).toContain('moreWork.map');
+    expect(read('src/components/PortfolioBench.astro')).toContain('data-exhibit-pick');
     expect(indexSource).not.toContain('id="more-work-title"');
     expect(layoutSource).toContain('href="#portfolio">Portfolio');
   });

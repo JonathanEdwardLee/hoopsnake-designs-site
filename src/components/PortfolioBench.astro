@@ -4,12 +4,12 @@ import { portfolioItems } from '@/data/site';
 const exhibitOrder = [
   'snorkleprawn',
   'orpheus-deck',
+  'junkfeathers',
   'agent-mercantile',
   'auto-detailing-guide',
   'ozarkskey',
   'can-i-borrow-this',
   'psychical-excursion',
-  'junkfeathers',
 ] as const;
 
 const orderedItems = exhibitOrder
@@ -29,41 +29,41 @@ const figMeta: Record<string, { fig: string; tag: string; cta: string; shortDesc
     cta: 'View on Google Play',
     shortDesc: 'A four-track recorder for Android built around the controls of a cassette deck. Switch screens to inspect the recorder, an overdub and the Chronos metronome.',
   },
+  junkfeathers: {
+    fig: '// FIG. 03 · MACHINE UI',
+    tag: 'DUMPSTER CHOIR',
+    cta: 'Visit Junkfeathers',
+    shortDesc: 'Music and technology archive with a monochrome machine-interface. Switch views to inspect Dumpster Choir, GDM-01 guitar trainer and the Music CRT TV.',
+  },
   'agent-mercantile': {
-    fig: '// FIG. 03 · X402 API',
+    fig: '// FIG. 04 · X402 API',
     tag: 'LIVE QUOTE DEMO',
     cta: 'Visit Agent Mercantile',
     shortDesc: 'Pay-per-call x402 USDC API storefront with 12 machines and an MCP server. Trigger a sample 402 quote preview here without spending anything.',
   },
   'auto-detailing-guide': {
-    fig: '// FIG. 04 · ROUTE 66',
+    fig: '// FIG. 05 · ROUTE 66',
     tag: 'POLISH PREVIEW',
     cta: 'Visit Auto Detailing Guide',
     shortDesc: '50-state directory (1,367 shops) in vintage Route 66 style with an NPS corridor map and Shine Bay canvas game. Drag the polish slider to buff the frame.',
   },
   ozarkskey: {
-    fig: '// FIG. 05 · REGIONAL MAP',
+    fig: '// FIG. 06 · REGIONAL MAP',
     tag: 'OZARKS HUB',
     cta: 'Visit OzarksKey',
     shortDesc: 'Cartographic Ozarks regional hub (268 verified MO/AR sources), live events radar, outdoor data visuals and local pro matching.',
   },
   'can-i-borrow-this': {
-    fig: '// FIG. 06 · UTILITY',
+    fig: '// FIG. 07 · UTILITY',
     tag: 'ZIP FINDER',
     cta: 'Visit Can I Borrow This?',
     shortDesc: 'Playful infographic U.S. Library of Things & tool library ZIP finder covering 35 item categories, flagship tool libraries and lending guides.',
   },
   'psychical-excursion': {
-    fig: '// FIG. 07 · EDITORIAL PWA',
+    fig: '// FIG. 08 · EDITORIAL PWA',
     tag: 'AUDIOBOOK',
     cta: 'Visit Psychical Excursion',
     shortDesc: '23-chapter offline-capable guidebook, dark-mode Field Notes essays, 14-minute audio sample player and direct Fourthwall audiobook store.',
-  },
-  junkfeathers: {
-    fig: '// FIG. 08 · MACHINE UI',
-    tag: 'ART & AUDIO',
-    cta: 'Visit Junkfeathers',
-    shortDesc: 'Music and technology archive with a monochrome machine-interface, 214 cataloged songs, vocal pitch coach and REAPER DAW theme.',
   },
 };
 ---
@@ -160,6 +160,19 @@ const figMeta: Record<string, { fig: string; tag: string; cta: string; shortDesc
                   />
                 </button>
               </div>
+            ) : item.id === 'junkfeathers' ? (
+              <div class="exhibit-stage exhibit-stage--media" data-junkfeathers-stage>
+                <img
+                  class="exhibit-img"
+                  data-junkfeathers-img
+                  data-lazy-src="/images/portfolio/junkfeathers-dumpster-choir.webp"
+                  alt="Dumpster Choir interactive six-raccoon vocal sequencer and piano roll on junkfeathers.com"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             ) : item.id === 'agent-mercantile' ? (
               <div class="exhibit-stage exhibit-stage--terminal" data-mercantile-stage>
                 <div class="mercantile-console">
@@ -234,6 +247,47 @@ status:  Ready — click below to sample`}</pre>
                 <button type="button" role="tab" aria-selected="true" class="exhibit-tab is-active" data-orpheus-tab="0">Deck</button>
                 <button type="button" role="tab" aria-selected="false" class="exhibit-tab" data-orpheus-tab="1">Recording</button>
                 <button type="button" role="tab" aria-selected="false" class="exhibit-tab" data-orpheus-tab="2">Chronos</button>
+              </div>
+            )}
+
+            {item.id === 'junkfeathers' && (
+              <div class="exhibit-tabs" role="tablist" aria-label="Junkfeathers tools and pages">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  class="exhibit-tab is-active"
+                  data-junkfeathers-tab
+                  data-src="/images/portfolio/junkfeathers-dumpster-choir.webp"
+                  data-status="DUMPSTER CHOIR"
+                  data-alt="Dumpster Choir interactive six-raccoon vocal sequencer and piano roll on junkfeathers.com"
+                >
+                  Dumpster Choir
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="exhibit-tab"
+                  data-junkfeathers-tab
+                  data-src="/images/portfolio/junkfeathers-gdm.webp"
+                  data-status="GDM-01"
+                  data-alt="Guitar Discipline Machine GDM-01 timing, technique, theory and EXP console on junkfeathers.com"
+                >
+                  GDM
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="exhibit-tab"
+                  data-junkfeathers-tab
+                  data-src="/images/portfolio/junkfeathers-music-tv.webp"
+                  data-status="MUSIC TV"
+                  data-alt="Junkfeathers Music CRT TV video channel machine and archive data on junkfeathers.com"
+                >
+                  Music TV
+                </button>
               </div>
             )}
 

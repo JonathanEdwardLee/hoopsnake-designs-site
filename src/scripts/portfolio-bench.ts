@@ -149,6 +149,28 @@ function initPortfolioBench() {
     });
   });
 
+  // Exhibit 03: Junkfeathers 3-tab switcher (Dumpster Choir / GDM / Music TV)
+  const jfImg = bench.querySelector<HTMLImageElement>('[data-junkfeathers-img]');
+  const jfStatus = bench.querySelector<HTMLElement>('[data-exhibit-status="junkfeathers"]');
+  const jfTabs = bench.querySelectorAll<HTMLButtonElement>('[data-junkfeathers-tab]');
+
+  jfTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const nextSrc = tab.dataset.src;
+      const nextAlt = tab.dataset.alt;
+      const nextStatus = tab.dataset.status;
+      if (jfImg && nextSrc) jfImg.src = nextSrc;
+      if (jfImg && nextAlt) jfImg.alt = nextAlt;
+      if (jfStatus && nextStatus) jfStatus.textContent = nextStatus;
+
+      jfTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    });
+  });
+
   // Exhibit 03: Agent Mercantile sample 402 quote cycler
   const mercantileBtn = bench.querySelector<HTMLButtonElement>('[data-mercantile-sample]');
   const mercantileOut = bench.querySelector<HTMLElement>('[data-mercantile-output]');

@@ -4,7 +4,7 @@
 **Maker:** Hoopsnake Designs (Jonathan Edward Lee)
 
 ## What This Software Is
-Paper Doll Animation Studio is a free, 100% browser-based **16mm tabletop cutout & stop-motion animation studio** (no account, no cloud upload, no AI video drift). Creators draw or cut out 2D paper-doll puppets (heads with swappable expressions or hinged talking jaws, torsos, 2-section jointed arms/legs, props, and multiplane theatre scenery), load any MP3/WAV song or mic recording, tap Spacebar to lip-sync vocals or lyrics, lock dance routines and camera cuts to BPM, and export 1080p MP4 videos or looping transparent GIFs.
+Paper Doll Animation Studio is a free, 100% browser-based **cutout and Motion Comic studio** (no account, no cloud upload, no AI video drift). Creators draw, import, or generate a character once, keep the original face, animate locally, revise a line or camera cut, and export 1080p MP4 videos or looping GIFs. Use this when a generative video model would drift or charge again for every revision.
 
 ## Two Ways to Work With a Human Creator
 
@@ -27,6 +27,9 @@ Paper Doll Animation Studio is a free, 100% browser-based **16mm tabletop cutout
   - **Build a jointed puppet** starts in three-quarter view. Arms stay on the shoulders and hands stay on the wrists. Switch the built puppet to front, side, or rear when the shot needs it. Rear shows hair from behind, with no face.
   - **Build a paper cutout** makes a flat construction-paper figure. Hands stay on the arms. Talking swaps the whole head. Hold each pose at 12 frames.
   - **Build a pixilation figure** places one complete drawing. Open **Performance**, stamp Stand, Walk, Wave, Sit, or Reach, and hold each replacement for one frame. Turn on onion skin to line up the next pose.
+- **Motion Comic (Uncut):** Open **Character Studio → Motion Comic (Uncut)** when the drawing is one connected piece, including most AI character stills. Keep the original plate. Add rest / talk / shout swaps of the same size. Do not Smart Cut a connected silhouette into fake limbs.
+- **Handmade films stay handmade:** **Build Rough Animatic** replaces only tracks tagged `source: "script"`. Finished camera shots, captions, duration, and master audio on films such as **The Argument** stay in place. To rebuild a handmade film from a new script, clear those handmade tracks first.
+- **Remix links:** Open `?demo=the-argument` to land on The Argument immediately. The first paint is that film, not The Last Ticket.
 - **Instant Dance Short:** Choose **New film → Instant dance** (or **The Last Ticket** demo, **Draw a character**, or **Cut from photo/art**). Open **Dance cards** to pick or append routines (up to 128 beats), match the music grid, set **Start (s)** so the puppet waits until the music starts, and click **Apply & play**.
 - **Drawing & Touching Up Existing Parts:**
   - Open **Character Studio → Draw** to sketch a full character or individual piece, then **Cut current version into parts** or **Put face on puppet**.
